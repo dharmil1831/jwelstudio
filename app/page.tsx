@@ -1,7 +1,7 @@
+import { HomeFaq } from "@/components/home-faq";
 import { JsonLd } from "@/components/json-ld";
 import { MarketingShowcase } from "@/components/marketing-showcase";
 import { MobileGuestHome } from "@/components/mobile-onboarding";
-import { MobileMarketingExtras } from "@/components/mobile-marketing-extras";
 import { StudioApp } from "@/components/studio-app";
 import { getHomePlaceholders } from "@/lib/home-placeholders";
 import { getSessionUser } from "@/lib/session";
@@ -36,7 +36,7 @@ export default async function Home() {
                 Pick a look. Jwelpixel puts your jewelry on a model, or on a clean backdrop.
               </p>
             </section>
-            <MobileMarketingExtras images={homeImages} />
+            <HomeFaq />
           </div>
           <JsonLd
             data={{

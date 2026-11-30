@@ -1,39 +1,71 @@
-import { HomeContactForm } from "@/components/home-contact-form";
+import { LegalPage } from "@/components/legal-page";
 import { sitePublic } from "@/lib/site-public";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Contact — Jwelpixel",
-  description: `Email ${sitePublic.supportEmail} for account help, failed generations, and refund requests.`,
+  description: "Email jwelpixel@gmail.com for account help, failed generations, and refund requests.",
   alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <div className="mx-auto max-w-6xl px-4 pt-8 sm:px-6">
-        <Link href="/" className="text-sm font-medium text-primary hover:underline">
-          ← Back home
-        </Link>
-      </div>
-      <HomeContactForm />
-      <section className="mx-auto max-w-6xl px-4 pb-16 text-sm text-foreground/70 sm:px-6">
-        <h2 className="font-[family-name:var(--font-display)] text-2xl text-foreground">
-          Payments & policies
-        </h2>
-        <p className="mt-3 max-w-2xl leading-relaxed">
+    <LegalPage title="Contact">
+      <section>
+        <h2>Support</h2>
+        <p className="mt-3">
+          For account help, failed generations, and refund requests, email{" "}
+          <a
+            href={`mailto:${sitePublic.supportEmail}`}
+            className="text-primary underline"
+          >
+            {sitePublic.supportEmail}
+          </a>
+          . Include the email you used to sign up. We reply within 3 business
+          days.
+        </p>
+        {sitePublic.phone ? (
+          <p className="mt-3">Phone: {sitePublic.phone}</p>
+        ) : null}
+        {sitePublic.address ? (
+          <p className="mt-3 whitespace-pre-line">{sitePublic.address}</p>
+        ) : null}
+      </section>
+      <section>
+        <h2>Payments</h2>
+        <p className="mt-3">
           Credit packs are listed on the{" "}
           <Link href="/pricing" className="text-primary underline">
             pricing page
-          </Link>
-          . Refund rules are on the{" "}
+          </Link>{" "}
+          and charged by Dodo Payments in US dollars each month. Refund rules are on the{" "}
           <Link href="/refund" className="text-primary underline">
             refund page
           </Link>
           .
         </p>
       </section>
-    </div>
+      <section>
+        <h2>Policies</h2>
+        <ul>
+          <li>
+            <Link href="/terms" className="text-primary underline">
+              Terms of use
+            </Link>
+          </li>
+          <li>
+            <Link href="/privacy" className="text-primary underline">
+              Privacy policy
+            </Link>
+          </li>
+          <li>
+            <Link href="/refund" className="text-primary underline">
+              Refund and cancellation
+            </Link>
+          </li>
+        </ul>
+      </section>
+    </LegalPage>
   );
 }

@@ -37,9 +37,7 @@ export function SiteHeader({
   );
   const [menuOpen, setMenuOpen] = useState(false);
   const [creditsOpen, setCreditsOpen] = useState(false);
-  const [navOpen, setNavOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
-  const onMarketingHome = pathname === "/";
 
   useEffect(() => {
     let cancelled = false;
@@ -159,20 +157,12 @@ export function SiteHeader({
   const credits = session?.credits;
   const plan = session?.plan ?? null;
 
-  const marketingLinks = [
-    { href: onMarketingHome ? "#before-after" : "/#before-after", label: "Before & After" },
-    { href: onMarketingHome ? "#process" : "/#process", label: "How it works" },
-    { href: onMarketingHome ? "#testimonials" : "/#testimonials", label: "Testimonials" },
-    { href: "/pricing", label: "Pricing" },
-    { href: onMarketingHome ? "#contact" : "/contact", label: "Contact" },
-  ] as const;
-
   return (
     <header className="sticky top-0 z-40 w-full border-b border-primary/15 bg-background/98 pt-[env(safe-area-inset-top)] shadow-[0_2px_12px_rgba(76,45,120,0.10)] backdrop-blur-md">
       <div className="mx-auto flex w-full max-w-6xl items-center gap-2 px-3 py-2 sm:gap-3 sm:px-6 sm:py-3">
         <Link
           href="/"
-          className="flex min-w-0 shrink-0 items-center overflow-hidden hover:opacity-90"
+          className="flex min-w-0 flex-1 items-center overflow-hidden hover:opacity-90"
           aria-label="Jwelpixel home"
         >
           <Image
@@ -182,57 +172,17 @@ export function SiteHeader({
             width={1321}
             height={400}
             priority
-            className="h-8 w-auto max-w-[9.5rem] object-contain object-left sm:h-12 sm:max-w-none"
+            className="h-8 w-auto max-w-full object-contain object-left sm:h-14"
           />
         </Link>
 
-        <nav
-          aria-label="Primary"
-          className="mx-auto hidden min-w-0 flex-1 items-center justify-center gap-5 text-sm text-foreground/70 lg:flex"
-        >
-          {marketingLinks.map((link) =>
-            link.href.startsWith("#") ? (
-              <a key={link.label} href={link.href} className="hover:text-primary">
-                {link.label}
-              </a>
-            ) : (
-              <Link key={link.label} href={link.href} className="hover:text-primary">
-                {link.label}
-              </Link>
-            ),
-          )}
-        </nav>
-
-        <nav className="ml-auto flex shrink-0 items-center gap-2 text-xs text-foreground/70 sm:gap-3 sm:text-sm">
-          <Link href="/gallery" className="hidden hover:text-primary sm:inline">
+        <nav className="flex shrink-0 items-center gap-2 text-xs text-foreground/70 sm:gap-3 sm:text-sm">
+          <Link href="/pricing" className="hover:text-primary">
+            Pricing
+          </Link>
+          <Link href="/gallery" className="hover:text-primary">
             Studio
           </Link>
-
-          <button
-            type="button"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-primary/20 bg-secondary text-foreground lg:hidden"
-            aria-expanded={navOpen}
-            aria-label="Open menu"
-            onClick={() => {
-              setMenuOpen(false);
-              setCreditsOpen(false);
-              setNavOpen((open) => !open);
-            }}
-          >
-            <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden>
-              {navOpen ? (
-                <path
-                  fill="currentColor"
-                  d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6 6.4 5z"
-                />
-              ) : (
-                <path
-                  fill="currentColor"
-                  d="M4 7h16v2H4V7zm0 5h16v2H4v-2zm0 5h16v2H4v-2z"
-                />
-              )}
-            </svg>
-          </button>
 
           {session === null ? (
             <Link
@@ -366,50 +316,6 @@ export function SiteHeader({
           )}
         </nav>
       </div>
-
-      {navOpen ? (
-        <div className="border-t border-primary/10 bg-secondary px-4 py-3 lg:hidden">
-          <nav aria-label="Mobile" className="mx-auto flex max-w-6xl flex-col gap-1">
-            {marketingLinks.map((link) =>
-              link.href.startsWith("#") ? (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  onClick={() => setNavOpen(false)}
-                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-foreground/80 hover:bg-primary/10"
-                >
-                  {link.label}
-                </a>
-              ) : (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  onClick={() => setNavOpen(false)}
-                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-foreground/80 hover:bg-primary/10"
-                >
-                  {link.label}
-                </Link>
-              ),
-            )}
-            <Link
-              href="/gallery"
-              onClick={() => setNavOpen(false)}
-              className="rounded-lg px-3 py-2.5 text-sm font-medium text-foreground/80 hover:bg-primary/10"
-            >
-              Studio
-            </Link>
-            {!authenticated ? (
-              <Link
-                href="/login"
-                onClick={() => setNavOpen(false)}
-                className="mt-1 rounded-full bg-primary px-3 py-2.5 text-center text-sm font-semibold text-white"
-              >
-                Start free
-              </Link>
-            ) : null}
-          </nav>
-        </div>
-      ) : null}
     </header>
   );
 }

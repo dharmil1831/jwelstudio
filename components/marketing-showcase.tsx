@@ -1,7 +1,4 @@
-import { BeforeAfterSlider } from "@/components/before-after-slider";
-import { HomeContactForm } from "@/components/home-contact-form";
 import { HomeFaq } from "@/components/home-faq";
-import { TestimonialsSlider } from "@/components/testimonials-slider";
 import type { HomePlaceholderSelection } from "@/lib/home-placeholders";
 import Link from "next/link";
 
@@ -39,46 +36,51 @@ export function MarketingShowcase({ images }: { images: HomePlaceholderSelection
         <p className="mx-auto mt-8 max-w-md px-4 text-sm leading-relaxed text-foreground/70 sm:px-6">
           Pick a look. Jwelpixel puts your jewelry on a model, or on a clean backdrop.
         </p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3 px-4">
-          <Link
-            href="/login"
-            className="inline-flex rounded-full bg-primary px-8 py-3 text-sm font-semibold tracking-wide text-white hover:bg-primary/90"
-          >
-            Start creating
-          </Link>
-          <a
-            href="#before-after"
-            className="inline-flex rounded-full border border-primary/30 bg-secondary px-6 py-3 text-sm font-semibold text-foreground hover:border-primary"
-          >
-            See before & after
-          </a>
-        </div>
+        <Link
+          href="/login"
+          className="mt-8 inline-flex rounded-full bg-primary px-8 py-3 text-sm font-semibold tracking-wide text-white hover:bg-primary/90"
+        >
+          Start creating
+        </Link>
         <p className="mt-4 text-sm text-foreground/70">
           Your first 5 generations are free · no card needed
         </p>
+
+        <div className="mx-auto mt-10 flex w-full max-w-5xl flex-col items-center gap-4 px-4 sm:mt-14 sm:px-6 lg:flex-row lg:justify-center lg:gap-8">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={images.before}
+            alt="Plain jewellery photo"
+            className="h-44 w-full max-w-72 min-w-0 rounded-2xl object-cover shadow-sm ring-1 ring-primary/15 sm:h-52 lg:max-w-64"
+          />
+          <span aria-hidden className="text-2xl text-primary lg:hidden">
+            ↓
+          </span>
+          <span aria-hidden className="hidden text-2xl text-primary lg:inline">
+            →
+          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand/jwelpixel-emblem-v4.png"
+            alt="Jwelpixel"
+            className="h-24 w-24 shrink-0 object-contain sm:h-28 sm:w-28"
+          />
+          <span aria-hidden className="text-2xl text-primary lg:hidden">
+            ↓
+          </span>
+          <span aria-hidden className="hidden text-2xl text-primary lg:inline">
+            →
+          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={images.after}
+            alt="Catalog-ready jewellery photo"
+            className="h-44 w-full max-w-72 min-w-0 rounded-2xl object-cover shadow-sm ring-1 ring-primary/15 sm:h-52 lg:max-w-64"
+          />
+        </div>
       </section>
 
-      <section
-        id="before-after"
-        className="scroll-mt-24 mt-14 px-4 sm:mt-20 sm:px-6"
-      >
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">
-            Before & after
-          </p>
-          <h2 className="mt-3 font-[family-name:var(--font-display)] text-[clamp(1.75rem,5vw,2.35rem)] font-normal text-foreground">
-            From plain photo to campaign visual
-          </h2>
-          <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-foreground/70">
-            Drag to compare a raw jewelry shot with a Jwelpixel model or backdrop result.
-          </p>
-        </div>
-        <div className="mt-8">
-          <BeforeAfterSlider beforeSrc={images.before} afterSrc={images.after} />
-        </div>
-      </section>
-
-      <section id="process" className="mt-16 scroll-mt-24 bg-secondary px-4 py-12 sm:mt-20 sm:px-6 sm:py-16">
+      <section id="process" className="mt-16 scroll-mt-20 bg-secondary px-4 py-12 sm:mt-20 sm:px-6 sm:py-16">
         <div className="mx-auto max-w-6xl">
           <h2 className="text-center font-[family-name:var(--font-display)] text-[clamp(1.75rem,5vw,2.25rem)] font-normal text-balance text-foreground">
             How it works
@@ -142,9 +144,9 @@ export function MarketingShowcase({ images }: { images: HomePlaceholderSelection
         </div>
       </section>
 
-      <section id="gallery" className="scroll-mt-24 bg-background px-4 py-12 sm:px-6 sm:py-16">
+      <section id="gallery" className="scroll-mt-20 bg-background px-4 py-12 sm:px-6 sm:py-16">
         <h2 className="text-center font-[family-name:var(--font-display)] text-[clamp(1.75rem,5vw,2.25rem)] font-normal text-balance text-foreground">
-          Studio looks
+          Studio
         </h2>
         <span className="mx-auto mt-3 block h-px w-16 bg-primary" />
         <div className="mx-auto mt-8 grid max-w-6xl grid-cols-2 gap-2 sm:mt-10 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
@@ -154,9 +156,6 @@ export function MarketingShowcase({ images }: { images: HomePlaceholderSelection
           ))}
         </div>
       </section>
-
-      <TestimonialsSlider />
-      <HomeContactForm />
       <HomeFaq />
     </div>
   );
