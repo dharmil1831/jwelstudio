@@ -166,7 +166,6 @@ function resolveBackdropPayload(
     return { backdropMode: "solid", backdropColor: "#F5F0E8" };
   }
   if (opts.batchMode === "white") {
-    // Prefer the color the user picked in Background controls when provided.
     return {
       backdropMode: "solid",
       backdropColor: opts.solidHex ?? "#FFFFFF",
@@ -1032,8 +1031,6 @@ export function StudioApp({
       const festivalOn = festivalSelected(brand);
       const batchMode: "model" | "background" =
         tab === "model" ? "model" : "background";
-      // Match single-generate backdrop: live Background color / Original scene,
-      // unless the dedicated Batch tab's White / Soft studio / Keep scene chips apply.
       const backdrop =
         batchMode !== "background"
           ? null
@@ -1121,7 +1118,6 @@ export function StudioApp({
                 modelTemplateId
                   ? modelTemplateId
                   : undefined,
-              // Lock shared backdrop only for product/background batches.
               backgroundLockGenerationId:
                 batchMode === "background" ? lockId : undefined,
             }),

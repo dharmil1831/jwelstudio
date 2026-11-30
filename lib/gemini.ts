@@ -102,7 +102,6 @@ export async function generateJewelryWithGemini(
           responseModalities: ["TEXT", "IMAGE"],
           imageConfig: {
             aspectRatio: resolvedAspect,
-            // 1K matches ~1080 export targets and is much faster than 2K.
             imageSize: options?.imageSize ?? "1K",
           },
         },

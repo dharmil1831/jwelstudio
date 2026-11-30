@@ -1122,67 +1122,13 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
                       }}
                     />
                   </label>
-                  {batchItems.length > 0 ? (
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <p className="text-[11px] font-semibold text-foreground/70">
-                          {batchItems.length} in batch
-                          {props.batchRunning
-                            ? ` · ${batchDoneCount} ready`
-                            : ""}
-                        </p>
-                        {!props.batchRunning ? (
-                          <button
-                            type="button"
-                            onClick={props.onClearBatch}
-                            className="text-[11px] font-semibold text-primary underline"
-                          >
-                            Clear
-                          </button>
-                        ) : null}
-                      </div>
-                      <ul className="flex flex-col gap-1.5">
-                        {batchItems.map((item) => (
-                          <li
-                            key={item.id}
-                            className="flex items-center gap-2 rounded-lg bg-secondary/50 px-2 py-1.5"
-                          >
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                              src={item.previewUrl}
-                              alt=""
-                              className="h-9 w-9 shrink-0 rounded-md object-cover"
-                            />
-                            <div className="min-w-0 flex-1">
-                              <p className="truncate text-[11px] font-medium">
-                                {item.fileName}
-                              </p>
-                              <p className="text-[10px] text-foreground/55">
-                                {item.status === "done"
-                                  ? "Ready"
-                                  : item.status === "running"
-                                    ? "Generating…"
-                                    : item.status === "queued"
-                                      ? "Queued"
-                                      : item.status === "failed"
-                                        ? "Failed"
-                                        : "Waiting"}
-                              </p>
-                            </div>
-                            {!props.batchRunning ? (
-                              <button
-                                type="button"
-                                onClick={() => props.onRemoveBatchItem(item.id)}
-                                className="shrink-0 text-[10px] font-semibold text-foreground/55"
-                              >
-                                Remove
-                              </button>
-                            ) : null}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ) : null}
+                  <MobileBatchQueue
+                    items={batchItems}
+                    doneCount={batchDoneCount}
+                    running={props.batchRunning}
+                    onClear={props.onClearBatch}
+                    onRemove={props.onRemoveBatchItem}
+                  />
                   {props.selfiePreviewUrl ? (
                     <p className="rounded-xl bg-primary/10 px-3 py-2 text-[11px] text-foreground/70">
                       Selfie uploaded — your photo is the model. Placement, scene, mood, and format still apply.
@@ -1402,67 +1348,13 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
                       }}
                     />
                   </label>
-                  {batchItems.length > 0 ? (
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <p className="text-[11px] font-semibold text-foreground/70">
-                          {batchItems.length} in batch
-                          {props.batchRunning
-                            ? ` · ${batchDoneCount} ready`
-                            : ""}
-                        </p>
-                        {!props.batchRunning ? (
-                          <button
-                            type="button"
-                            onClick={props.onClearBatch}
-                            className="text-[11px] font-semibold text-primary underline"
-                          >
-                            Clear
-                          </button>
-                        ) : null}
-                      </div>
-                      <ul className="flex flex-col gap-1.5">
-                        {batchItems.map((item) => (
-                          <li
-                            key={item.id}
-                            className="flex items-center gap-2 rounded-lg bg-secondary/50 px-2 py-1.5"
-                          >
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                              src={item.previewUrl}
-                              alt=""
-                              className="h-9 w-9 shrink-0 rounded-md object-cover"
-                            />
-                            <div className="min-w-0 flex-1">
-                              <p className="truncate text-[11px] font-medium">
-                                {item.fileName}
-                              </p>
-                              <p className="text-[10px] text-foreground/55">
-                                {item.status === "done"
-                                  ? "Ready"
-                                  : item.status === "running"
-                                    ? "Generating…"
-                                    : item.status === "queued"
-                                      ? "Queued"
-                                      : item.status === "failed"
-                                        ? "Failed"
-                                        : "Waiting"}
-                              </p>
-                            </div>
-                            {!props.batchRunning ? (
-                              <button
-                                type="button"
-                                onClick={() => props.onRemoveBatchItem(item.id)}
-                                className="shrink-0 text-[10px] font-semibold text-foreground/55"
-                              >
-                                Remove
-                              </button>
-                            ) : null}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ) : null}
+                  <MobileBatchQueue
+                    items={batchItems}
+                    doneCount={batchDoneCount}
+                    running={props.batchRunning}
+                    onClear={props.onClearBatch}
+                    onRemove={props.onRemoveBatchItem}
+                  />
                 </div>
               ) : null}
               {tool === "video" ? (
@@ -2070,6 +1962,80 @@ function SizeCard({
         {px.width}×{px.height}
       </span>
     </button>
+  );
+}
+
+const BATCH_STATUS_LABEL: Record<StudioMobileBatchItem["status"], string> = {
+  idle: "Waiting",
+  queued: "Queued",
+  running: "Generating…",
+  done: "Ready",
+  failed: "Failed",
+};
+
+function MobileBatchQueue({
+  items,
+  doneCount,
+  running,
+  onClear,
+  onRemove,
+}: {
+  items: StudioMobileBatchItem[];
+  doneCount: number;
+  running: boolean;
+  onClear: () => void;
+  onRemove: (id: string) => void;
+}) {
+  if (items.length === 0) return null;
+
+  return (
+    <div className="space-y-2">
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-[11px] font-semibold text-foreground/70">
+          {items.length} in batch
+          {running ? ` · ${doneCount} ready` : ""}
+        </p>
+        {!running ? (
+          <button
+            type="button"
+            onClick={onClear}
+            className="text-[11px] font-semibold text-primary underline"
+          >
+            Clear
+          </button>
+        ) : null}
+      </div>
+      <ul className="flex flex-col gap-1.5">
+        {items.map((item) => (
+          <li
+            key={item.id}
+            className="flex items-center gap-2 rounded-lg bg-secondary/50 px-2 py-1.5"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={item.previewUrl}
+              alt=""
+              className="h-9 w-9 shrink-0 rounded-md object-cover"
+            />
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[11px] font-medium">{item.fileName}</p>
+              <p className="text-[10px] text-foreground/55">
+                {BATCH_STATUS_LABEL[item.status]}
+              </p>
+            </div>
+            {!running ? (
+              <button
+                type="button"
+                onClick={() => onRemove(item.id)}
+                className="shrink-0 text-[10px] font-semibold text-foreground/55"
+              >
+                Remove
+              </button>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

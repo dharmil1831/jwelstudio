@@ -260,7 +260,6 @@ export async function POST(req: Request) {
       ].join(" ");
     }
   } else if (backgroundLock && style.mode === "background") {
-    // Dedicated lock prompt — do not mix luxury/scene text that invents a new set.
     prompt = buildLockedBackgroundPrompt(style);
   } else {
     prompt =
@@ -307,9 +306,6 @@ export async function POST(req: Request) {
         "IMAGE — SELFIE / OWN MODEL (this is the real person to portray; preserve their face identity):",
     });
   }
-  // Brand logo is applied on the marketing poster client-side — do not send it
-  // to Gemini (extra image slows generation and the model is told not to draw it).
-
   const deducted = await deductCredits(user.id, CREDIT_COST_PER_GENERATION);
   if (!deducted.ok) {
     return NextResponse.json(

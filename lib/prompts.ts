@@ -349,7 +349,6 @@ export function buildBackgroundPrompt(style: StudioStyle): string {
       .join(" ");
   }
 
-  // Solid color selected: never let luxury/scene invent silk or velvet (batch mismatch).
   if (solidHex) {
     return [
       jewelryFidelityRules,
@@ -469,23 +468,6 @@ export function buildThemeSwapPrompt(style: StudioStyle): string {
     "",
     jewelryFidelityRules,
     finalCheck,
-  ].join(" ");
-}
-
-export function withSharedBackgroundLockPrompt(basePrompt: string): string {
-  return [
-    basePrompt,
-    "",
-    "SHARED BACKGROUND LOCK (batch catalog):",
-    "A labeled BACKGROUND LOCK image is the master photo for this set.",
-    "Copy ONLY that image's empty background: same surface, color, texture, lighting direction, and softness.",
-    "Do not invent a new scene, table, color, fabric, or lighting setup.",
-    "Do not copy the lock image's jewelry, and do not copy its crop. If matching that photo's camera distance would cut off the new piece, zoom out and add margin.",
-    "Place the FULL new jewelry product into that background as ONE arrangement only — never duplicate the set or recreate a collage from the lock image.",
-    "Show every part visible in the new upload from top to bottom, including dangling rows, side earrings, and the lower pendant.",
-    "Do not keep only the upper or first section. Do not leave a stray fragment, clasp, or partial piece floating above or beside the jewelry.",
-    "Cast shadow should match the lock image's shadow style, under the complete piece.",
-    "If any earlier scene, mood, scale, or crop line conflicts with showing the full new jewelry, the full jewelry wins. The lock image wins only for the empty background.",
   ].join(" ");
 }
 

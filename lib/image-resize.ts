@@ -66,7 +66,6 @@ export async function prepareImageForUpload(
   }
 
   const longest = Math.max(decoded.width, decoded.height);
-  // Cap uploads near 1K model input so decode/upload stay light.
   if (canSendOriginal && longest <= 1536 && file.size > 0 && file.size <= 700_000) {
     try {
       const base64 = await fileToBase64(file);
