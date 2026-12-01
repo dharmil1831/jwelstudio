@@ -1,5 +1,6 @@
 "use client";
 
+import { PLAN_LABELS, type PaidPlanId } from "@/lib/entitlements";
 import { toUserFacingError } from "@/lib/user-facing-error";
 import Link from "next/link";
 import { useState } from "react";
@@ -7,14 +8,23 @@ import { useState } from "react";
 export function DodoBuyButton({
   packId,
   purchase = "subscribe",
+  tone = "default",
 }: {
   packId: string;
   purchase?: "subscribe" | "topup";
+  tone?: "default" | "featured" | "top";
 }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [openedExternally, setOpenedExternally] = useState(false);
   const isTopup = purchase === "topup";
+
+  const subscribeClass =
+    tone === "featured"
+      ? "mt-8 w-full rounded-2xl bg-gradient-to-r from-primary to-accent py-3.5 text-sm font-semibold text-background shadow-[0_12px_32px_rgba(124,92,191,0.35)] disabled:opacity-50 hover:brightness-105"
+      : tone === "top"
+        ? "mt-8 w-full rounded-2xl bg-gradient-to-r from-accent to-primary py-3.5 text-sm font-semibold text-background shadow-[0_12px_32px_rgba(167,139,250,0.35)] disabled:opacity-50 hover:brightness-105"
+        : "mt-8 w-full rounded-2xl bg-primary py-3.5 text-sm font-semibold text-background disabled:opacity-50 hover:bg-accent hover:text-foreground";
 
   return (
     <div>
@@ -67,15 +77,17 @@ export function DodoBuyButton({
         }}
         className={
           isTopup
-            ? "mt-3 w-full rounded-xl border border-primary/40 bg-secondary py-3 text-sm font-semibold text-primary disabled:opacity-50 hover:bg-primary/10"
-            : "mt-6 w-full rounded-xl bg-primary py-3 text-sm font-semibold text-background disabled:opacity-50 hover:bg-accent hover:text-foreground"
+            ? "mt-3 w-full rounded-2xl border border-primary/40 bg-secondary/80 py-3 text-sm font-semibold text-primary disabled:opacity-50 hover:bg-primary/10"
+            : subscribeClass
         }
       >
         {loading
           ? "Opening checkout…"
           : isTopup
             ? "Buy credits once"
-            : "Subscribe monthly"}
+            : tone === "featured"
+              ? `Upgrade to ${PLAN_LABELS[packId as PaidPlanId] ?? packId}`
+              : "Subscribe monthly"}
       </button>
       <p className="mt-2 text-center text-[11px] leading-relaxed text-foreground/55">
         You can close checkout anytime without paying.

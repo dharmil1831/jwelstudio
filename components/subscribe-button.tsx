@@ -22,9 +22,13 @@ function nativeStoreReady(): boolean {
 export function SubscribeButton({
   packId,
   dodoOn,
+  allowTopup = true,
+  tone = "default",
 }: {
   packId: string;
   dodoOn: boolean;
+  allowTopup?: boolean;
+  tone?: "default" | "featured" | "top";
 }) {
   const [mode, setMode] = useState<CheckoutMode>("pending");
 
@@ -37,7 +41,7 @@ export function SubscribeButton({
       <button
         type="button"
         disabled
-        className="mt-6 w-full rounded-xl bg-primary py-3 text-sm font-semibold text-background opacity-50"
+        className="mt-8 w-full rounded-2xl bg-primary py-3.5 text-sm font-semibold text-background opacity-50"
       >
         Subscribe monthly
       </button>
@@ -45,6 +49,20 @@ export function SubscribeButton({
   }
 
   if (mode === "store") return <StoreBuyButton packId={packId} />;
-  if (dodoOn) return <DodoBuyButton packId={packId} />;
+  if (dodoOn) {
+    return (
+      <div>
+        <DodoBuyButton packId={packId} purchase="subscribe" tone={tone} />
+        {allowTopup ? (
+          <>
+            <DodoBuyButton packId={packId} purchase="topup" tone={tone} />
+            <p className="mt-2 text-center text-[11px] text-foreground/55">
+              Out of credits mid-month? Buy once — no second subscription.
+            </p>
+          </>
+        ) : null}
+      </div>
+    );
+  }
   return <BuyCreditsButton packId={packId} />;
 }
