@@ -1,5 +1,6 @@
 "use client";
 
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { SubscribeButton } from "@/components/subscribe-button";
 import Link from "next/link";
 
@@ -69,7 +70,10 @@ export function PricingPacks({
       />
 
       <div className="relative grid items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-5">
-        <article className="jp-card flex flex-col rounded-[1.75rem] bg-secondary/90 p-6 backdrop-blur-sm xl:p-7">
+        <ScrollReveal
+          as="article"
+          className="jp-card flex h-full flex-col rounded-[1.75rem] bg-secondary/90 p-6 backdrop-blur-sm xl:p-7"
+        >
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-gold-deep">
             Base
           </p>
@@ -113,19 +117,21 @@ export function PricingPacks({
               {loggedIn ? "Open studio" : "Create free account"}
             </Link>
           )}
-        </article>
+        </ScrollReveal>
 
-        {packs.map((pack) => {
+        {packs.map((pack, index) => {
           const featured = pack.highlight;
           const topTier = pack.id === "diamond";
           const isCurrent = loggedIn && currentPlan === pack.id;
 
           return (
-            <article
+            <ScrollReveal
               key={pack.id}
-              className={`jp-card relative flex flex-col rounded-[1.75rem] p-6 backdrop-blur-sm xl:p-7 ${
+              as="article"
+              delay={Math.min(index + 1, 4) as 0 | 1 | 2 | 3 | 4}
+              className={`jp-card relative flex h-full flex-col rounded-[1.75rem] p-6 backdrop-blur-sm xl:p-7 ${
                 featured
-                  ? "z-10 border-brand-gold bg-gradient-to-b from-primary/[0.16] via-secondary to-secondary shadow-[0_0_0_1px_rgba(201,160,122,0.35),0_28px_80px_rgba(124,92,191,0.22)] xl:-translate-y-3 xl:scale-[1.03]"
+                  ? "z-10 border-brand-gold bg-gradient-to-b from-primary/[0.16] via-secondary to-secondary shadow-[0_0_0_1px_rgba(201,160,122,0.35),0_28px_80px_rgba(124,92,191,0.22)] xl:relative xl:-top-3"
                   : topTier
                     ? "border-brand-gold/70 bg-gradient-to-b from-accent/18 to-secondary"
                     : "bg-secondary/95"
@@ -210,7 +216,7 @@ export function PricingPacks({
                   Log in to upgrade
                 </Link>
               )}
-            </article>
+            </ScrollReveal>
           );
         })}
       </div>

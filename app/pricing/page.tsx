@@ -1,4 +1,5 @@
 import { PricingPacks } from "@/components/pricing-packs";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import {
   PLAN_FEATURE_BULLETS,
   PLAN_LABELS,
@@ -64,7 +65,7 @@ export default async function PricingPage({
           ) : null}
         </div>
 
-        <div className="mx-auto mt-12 max-w-3xl text-center">
+        <ScrollReveal className="mx-auto mt-12 max-w-3xl text-center">
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-gold-deep">
             ✦ Pricing
           </p>
@@ -76,7 +77,7 @@ export default async function PricingPage({
             Start with 5 free generations. Subscribe monthly for credits that
             renew — Silver → Gold → Platinum → Diamond.
           </p>
-        </div>
+        </ScrollReveal>
 
         {user ? (
           <p className="mt-6 text-center text-sm text-foreground/75">

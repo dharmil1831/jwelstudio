@@ -149,6 +149,7 @@
   pointer-events: none;
 }
 
+/* Load-time hero fade (above the fold) */
 .jp-fade-up {
   animation: jp-fade-up 0.65s ease-out both;
 }
@@ -161,6 +162,44 @@
 }
 .jp-fade-up-delay-3 {
   animation-delay: 0.24s;
+}
+
+/* Scroll-triggered reveal */
+.jp-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+  will-change: opacity, transform;
+}
+
+.jp-reveal.jp-inview {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.jp-reveal-delay-1 {
+  transition-delay: 0.1s;
+}
+.jp-reveal-delay-2 {
+  transition-delay: 0.2s;
+}
+.jp-reveal-delay-3 {
+  transition-delay: 0.3s;
+}
+.jp-reveal-delay-4 {
+  transition-delay: 0.4s;
+}
+
+.jp-reveal.jp-reveal-scale {
+  transform: translateY(24px) scale(0.97);
+}
+
+.jp-reveal.jp-reveal-scale.jp-inview {
+  transform: translateY(0) scale(1);
 }
 
 .jp-float-soft {
@@ -232,6 +271,12 @@
   .jp-btn-shimmer::after,
   .jp-logo-glow {
     animation: none;
+  }
+
+  .jp-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 

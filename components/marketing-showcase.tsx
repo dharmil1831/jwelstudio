@@ -1,4 +1,5 @@
 import { HomeFaq } from "@/components/home-faq";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import type { HomePlaceholderSelection } from "@/lib/home-placeholders";
 import Link from "next/link";
 
@@ -59,7 +60,7 @@ export function MarketingShowcase({ images }: { images: HomePlaceholderSelection
           Your first 5 generations are free · no card needed
         </p>
 
-        <div className="relative mx-auto mt-10 flex w-full max-w-5xl flex-col items-center gap-4 px-4 sm:mt-14 sm:px-6 lg:flex-row lg:justify-center lg:gap-8">
+        <ScrollReveal className="relative mx-auto mt-10 flex w-full max-w-5xl flex-col items-center gap-4 px-4 sm:mt-14 sm:px-6 lg:flex-row lg:justify-center lg:gap-8">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={images.before}
@@ -90,17 +91,19 @@ export function MarketingShowcase({ images }: { images: HomePlaceholderSelection
             alt="Catalog-ready jewellery photo"
             className="jp-media h-44 w-full max-w-72 min-w-0 rounded-2xl object-cover shadow-sm sm:h-52 lg:max-w-64"
           />
-        </div>
+        </ScrollReveal>
       </section>
 
       <section id="process" className="mt-16 scroll-mt-20 bg-secondary/80 px-4 py-12 sm:mt-20 sm:px-6 sm:py-16">
         <div className="mx-auto max-w-6xl">
-          <h2 className="jp-heading text-center font-[family-name:var(--font-display)] text-[clamp(1.75rem,5vw,2.25rem)] font-normal text-balance">
-            How it works
-          </h2>
-          <span className="jp-heading-rule" />
+          <ScrollReveal>
+            <h2 className="jp-heading text-center font-[family-name:var(--font-display)] text-[clamp(1.75rem,5vw,2.25rem)] font-normal text-balance">
+              How it works
+            </h2>
+            <span className="jp-heading-rule" />
+          </ScrollReveal>
           <div className="mt-10 grid gap-6 sm:mt-14 lg:grid-cols-3 lg:gap-8">
-            <article className="jp-card jp-fade-up rounded-2xl p-5 sm:p-6">
+            <ScrollReveal as="article" delay={0} className="jp-card rounded-2xl p-5 sm:p-6">
               <p className="font-[family-name:var(--font-display)] text-2xl text-brand-gold-deep">01</p>
               <h3 className="jp-heading mt-3 font-[family-name:var(--font-display)] text-2xl">
                 Upload your photo
@@ -114,8 +117,8 @@ export function MarketingShowcase({ images }: { images: HomePlaceholderSelection
                 alt=""
                 className="jp-media mt-6 aspect-[4/3] w-full rounded-lg object-cover"
               />
-            </article>
-            <article className="jp-card jp-fade-up jp-fade-up-delay-1 rounded-2xl p-5 sm:p-6">
+            </ScrollReveal>
+            <ScrollReveal as="article" delay={1} className="jp-card rounded-2xl p-5 sm:p-6">
               <p className="font-[family-name:var(--font-display)] text-2xl text-brand-gold-deep">02</p>
               <h3 className="jp-heading mt-3 font-[family-name:var(--font-display)] text-2xl">
                 Pick your style
@@ -137,8 +140,8 @@ export function MarketingShowcase({ images }: { images: HomePlaceholderSelection
                   <p className="px-1 pb-1 text-[11px] text-foreground/60">Clean catalog background</p>
                 </figure>
               </div>
-            </article>
-            <article className="jp-card jp-fade-up jp-fade-up-delay-2 rounded-2xl p-5 sm:p-6">
+            </ScrollReveal>
+            <ScrollReveal as="article" delay={2} className="jp-card rounded-2xl p-5 sm:p-6">
               <p className="font-[family-name:var(--font-display)] text-2xl text-brand-gold-deep">03</p>
               <h3 className="jp-heading mt-3 font-[family-name:var(--font-display)] text-2xl">
                 Download and use
@@ -152,25 +155,32 @@ export function MarketingShowcase({ images }: { images: HomePlaceholderSelection
                 alt=""
                 className="jp-media mt-6 aspect-[4/3] w-full rounded-lg object-cover"
               />
-            </article>
+            </ScrollReveal>
           </div>
         </div>
       </section>
 
       <section id="gallery" className="scroll-mt-20 bg-background px-4 py-12 sm:px-6 sm:py-16">
-        <h2 className="jp-heading text-center font-[family-name:var(--font-display)] text-[clamp(1.75rem,5vw,2.25rem)] font-normal text-balance">
-          Studio
-        </h2>
-        <span className="jp-heading-rule" />
+        <ScrollReveal>
+          <h2 className="jp-heading text-center font-[family-name:var(--font-display)] text-[clamp(1.75rem,5vw,2.25rem)] font-normal text-balance">
+            Studio
+          </h2>
+          <span className="jp-heading-rule" />
+        </ScrollReveal>
         <div className="mx-auto mt-8 grid max-w-6xl grid-cols-2 gap-3 sm:mt-10 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-          {images.gallery.map((src) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+          {images.gallery.map((src, index) => (
+            <ScrollReveal
               key={src}
-              src={src}
-              alt=""
-              className="jp-media aspect-square w-full rounded-xl object-cover"
-            />
+              delay={(index % 4) as 0 | 1 | 2 | 3}
+              className="jp-reveal-scale"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={src}
+                alt=""
+                className="jp-media aspect-square w-full rounded-xl object-cover"
+              />
+            </ScrollReveal>
           ))}
         </div>
       </section>
