@@ -192,8 +192,16 @@ function isAcceptedImage(file: File): boolean {
 
 export function StudioApp({
   initialSession,
+  initialTab = "model",
+  initialMode = "model",
+  initialPlacement = "auto",
+  initialShot = "editorial",
 }: {
   initialSession?: { email: string; credits: number } | null;
+  initialTab?: StudioTab;
+  initialMode?: GenerationMode;
+  initialPlacement?: Placement;
+  initialShot?: Shot;
 }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -244,12 +252,12 @@ export function StudioApp({
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const [resultMime, setResultMime] = useState<string | null>(null);
   const [generationId, setGenerationId] = useState<string | null>(null);
-  const [tab, setTab] = useState<StudioTab>("model");
-  const [mode, setMode] = useState<GenerationMode>("model");
-  const [placement, setPlacement] = useState<Placement>("auto");
+  const [tab, setTab] = useState<StudioTab>(initialTab);
+  const [mode, setMode] = useState<GenerationMode>(initialMode);
+  const [placement, setPlacement] = useState<Placement>(initialPlacement);
   const [subject, setSubject] = useState<Subject>("auto");
   const [lookPreset, setLookPreset] = useState<LookPresetId>("auto");
-  const [shot, setShot] = useState<Shot>("editorial");
+  const [shot, setShot] = useState<Shot>(initialShot);
   const [framing, setFraming] = useState<Framing>("catalog");
   const [scene, setScene] = useState<Scene>("studio");
   const [vibe, setVibe] = useState<Vibe>("luxury");
@@ -273,7 +281,7 @@ export function StudioApp({
   const [canModelTemplates, setCanModelTemplates] = useState(false);
   const [modelTemplateId, setModelTemplateId] = useState<string | null>(null);
   const themePromptRef = useRef<string | null>(null);
-  const tabRef = useRef<StudioTab>("model");
+  const tabRef = useRef<StudioTab>(initialTab);
   const savingThemeRef = useRef(false);
   const savedResultUrlRef = useRef<string | null>(null);
   const [loading, setLoading] = useState(false);

@@ -3,6 +3,7 @@ import { JsonLd } from "@/components/json-ld";
 import { MarketingShowcase } from "@/components/marketing-showcase";
 import { MobileGuestHome } from "@/components/mobile-onboarding";
 import { StudioApp } from "@/components/studio-app";
+import { StudioJourney } from "@/components/studio-journey";
 import { getHomePlaceholders } from "@/lib/home-placeholders";
 import { getSessionUser } from "@/lib/session";
 import { homeFaqs, siteUrl } from "@/lib/site-seo";
@@ -54,19 +55,11 @@ export default async function Home() {
         </>
       ) : null}
       {user ? (
-        <main className="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6">
-          <section className="mx-auto hidden max-w-2xl text-center lg:block">
-            <h1 className="jp-heading font-[family-name:var(--font-display)] text-4xl font-normal leading-tight sm:text-5xl">
-              Model-ready jewelry visuals in minutes
-            </h1>
-            <span className="jp-heading-rule" />
-            <p className="mt-4 text-lg text-foreground/70">
-              Upload your piece, choose the look, and generate campaign shots — 5 free
-              generations for every new account.
-            </p>
-          </section>
-          <section id="studio" className="scroll-mt-20 mt-0 lg:mt-16">
-            <StudioApp />
+        <main className="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 sm:pt-10">
+          <section id="studio" className="scroll-mt-20">
+            <StudioJourney
+              initialSession={{ email: user.email, credits: user.credits }}
+            />
           </section>
         </main>
       ) : null}
