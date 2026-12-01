@@ -3,7 +3,6 @@ export type BrandVideoInput = {
   name: string;
   logoSrc: string | null;
   endCard: boolean;
-  /** A case opens from the center over the jewelry. The jewelry pixels stay the clip underneath. */
   unbox?: boolean;
 };
 
@@ -14,7 +13,7 @@ export type BrandVideoResult = {
 
 export function videoLengthLabel(clipSeconds: number, withEndCard: boolean): string {
   const clip = Math.max(1, Math.round(clipSeconds));
-  if (withEndCard) return `${clip}s clip + 3s brand card`;
+  if (withEndCard) return `${clip}s clip + 3s brand card · ~${clip + 3}s total`;
   return `Jewelry clip · ${clip}s`;
 }
 
@@ -62,18 +61,14 @@ const UNBOX_OPEN_END = 2.05;
 const UNBOX_FADE_END = 2.55;
 
 export type UnboxMotion = {
-  /** Hinge angle in degrees. 0 is shut. */
   openDeg: number;
-  /** 1 while the doors are drawn. */
   door: number;
-  /** Gold frame opacity. */
   frame: number;
   face: number;
   eased: number;
   thickness: number;
 };
 
-/** Shared timing for the saved file and the on-screen case. */
 export function unboxMotion(t: number): UnboxMotion | null {
   if (t >= UNBOX_FADE_END) return null;
   const openT = Math.min(1, Math.max(0, (t - UNBOX_SHUT) / (UNBOX_OPEN_END - UNBOX_SHUT)));
@@ -93,10 +88,6 @@ export function unboxMotion(t: number): UnboxMotion | null {
   };
 }
 
-/**
- * Closed jewelry case, then the two sides hinge open from the center.
- * Nothing slides upward. The frame fades once the piece is visible.
- */
 function paintUnboxLid(ctx: CanvasRenderingContext2D, w: number, h: number, t: number) {
   const motion = unboxMotion(t);
   if (!motion) return;
@@ -318,10 +309,6 @@ function pickRecorderMime(): string {
   return "";
 }
 
-/**
- * Plays the finished jewelry clip once and paints the shop mark on top.
- * The model is not asked to draw text. Returns a new video file.
- */
 export async function renderBrandedVideo(input: BrandVideoInput): Promise<BrandVideoResult> {
   const name = input.name.trim().slice(0, 40);
   const unbox = Boolean(input.unbox);

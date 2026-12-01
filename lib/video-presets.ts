@@ -340,4 +340,5 @@ export function generationFormatForAspect(
   return aspect === "horizontal" ? "landscape" : "instagram_story";
 }
 
-export const CREDIT_COST_PER_VIDEO = 5;
+/** User credits per video. ~12s @ 720p Omni costs more API than the old 6s clips. */
+export const CREDIT_COST_PER_VIDEO = 8;

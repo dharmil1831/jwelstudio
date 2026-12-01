@@ -116,9 +116,10 @@ export async function generateJewelryVideoWithGemini(params: {
       response_format: {
         type: "video",
         aspect_ratio: params.aspectRatio ?? "9:16",
+        // 720p Omni 1.2 Flash: strong jewelry fidelity at ~$0.07/s (cheaper than 1080p/Veo).
+        // 12s clip + optional 3s brand end card ≈ 15s finished marketing video.
         resolution: "720p",
-        // Shorter clips reduce morph/glitch risk and stay inside ~₹120–150 budget.
-        duration: "6s",
+        duration: "12s",
       },
       generation_config: {
         video_config: { task: "image_to_video" },

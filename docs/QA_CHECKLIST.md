@@ -19,7 +19,7 @@ Primary environment: **https://jwel-pixel.vercel.app**
 | Action | Cost | Code |
 |--------|------|------|
 | Model / background / batch image | **1** credit each | `CREDIT_COST_PER_GENERATION` in [`lib/users.ts`](../lib/users.ts) |
-| Video | **5** credits | `CREDIT_COST_PER_VIDEO` in [`lib/video-presets.ts`](../lib/video-presets.ts) |
+| Video | **8** credits | `CREDIT_COST_PER_VIDEO` in [`lib/video-presets.ts`](../lib/video-presets.ts) |
 | New account | **5** free generations (copy on studio/login) | Studio + login UX |
 
 | Feature | Min plan | Enforced in |
@@ -92,12 +92,12 @@ Hard refresh before starting. Use a clear jewelry photo (full piece visible).
 | P0-C1 | Fill brand name (+ phone/grams/logo optional) → generate image → **Preview share card** → download | Card readable; jewelry not cut; file downloads | | |
 | P0-C2 | On result row, look for **Share** / **WhatsApp** buttons | **Absent** (UI parked) | | |
 
-### P0.5 Video — Diamond only (5 credits)
+### P0.5 Video — Diamond only (8 credits)
 
 | ID | Steps | Expected | Pass? | Notes |
 |----|-------|----------|-------|-------|
 | P0-V1 | Video tab **without** jewelry upload | Generate **locked**; calm idle (not infinite sparkle “generating”) | | |
-| P0-V2 | Upload → Generate video | Loader only while API runs; credit **−5** on success | | |
+| P0-V2 | Upload → Generate video | Loader only while API runs; credit **−8** on success | | |
 | P0-V3 | When finished | Video **autoplays immediately** — no JP cover, no jewelry still as poster | | |
 
 ### P0.6 Mobile shell (&lt; `lg`)
@@ -173,7 +173,7 @@ UI: desktop aside + mobile Edit → Model. API: `POST /api/generate`.
 
 ### P1.5 Studio — Video
 
-API: `POST /api/generate-video`. Cost: **5** credits. Plan: **diamond**.
+API: `POST /api/generate-video`. Cost: **8** credits. Plan: **diamond**. ~12s @ 720p Omni + optional 3s brand card.
 
 | ID | Steps | Expected | Pass? | Notes |
 |----|-------|----------|-------|-------|
@@ -183,9 +183,9 @@ API: `POST /api/generate-video`. Cost: **5** credits. Plan: **diamond**.
 | P1-V4 | Cast jewelry-only vs on-model | Cast respected | | |
 | P1-V5 | Cast = model → subject + look options | Options visible and applied | | |
 | P1-V6 | Purpose + motion presets | Different motion character | | |
-| P1-V7 | Success path | −5 credits; video plays directly (no JP overlay, no upload poster) | | |
+| P1-V7 | Success path | −8 credits; video plays directly (no JP overlay, no upload poster) | | |
 | P1-V8 | Download video | File saves / plays locally | | |
-| P1-V9 | Insufficient credits (&lt; 5) | Clear error; no charge | | |
+| P1-V9 | Insufficient credits (&lt; 8) | Clear error; no charge | | |
 
 ### P1.6 Brand / festivals / share cards
 
@@ -269,7 +269,7 @@ Routes: `/admin/login`, `/admin` panel (users, payments, settings, generations).
 | ID | Steps | Expected | Pass? | Notes |
 |----|-------|----------|-------|-------|
 | P2-E1 | 0 credits → Generate image | Clear error; no result charged | | |
-| P2-E2 | &lt; 5 credits → Generate video | Clear error; no charge | | |
+| P2-E2 | &lt; 8 credits → Generate video | Clear error; no charge | | |
 | P2-E3 | Gold feature on Free/Silver (prompt/brand) | UI lock + server reject if forced | | |
 | P2-E4 | Video on non-Diamond | UI lock + server reject | | |
 | P2-E5 | Generate with no file (API or UI) | Blocked | | |

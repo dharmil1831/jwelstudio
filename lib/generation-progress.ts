@@ -3,7 +3,7 @@ export function estimatedGenerationPercent(
   elapsedSec: number,
   video: boolean,
 ): number {
-  const halfLife = video ? 28 : 9;
+  const halfLife = video ? 36 : 9;
   const raw = 1 - Math.exp(-elapsedSec / halfLife);
   return Math.min(video ? 94 : 96, Math.max(1, Math.round(raw * 100)));
 }
