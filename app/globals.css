@@ -1,12 +1,15 @@
 @import "tailwindcss";
 
-/* Soft Plum (theme A) — light page, purple CTAs, white cards */
+/* Soft Plum (theme A) — purple brand + rose-gold accents from JP logo */
 :root {
   --background: #e8e0f0;
   --foreground: #2a1f33;
   --primary: #7c5cbf;
   --secondary: #ffffff;
   --accent: #a78bfa;
+  --brand-gold: #c9a07a;
+  --brand-gold-bright: #e0c49a;
+  --brand-gold-deep: #9a7048;
 }
 
 @theme inline {
@@ -15,6 +18,9 @@
   --color-primary: #7c5cbf;
   --color-secondary: #ffffff;
   --color-accent: #a78bfa;
+  --color-brand-gold: #c9a07a;
+  --color-brand-gold-bright: #e0c49a;
+  --color-brand-gold-deep: #9a7048;
   --font-sans: var(--font-sans-family), "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display-family), "Newsreader", ui-serif, Georgia, serif;
   --animate-marquee: marquee 42s linear infinite;
@@ -26,6 +32,206 @@
     to {
       transform: translateX(-50%);
     }
+  }
+}
+
+/* Headings — Soft Plum purple */
+.jp-heading {
+  color: var(--primary);
+}
+
+.jp-heading-rule {
+  display: block;
+  margin-inline: auto;
+  margin-top: 0.75rem;
+  height: 2px;
+  width: 4rem;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--brand-gold) 20%,
+    var(--brand-gold-bright) 50%,
+    var(--brand-gold) 80%,
+    transparent
+  );
+}
+
+/* Cards — rose-gold border + hover lift/glow */
+.jp-card {
+  border: 1px solid color-mix(in srgb, var(--brand-gold) 45%, transparent);
+  background: var(--secondary);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.jp-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--brand-gold);
+  box-shadow:
+    0 18px 44px rgb(201 160 122 / 0.28),
+    0 0 0 1px rgb(201 160 122 / 0.35);
+}
+
+.jp-media {
+  border: 1px solid color-mix(in srgb, var(--brand-gold) 40%, transparent);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.jp-media:hover {
+  transform: translateY(-3px) scale(1.01);
+  border-color: var(--brand-gold);
+  box-shadow: 0 14px 36px rgb(201 160 122 / 0.26);
+}
+
+/* Buttons — smooth lift + gold shimmer */
+.jp-btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    filter 0.25s ease;
+}
+
+.jp-btn:hover {
+  transform: translateY(-2px);
+}
+
+.jp-btn:active {
+  transform: translateY(0);
+}
+
+.jp-btn-primary {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 10px 28px rgb(124 92 191 / 0.28);
+}
+
+.jp-btn-primary:hover {
+  background: color-mix(in srgb, var(--primary) 88%, #2a1f33);
+  box-shadow: 0 14px 34px rgb(124 92 191 / 0.36);
+}
+
+.jp-btn-gold {
+  border: 1px solid var(--brand-gold);
+  background: transparent;
+  color: var(--brand-gold-deep);
+}
+
+.jp-btn-gold:hover {
+  background: color-mix(in srgb, var(--brand-gold) 14%, transparent);
+  border-color: var(--brand-gold-deep);
+  box-shadow: 0 10px 28px rgb(201 160 122 / 0.22);
+}
+
+.jp-btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgb(255 255 255 / 0.28) 45%,
+    color-mix(in srgb, var(--brand-gold-bright) 55%, transparent) 52%,
+    transparent 70%
+  );
+  background-size: 220% 100%;
+  animation: jp-shimmer-slide 2.8s linear infinite;
+  pointer-events: none;
+}
+
+.jp-fade-up {
+  animation: jp-fade-up 0.65s ease-out both;
+}
+
+.jp-fade-up-delay-1 {
+  animation-delay: 0.08s;
+}
+.jp-fade-up-delay-2 {
+  animation-delay: 0.16s;
+}
+.jp-fade-up-delay-3 {
+  animation-delay: 0.24s;
+}
+
+.jp-float-soft {
+  animation: jp-float-soft 7s ease-in-out infinite;
+}
+
+@keyframes jp-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes jp-shimmer-slide {
+  from {
+    background-position: 200% center;
+  }
+  to {
+    background-position: -40% center;
+  }
+}
+
+@keyframes jp-float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes jp-gold-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 4px rgb(201 160 122 / 0.35));
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgb(201 160 122 / 0.55));
+  }
+}
+
+.jp-logo-glow {
+  animation: jp-gold-glow 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jp-card,
+  .jp-media,
+  .jp-btn {
+    transition: none;
+  }
+
+  .jp-card:hover,
+  .jp-media:hover,
+  .jp-btn:hover {
+    transform: none;
+  }
+
+  .jp-fade-up,
+  .jp-fade-up-delay-1,
+  .jp-fade-up-delay-2,
+  .jp-fade-up-delay-3,
+  .jp-float-soft,
+  .jp-btn-shimmer::after,
+  .jp-logo-glow {
+    animation: none;
   }
 }
 

@@ -20,11 +20,9 @@ export function DodoBuyButton({
   const isTopup = purchase === "topup";
 
   const subscribeClass =
-    tone === "featured"
-      ? "mt-8 w-full rounded-2xl bg-gradient-to-r from-primary to-accent py-3.5 text-sm font-semibold text-background shadow-[0_12px_32px_rgba(124,92,191,0.35)] disabled:opacity-50 hover:brightness-105"
-      : tone === "top"
-        ? "mt-8 w-full rounded-2xl bg-gradient-to-r from-accent to-primary py-3.5 text-sm font-semibold text-background shadow-[0_12px_32px_rgba(167,139,250,0.35)] disabled:opacity-50 hover:brightness-105"
-        : "mt-8 w-full rounded-2xl bg-primary py-3.5 text-sm font-semibold text-background disabled:opacity-50 hover:bg-accent hover:text-foreground";
+    tone === "featured" || tone === "top"
+      ? "jp-btn jp-btn-primary jp-btn-shimmer mt-8 w-full rounded-2xl py-3.5 text-sm font-semibold disabled:opacity-50"
+      : "jp-btn jp-btn-primary mt-8 w-full rounded-2xl py-3.5 text-sm font-semibold disabled:opacity-50";
 
   return (
     <div>
@@ -77,7 +75,7 @@ export function DodoBuyButton({
         }}
         className={
           isTopup
-            ? "mt-3 w-full rounded-2xl border border-primary/40 bg-secondary/80 py-3 text-sm font-semibold text-primary disabled:opacity-50 hover:bg-primary/10"
+            ? "jp-btn jp-btn-gold mt-3 w-full rounded-2xl bg-secondary/80 py-3 text-sm font-semibold disabled:opacity-50"
             : subscribeClass
         }
       >

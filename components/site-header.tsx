@@ -177,19 +177,25 @@ export function SiteHeader({
         </Link>
 
         <nav className="flex shrink-0 items-center gap-2 text-xs text-foreground/70 sm:gap-3 sm:text-sm">
-          <Link href="/pricing" className="hover:text-primary">
+          <Link
+            href="/pricing"
+            className="transition-colors duration-200 hover:text-primary"
+          >
             Pricing
           </Link>
-          <Link href="/gallery" className="hover:text-primary">
+          <Link
+            href="/gallery"
+            className="transition-colors duration-200 hover:text-primary"
+          >
             Studio
           </Link>
 
           {session === null ? (
             <Link
               href="/login"
-              className="rounded-full border border-primary/25 bg-secondary px-3 py-1.5 text-foreground/80 hover:border-primary"
+              className="jp-btn jp-btn-gold rounded-full bg-secondary px-3 py-1.5"
             >
-              Account
+              Sign in
             </Link>
           ) : authenticated && email ? (
             <>
@@ -234,7 +240,7 @@ export function SiteHeader({
                     setCreditsOpen(false);
                     setMenuOpen((open) => !open);
                   }}
-                  className="flex items-center gap-2 rounded-full border border-primary/25 bg-secondary py-1 pl-1 pr-3 shadow-sm transition hover:border-primary"
+                  className="jp-btn flex items-center gap-2 rounded-full border border-brand-gold/50 bg-secondary py-1 pl-1 pr-3 shadow-sm hover:border-brand-gold"
                 >
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-background">
                     {avatarLabel(email)}

@@ -292,7 +292,7 @@ export function LoginForm() {
           <button
             type="submit"
             disabled={loading || !email || password.length < 8}
-            className="w-full rounded-xl bg-primary py-3 text-sm font-semibold text-background disabled:opacity-40"
+            className="jp-btn jp-btn-primary w-full rounded-xl py-3 text-sm font-semibold disabled:opacity-40"
           >
             {loading ? "Creating account…" : "Create account"}
           </button>
@@ -331,7 +331,7 @@ export function LoginForm() {
           <button
             type="submit"
             disabled={loading || !loginEmail || !loginPassword}
-            className="w-full rounded-xl bg-primary py-3 text-sm font-semibold text-background disabled:opacity-40"
+            className="jp-btn jp-btn-primary w-full rounded-xl py-3 text-sm font-semibold disabled:opacity-40"
           >
             {loading ? "Logging in…" : "Log in"}
           </button>
@@ -377,7 +377,7 @@ export function LoginForm() {
             <button
               type="submit"
               disabled={loading || phoneLogin.replace(/\D/g, "").length < 10}
-              className="w-full rounded-xl bg-primary py-3 text-sm font-semibold text-background disabled:opacity-40"
+              className="jp-btn jp-btn-primary w-full rounded-xl py-3 text-sm font-semibold disabled:opacity-40"
             >
               {loading ? "Sending…" : "Send SMS code"}
             </button>
@@ -396,7 +396,7 @@ export function LoginForm() {
               <button
                 type="submit"
                 disabled={loading || phoneCode.length < 4}
-                className="w-full rounded-xl bg-primary py-3 text-sm font-semibold text-background disabled:opacity-40"
+                className="jp-btn jp-btn-primary w-full rounded-xl py-3 text-sm font-semibold disabled:opacity-40"
               >
                 {loading ? "Verifying…" : "Log in with OTP"}
               </button>
@@ -441,7 +441,7 @@ export function LoginForm() {
             <button
               type="submit"
               disabled={loading || !resetTarget}
-              className="w-full rounded-xl bg-primary py-3 text-sm font-semibold text-background disabled:opacity-40"
+              className="jp-btn jp-btn-primary w-full rounded-xl py-3 text-sm font-semibold disabled:opacity-40"
             >
               {loading ? "Sending code…" : "Send reset code"}
             </button>
@@ -486,7 +486,7 @@ export function LoginForm() {
                 disabled={
                   loading || resetCode.length < 4 || resetPassword.length < 8
                 }
-                className="w-full rounded-xl bg-primary py-3 text-sm font-semibold text-background disabled:opacity-40"
+                className="jp-btn jp-btn-primary w-full rounded-xl py-3 text-sm font-semibold disabled:opacity-40"
               >
                 {loading ? "Updating…" : "Update password"}
               </button>

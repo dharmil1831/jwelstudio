@@ -18,9 +18,10 @@ export default async function GalleryPage() {
         <Link href="/" className="hidden text-sm font-medium text-primary hover:text-accent lg:inline">
           ← Create
         </Link>
-        <h1 className="font-[family-name:var(--font-display)] text-3xl font-normal text-foreground lg:mt-6">
+        <h1 className="jp-heading font-[family-name:var(--font-display)] text-3xl font-normal lg:mt-6">
           Your Studio
         </h1>
+        <span className="jp-heading-rule !mx-0" />
         <p className="mt-2 text-foreground/70">Past generations from your account.</p>
         <div className="mt-6 lg:mt-10">
           <GalleryGrid />

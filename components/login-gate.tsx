@@ -63,7 +63,7 @@ export function LoginGate() {
         <div className="mt-6 flex flex-col gap-2 sm:flex-row">
           <Link
             href="/#studio"
-            className="flex-1 rounded-xl bg-primary py-3 text-center text-sm font-semibold text-background hover:bg-accent hover:text-foreground"
+            className="jp-btn jp-btn-primary jp-btn-shimmer flex-1 rounded-xl py-3 text-center text-sm font-semibold"
           >
             Go to studio
           </Link>

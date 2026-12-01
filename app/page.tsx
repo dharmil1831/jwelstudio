@@ -29,9 +29,10 @@ export default async function Home() {
               <StudioApp />
             </MobileGuestHome>
             <section className="px-4 pb-4 pt-10 text-center">
-              <h1 className="font-[family-name:var(--font-display)] text-3xl font-normal leading-tight text-foreground">
+              <h1 className="jp-heading font-[family-name:var(--font-display)] text-3xl font-normal leading-tight">
                 Model shots and videos from one photo.
               </h1>
+              <span className="jp-heading-rule" />
               <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-foreground/70">
                 Pick a look. Jwelpixel puts your jewelry on a model, or on a clean backdrop.
               </p>
@@ -55,9 +56,10 @@ export default async function Home() {
       {user ? (
         <main className="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6">
           <section className="mx-auto hidden max-w-2xl text-center lg:block">
-            <h1 className="font-[family-name:var(--font-display)] text-4xl font-normal leading-tight text-foreground sm:text-5xl">
+            <h1 className="jp-heading font-[family-name:var(--font-display)] text-4xl font-normal leading-tight sm:text-5xl">
               Model-ready jewelry visuals in minutes
             </h1>
+            <span className="jp-heading-rule" />
             <p className="mt-4 text-lg text-foreground/70">
               Upload your piece, choose the look, and generate campaign shots — 5 free
               generations for every new account.

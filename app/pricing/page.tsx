@@ -65,12 +65,13 @@ export default async function PricingPage({
         </div>
 
         <div className="mx-auto mt-12 max-w-3xl text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">
-            Pricing
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-gold-deep">
+            ✦ Pricing
           </p>
-          <h1 className="mt-4 font-[family-name:var(--font-display)] text-4xl font-normal tracking-tight text-foreground sm:text-5xl md:text-[3.35rem]">
+          <h1 className="jp-heading mt-4 font-[family-name:var(--font-display)] text-4xl font-normal tracking-tight sm:text-5xl md:text-[3.35rem]">
             Simple, transparent pricing
           </h1>
+          <span className="jp-heading-rule" />
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-foreground/65 sm:text-lg">
             Start with 5 free generations. Subscribe monthly for credits that
             renew — Silver → Gold → Platinum → Diamond.

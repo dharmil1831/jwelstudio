@@ -13,14 +13,19 @@ export function MarketingShowcase({ images }: { images: HomePlaceholderSelection
   const strip = marqueeSources(images.hero);
   return (
     <div className="w-full min-w-0 bg-background text-foreground">
-      <section className="pt-10 text-center sm:pt-16">
-        <p className="px-4 text-[11px] font-semibold tracking-[0.18em] text-primary sm:tracking-[0.32em]">
-          MODEL SHOTS & VIDEOS
+      <section className="relative overflow-hidden pt-10 text-center sm:pt-16">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(124,92,191,0.16),transparent_55%)]"
+        />
+        <p className="jp-fade-up relative px-4 text-[11px] font-semibold tracking-[0.18em] text-brand-gold-deep sm:tracking-[0.32em]">
+          ✦ MODEL SHOTS & VIDEOS
         </p>
-        <h1 className="mx-auto mt-5 max-w-4xl px-4 font-[family-name:var(--font-display)] text-[clamp(2rem,7vw,3.75rem)] leading-[1.08] font-normal text-balance text-foreground sm:px-6">
+        <h1 className="jp-heading jp-fade-up jp-fade-up-delay-1 relative mx-auto mt-5 max-w-4xl px-4 font-[family-name:var(--font-display)] text-[clamp(2rem,7vw,3.75rem)] leading-[1.08] font-normal text-balance sm:px-6">
           Model shots and videos from one photo.
         </h1>
-        <div className="mt-8 overflow-hidden sm:mt-10">
+        <span className="jp-heading-rule relative" />
+        <div className="relative mt-8 overflow-hidden sm:mt-10">
           <div className="flex w-max animate-marquee gap-3 sm:gap-4">
             {strip.map((src, index) => (
               // eslint-disable-next-line @next/next/no-img-element
@@ -28,68 +33,76 @@ export function MarketingShowcase({ images }: { images: HomePlaceholderSelection
                 key={`${src}-${index}`}
                 src={src}
                 alt=""
-                className="h-36 w-52 shrink-0 rounded-2xl object-cover sm:h-52 sm:w-72 lg:h-64 lg:w-80"
+                className="jp-media h-36 w-52 shrink-0 rounded-2xl object-cover sm:h-52 sm:w-72 lg:h-64 lg:w-80"
               />
             ))}
           </div>
         </div>
-        <p className="mx-auto mt-8 max-w-md px-4 text-sm leading-relaxed text-foreground/70 sm:px-6">
+        <p className="jp-fade-up jp-fade-up-delay-2 relative mx-auto mt-8 max-w-md px-4 text-sm leading-relaxed text-foreground/70 sm:px-6">
           Pick a look. Jwelpixel puts your jewelry on a model, or on a clean backdrop.
         </p>
-        <Link
-          href="/login"
-          className="mt-8 inline-flex rounded-full bg-primary px-8 py-3 text-sm font-semibold tracking-wide text-white hover:bg-primary/90"
-        >
-          Start creating
-        </Link>
-        <p className="mt-4 text-sm text-foreground/70">
+        <div className="jp-fade-up jp-fade-up-delay-3 relative mt-8 flex flex-wrap items-center justify-center gap-3 px-4">
+          <Link
+            href="/login"
+            className="jp-btn jp-btn-primary jp-btn-shimmer inline-flex rounded-full px-8 py-3 text-sm font-semibold tracking-wide"
+          >
+            Start creating
+          </Link>
+          <Link
+            href="/pricing"
+            className="jp-btn jp-btn-gold inline-flex rounded-full px-7 py-3 text-sm font-semibold tracking-wide"
+          >
+            View plans
+          </Link>
+        </div>
+        <p className="relative mt-4 text-sm text-foreground/70">
           Your first 5 generations are free · no card needed
         </p>
 
-        <div className="mx-auto mt-10 flex w-full max-w-5xl flex-col items-center gap-4 px-4 sm:mt-14 sm:px-6 lg:flex-row lg:justify-center lg:gap-8">
+        <div className="relative mx-auto mt-10 flex w-full max-w-5xl flex-col items-center gap-4 px-4 sm:mt-14 sm:px-6 lg:flex-row lg:justify-center lg:gap-8">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={images.before}
             alt="Plain jewellery photo"
-            className="h-44 w-full max-w-72 min-w-0 rounded-2xl object-cover shadow-sm ring-1 ring-primary/15 sm:h-52 lg:max-w-64"
+            className="jp-media h-44 w-full max-w-72 min-w-0 rounded-2xl object-cover shadow-sm sm:h-52 lg:max-w-64"
           />
-          <span aria-hidden className="text-2xl text-primary lg:hidden">
+          <span aria-hidden className="text-2xl text-brand-gold lg:hidden">
             ↓
           </span>
-          <span aria-hidden className="hidden text-2xl text-primary lg:inline">
+          <span aria-hidden className="hidden text-2xl text-brand-gold lg:inline">
             →
           </span>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/brand/jwelpixel-emblem-v4.png"
             alt="Jwelpixel"
-            className="h-24 w-24 shrink-0 object-contain sm:h-28 sm:w-28"
+            className="jp-logo-glow jp-float-soft h-24 w-24 shrink-0 object-contain sm:h-28 sm:w-28"
           />
-          <span aria-hidden className="text-2xl text-primary lg:hidden">
+          <span aria-hidden className="text-2xl text-brand-gold lg:hidden">
             ↓
           </span>
-          <span aria-hidden className="hidden text-2xl text-primary lg:inline">
+          <span aria-hidden className="hidden text-2xl text-brand-gold lg:inline">
             →
           </span>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={images.after}
             alt="Catalog-ready jewellery photo"
-            className="h-44 w-full max-w-72 min-w-0 rounded-2xl object-cover shadow-sm ring-1 ring-primary/15 sm:h-52 lg:max-w-64"
+            className="jp-media h-44 w-full max-w-72 min-w-0 rounded-2xl object-cover shadow-sm sm:h-52 lg:max-w-64"
           />
         </div>
       </section>
 
-      <section id="process" className="mt-16 scroll-mt-20 bg-secondary px-4 py-12 sm:mt-20 sm:px-6 sm:py-16">
+      <section id="process" className="mt-16 scroll-mt-20 bg-secondary/80 px-4 py-12 sm:mt-20 sm:px-6 sm:py-16">
         <div className="mx-auto max-w-6xl">
-          <h2 className="text-center font-[family-name:var(--font-display)] text-[clamp(1.75rem,5vw,2.25rem)] font-normal text-balance text-foreground">
+          <h2 className="jp-heading text-center font-[family-name:var(--font-display)] text-[clamp(1.75rem,5vw,2.25rem)] font-normal text-balance">
             How it works
           </h2>
-          <span className="mx-auto mt-3 block h-px w-16 bg-primary" />
-          <div className="mt-10 grid gap-10 sm:mt-14 lg:grid-cols-3 lg:gap-12">
-            <article>
-              <p className="font-[family-name:var(--font-display)] text-2xl text-accent">01</p>
-              <h3 className="mt-3 font-[family-name:var(--font-display)] text-2xl text-foreground">
+          <span className="jp-heading-rule" />
+          <div className="mt-10 grid gap-6 sm:mt-14 lg:grid-cols-3 lg:gap-8">
+            <article className="jp-card jp-fade-up rounded-2xl p-5 sm:p-6">
+              <p className="font-[family-name:var(--font-display)] text-2xl text-brand-gold-deep">01</p>
+              <h3 className="jp-heading mt-3 font-[family-name:var(--font-display)] text-2xl">
                 Upload your photo
               </h3>
               <p className="mt-3 max-w-xs text-sm leading-relaxed text-foreground/70">
@@ -99,25 +112,25 @@ export function MarketingShowcase({ images }: { images: HomePlaceholderSelection
               <img
                 src={images.stepUpload}
                 alt=""
-                className="mt-6 aspect-[4/3] w-full rounded-lg object-cover"
+                className="jp-media mt-6 aspect-[4/3] w-full rounded-lg object-cover"
               />
             </article>
-            <article>
-              <p className="font-[family-name:var(--font-display)] text-2xl text-accent">02</p>
-              <h3 className="mt-3 font-[family-name:var(--font-display)] text-2xl text-foreground">
+            <article className="jp-card jp-fade-up jp-fade-up-delay-1 rounded-2xl p-5 sm:p-6">
+              <p className="font-[family-name:var(--font-display)] text-2xl text-brand-gold-deep">02</p>
+              <h3 className="jp-heading mt-3 font-[family-name:var(--font-display)] text-2xl">
                 Pick your style
               </h3>
               <p className="mt-3 max-w-xs text-sm leading-relaxed text-foreground/70">
                 Choose a model look or a clean backdrop, then the size.
               </p>
               <div className="mt-6 grid grid-cols-2 gap-3">
-                <figure className="rounded-lg bg-background p-2">
+                <figure className="jp-card rounded-lg bg-background p-2">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={images.stepModel} alt="" className="aspect-square w-full rounded object-cover" />
                   <figcaption className="px-1 pt-2 text-xs font-semibold text-foreground">Model</figcaption>
                   <p className="px-1 pb-1 text-[11px] text-foreground/60">Worn on a model</p>
                 </figure>
-                <figure className="rounded-lg bg-background p-2">
+                <figure className="jp-card rounded-lg bg-background p-2">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={images.stepBackdrop} alt="" className="aspect-square w-full rounded object-cover" />
                   <figcaption className="px-1 pt-2 text-xs font-semibold text-foreground">Backdrop</figcaption>
@@ -125,9 +138,9 @@ export function MarketingShowcase({ images }: { images: HomePlaceholderSelection
                 </figure>
               </div>
             </article>
-            <article>
-              <p className="font-[family-name:var(--font-display)] text-2xl text-accent">03</p>
-              <h3 className="mt-3 font-[family-name:var(--font-display)] text-2xl text-foreground">
+            <article className="jp-card jp-fade-up jp-fade-up-delay-2 rounded-2xl p-5 sm:p-6">
+              <p className="font-[family-name:var(--font-display)] text-2xl text-brand-gold-deep">03</p>
+              <h3 className="jp-heading mt-3 font-[family-name:var(--font-display)] text-2xl">
                 Download and use
               </h3>
               <p className="mt-3 max-w-xs text-sm leading-relaxed text-foreground/70">
@@ -137,7 +150,7 @@ export function MarketingShowcase({ images }: { images: HomePlaceholderSelection
               <img
                 src={images.stepDownload}
                 alt=""
-                className="mt-6 aspect-[4/3] w-full rounded-lg object-cover"
+                className="jp-media mt-6 aspect-[4/3] w-full rounded-lg object-cover"
               />
             </article>
           </div>
@@ -145,14 +158,19 @@ export function MarketingShowcase({ images }: { images: HomePlaceholderSelection
       </section>
 
       <section id="gallery" className="scroll-mt-20 bg-background px-4 py-12 sm:px-6 sm:py-16">
-        <h2 className="text-center font-[family-name:var(--font-display)] text-[clamp(1.75rem,5vw,2.25rem)] font-normal text-balance text-foreground">
+        <h2 className="jp-heading text-center font-[family-name:var(--font-display)] text-[clamp(1.75rem,5vw,2.25rem)] font-normal text-balance">
           Studio
         </h2>
-        <span className="mx-auto mt-3 block h-px w-16 bg-primary" />
-        <div className="mx-auto mt-8 grid max-w-6xl grid-cols-2 gap-2 sm:mt-10 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
+        <span className="jp-heading-rule" />
+        <div className="mx-auto mt-8 grid max-w-6xl grid-cols-2 gap-3 sm:mt-10 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
           {images.gallery.map((src) => (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={src} src={src} alt="" className="aspect-square w-full rounded-xl object-cover" />
+            <img
+              key={src}
+              src={src}
+              alt=""
+              className="jp-media aspect-square w-full rounded-xl object-cover"
+            />
           ))}
         </div>
       </section>

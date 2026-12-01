@@ -20,9 +20,10 @@ export default async function LoginPage() {
         <Link href="/" className="text-sm font-medium text-primary hover:text-accent">
           ← Back home
         </Link>
-        <h1 className="mt-8 font-[family-name:var(--font-display)] text-3xl font-normal text-foreground">
+        <h1 className="jp-heading mt-8 font-[family-name:var(--font-display)] text-3xl font-normal">
           Welcome to Jwelpixel
         </h1>
+        <span className="jp-heading-rule !mx-0" />
         <p className="mt-2 text-foreground/70">
           See how the app works, then continue with Gmail to create your account.
         </p>
