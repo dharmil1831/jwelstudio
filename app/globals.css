@@ -10,8 +10,8 @@
   --brand-gold: #c9a07a;
   --brand-gold-bright: #e0c49a;
   --brand-gold-deep: #9a7048;
-  /* Deep amethyst from JP gemstone — used for headings */
-  --heading: #4a1f73;
+  /* Same deep purple as “JWEL” in the wordmark logo */
+  --heading: #402058;
 }
 
 @theme inline {
@@ -23,7 +23,7 @@
   --color-brand-gold: #c9a07a;
   --color-brand-gold-bright: #e0c49a;
   --color-brand-gold-deep: #9a7048;
-  --color-heading: #4a1f73;
+  --color-heading: #402058;
   --font-sans: var(--font-sans-family), "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display-family), "Newsreader", ui-serif, Georgia, serif;
   --animate-marquee: marquee 42s linear infinite;
