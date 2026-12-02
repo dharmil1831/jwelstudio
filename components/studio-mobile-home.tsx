@@ -488,7 +488,7 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
 
   return (
     <div className="flex h-full min-h-0 flex-col bg-background font-sans text-foreground">
-      <header className="relative z-10 flex items-center gap-2 border-b border-primary/15 bg-background px-4 pb-2.5 pt-3 shadow-[0_2px_12px_rgba(76,45,120,0.10)]">
+      <header className="relative z-10 flex items-center gap-2 border-b border-primary/15 bg-background px-4 pb-3.5 pt-3.5 shadow-[0_2px_12px_rgba(76,45,120,0.10)]">
         <button
           type="button"
           onClick={() => showScreen("home")}
@@ -499,7 +499,7 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
           <img
             src="/brand/jwelpixel-logo-v7.png"
             alt="Jwelpixel"
-            className="h-8 w-auto max-w-full object-contain object-left"
+            className="h-11 w-auto max-w-full object-contain object-left"
           />
         </button>
         <span className="min-w-2 flex-1" />

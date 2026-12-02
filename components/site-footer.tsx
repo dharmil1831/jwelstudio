@@ -30,7 +30,7 @@ export function SiteFooter() {
                 alt="Jwelpixel — AI jewelry studio"
                 width={991}
                 height={263}
-                className="h-12 w-auto object-contain object-left"
+                className="h-16 w-auto object-contain object-left"
               />
             </Link>
             <p className="mt-3 text-sm leading-relaxed text-foreground/60">

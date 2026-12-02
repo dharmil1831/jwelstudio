@@ -159,7 +159,7 @@ export function SiteHeader({
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-primary/15 bg-background/98 pt-[env(safe-area-inset-top)] shadow-[0_2px_12px_rgba(76,45,120,0.10)] backdrop-blur-md">
-      <div className="mx-auto flex w-full max-w-6xl items-center gap-2 px-3 py-2 sm:gap-3 sm:px-6 sm:py-3">
+      <div className="mx-auto flex w-full max-w-6xl items-center gap-2 px-3 py-3 sm:gap-3 sm:px-6 sm:py-4">
         <Link
           href="/"
           className="flex min-w-0 flex-1 items-center overflow-hidden hover:opacity-90"
@@ -172,7 +172,7 @@ export function SiteHeader({
             width={991}
             height={263}
             priority
-            className="h-8 w-auto max-w-full object-contain object-left sm:h-14"
+            className="h-11 w-auto max-w-full object-contain object-left sm:h-16 md:h-[4.5rem]"
           />
         </Link>
 
