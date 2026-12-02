@@ -79,7 +79,7 @@ export function StudioJourney({
   }
 
   return (
-    <section className="mx-auto max-w-6xl">
+    <section className="mx-auto w-full max-w-7xl">
       <ScrollReveal className="mx-auto max-w-2xl text-center">
         <h2 className="jp-heading font-[family-name:var(--font-display)] text-[clamp(1.75rem,5vw,2.75rem)] font-normal text-balance">
           How do you want to create today?
@@ -91,15 +91,16 @@ export function StudioJourney({
         </p>
       </ScrollReveal>
 
-      <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-8 grid w-full gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {CREATE_PATHS.map((item, index) => {
           const locked = item.id === "video" && !canVideo;
           return (
             <ScrollReveal
               key={item.id}
               delay={Math.min(index, 3) as 0 | 1 | 2 | 3}
+              className="min-w-0"
             >
-              <article className="jp-card flex h-full flex-col overflow-hidden rounded-[1.5rem] p-3">
+              <article className="jp-card flex h-full w-full flex-col overflow-hidden rounded-[1.5rem] p-3">
                 <div className="relative overflow-hidden rounded-xl">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img

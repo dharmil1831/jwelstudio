@@ -317,26 +317,34 @@ export function SiteHeader({
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-brand-gold/30 bg-[linear-gradient(180deg,rgba(255,255,255,0.97),rgba(243,238,248,0.95))] pt-[env(safe-area-inset-top)] shadow-[0_1px_0_rgba(76,45,120,0.06)] backdrop-blur-md">
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-3 py-2 sm:gap-3 sm:px-6 sm:py-2.5">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1.15fr)_auto_minmax(0,1fr)] items-center gap-3 px-3 py-3 sm:gap-4 sm:px-6 sm:py-3.5">
         <Link
           href="/"
-          className="flex min-h-11 min-w-0 items-center justify-self-start overflow-hidden hover:opacity-90"
+          className="flex min-w-0 items-center gap-3 justify-self-start hover:opacity-90"
           aria-label="Jwelpixel home"
         >
           <Image
-            src="/brand/jwelpixel-logo-v7.png"
+            src="/brand/jwelpixel-emblem-v7.png"
             unoptimized
-            alt="Jwelpixel — AI jewelry studio"
-            width={991}
-            height={263}
+            alt=""
+            width={255}
+            height={255}
             priority
-            className="h-10 w-auto max-w-[min(100%,11rem)] object-contain object-left sm:h-11 sm:max-w-[14rem] md:h-12 md:max-w-none"
+            className="h-12 w-12 shrink-0 object-contain drop-shadow-sm sm:h-14 sm:w-14 md:h-[4.25rem] md:w-[4.25rem]"
           />
+          <span className="min-w-0 leading-none">
+            <span className="block truncate font-[family-name:var(--font-display)] text-[1.15rem] font-semibold tracking-[0.02em] text-heading sm:text-[1.35rem] md:text-[1.55rem]">
+              JWELPIXEL
+            </span>
+            <span className="mt-1 block truncate text-[0.58rem] font-bold uppercase tracking-[0.18em] text-primary sm:text-[0.65rem] sm:tracking-[0.22em]">
+              AI Jewelry Studio
+            </span>
+          </span>
         </Link>
 
         <nav
           aria-label="Primary"
-          className="jp-nav-shell flex items-center justify-self-center gap-0.5 p-0.5 sm:gap-1 sm:p-1"
+          className="jp-nav-shell flex items-center justify-self-center gap-0.5 p-1 sm:gap-1 sm:p-1.5"
         >
           {navLinks.map((link) => (
             <Link
@@ -354,7 +362,7 @@ export function SiteHeader({
           ))}
         </nav>
 
-        <div className="flex min-h-11 items-center justify-self-end gap-2">
+        <div className="flex items-center justify-self-end gap-2">
           {accountControls}
         </div>
       </div>

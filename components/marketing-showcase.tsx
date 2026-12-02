@@ -65,7 +65,7 @@ export function MarketingShowcase({ images }: { images: HomePlaceholderSelection
           Your first 10 credits are free · includes 1 video try
         </p>
 
-        <ScrollReveal className="relative mx-auto mt-8 flex w-full max-w-5xl flex-col items-center gap-4 px-4 sm:mt-10 sm:px-6 lg:flex-row lg:justify-center lg:gap-8">
+        <ScrollReveal className="relative mx-auto mt-6 flex w-full max-w-5xl flex-col items-center gap-4 px-4 sm:mt-8 sm:px-6 lg:flex-row lg:justify-center lg:gap-8">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={images.before}
@@ -101,7 +101,7 @@ export function MarketingShowcase({ images }: { images: HomePlaceholderSelection
 
       <section
         id="process"
-        className="jp-home-process-band relative mt-10 scroll-mt-28 overflow-hidden px-4 py-10 sm:mt-14 sm:px-6 sm:py-12"
+        className="jp-home-process-band relative mt-4 scroll-mt-28 overflow-hidden px-4 py-8 sm:mt-6 sm:px-6 sm:py-10"
       >
         <div
           aria-hidden
