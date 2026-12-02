@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 
 type Settings = {
   loginTutorialVideoUrl: string;
+  videoFeatureTutorialUrl: string;
   featureVideoEnabled: boolean;
   featureSelfieEnabled: boolean;
   featureThemesEnabled: boolean;
@@ -28,7 +29,15 @@ export function AdminSettingsForm() {
       .then(async (r) => {
         const data = (await r.json()) as { settings?: Settings; error?: string };
         if (!r.ok) throw new Error(data.error ?? "Failed to load");
-        setSettings(data.settings ?? null);
+        const next = data.settings;
+        setSettings(
+          next
+            ? {
+                ...next,
+                videoFeatureTutorialUrl: next.videoFeatureTutorialUrl ?? "",
+              }
+            : null,
+        );
       })
       .catch((e) => setError(toUserFacingError(e, "Failed")))
       .finally(() => setLoading(false));
@@ -82,6 +91,27 @@ export function AdminSettingsForm() {
         <p className="mt-1 text-xs text-foreground/50">
           Shown on the login page — how to use the app &amp; features (not how to
           log in).
+        </p>
+      </div>
+
+      <div>
+        <label className="text-xs font-semibold uppercase tracking-wide text-foreground/55">
+          Video feature tutorial URL
+        </label>
+        <input
+          type="url"
+          value={settings.videoFeatureTutorialUrl}
+          onChange={(e) =>
+            setSettings({
+              ...settings,
+              videoFeatureTutorialUrl: e.target.value,
+            })
+          }
+          placeholder="https://www.youtube.com/watch?v=… or .mp4 URL"
+          className="mt-2 w-full rounded-lg border border-primary/25 bg-background/40 px-3 py-2 text-sm"
+        />
+        <p className="mt-1 text-xs text-foreground/50">
+          Shown in Studio → Video. If empty, the login tutorial video is reused.
         </p>
       </div>
 

@@ -2,6 +2,8 @@ import { prisma } from "@/lib/prisma";
 
 export type AppSettingsMap = {
   loginTutorialVideoUrl: string;
+  /** Tutorial shown on the Studio video tab (falls back to login tutorial URL). */
+  videoFeatureTutorialUrl: string;
   featureVideoEnabled: boolean;
   featureSelfieEnabled: boolean;
   featureThemesEnabled: boolean;
@@ -13,6 +15,7 @@ export type AppSettingsMap = {
 
 const DEFAULTS: AppSettingsMap = {
   loginTutorialVideoUrl: "",
+  videoFeatureTutorialUrl: "",
   featureVideoEnabled: true,
   featureSelfieEnabled: true,
   featureThemesEnabled: true,
@@ -33,8 +36,11 @@ export async function getAppSettings(): Promise<AppSettingsMap> {
     const rows = await prisma.appSetting.findMany();
     const map = { ...DEFAULTS };
     for (const row of rows) {
-      if (row.key === "loginTutorialVideoUrl") {
-        map.loginTutorialVideoUrl = row.value;
+      if (
+        row.key === "loginTutorialVideoUrl" ||
+        row.key === "videoFeatureTutorialUrl"
+      ) {
+        (map as Record<string, string>)[row.key] = row.value;
       } else if (row.key in DEFAULTS) {
         const k = row.key as keyof AppSettingsMap;
         if (typeof DEFAULTS[k] === "boolean") {

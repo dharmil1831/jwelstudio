@@ -39,9 +39,15 @@ export async function PATCH(req: Request) {
   if (typeof body.loginTutorialVideoUrl === "string") {
     partial.loginTutorialVideoUrl = body.loginTutorialVideoUrl.trim().slice(0, 500);
   }
+  if (typeof body.videoFeatureTutorialUrl === "string") {
+    partial.videoFeatureTutorialUrl = body.videoFeatureTutorialUrl
+      .trim()
+      .slice(0, 500);
+  }
   for (const key of [
     "featureVideoEnabled",
     "featureSelfieEnabled",
+    "featureThemesEnabled",
     "featureCustomPromptEnabled",
     "featureBrandEnabled",
     "featurePublicShareEnabled",

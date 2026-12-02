@@ -2,9 +2,10 @@
 
 import { FeatureJourneyTutorial } from "@/components/feature-journey-tutorial";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { TutorialVideoPlayer } from "@/components/tutorial-video-player";
 import { PLAN_TUTORIALS } from "@/lib/plan-tutorials";
 import type { PlanId } from "@/lib/entitlements";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export function PlanTutorials({
   initialPlan = "free",
@@ -14,8 +15,28 @@ export function PlanTutorials({
   const start =
     PLAN_TUTORIALS.find((plan) => plan.id === initialPlan)?.id ?? "free";
   const [activeId, setActiveId] = useState<PlanId>(start);
+  const [appVideoUrl, setAppVideoUrl] = useState<string | null>(null);
   const active =
     PLAN_TUTORIALS.find((plan) => plan.id === activeId) ?? PLAN_TUTORIALS[0];
+
+  useEffect(() => {
+    let cancelled = false;
+    void fetch("/api/tutorials", { cache: "no-store" })
+      .then(async (res) => {
+        const data = (await res.json()) as {
+          loginTutorial?: { embedUrl?: string | null };
+        };
+        if (cancelled) return;
+        const url = data.loginTutorial?.embedUrl;
+        setAppVideoUrl(typeof url === "string" && url ? url : null);
+      })
+      .catch(() => {
+        if (!cancelled) setAppVideoUrl(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   return (
     <ScrollReveal className="mt-14 space-y-6">
@@ -28,10 +49,18 @@ export function PlanTutorials({
         </h2>
         <span className="jp-heading-rule" />
         <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-foreground/65 sm:text-base">
-          Same walkthrough style as login — pick a plan and see the Jwelpixel
-          journey for that tier.
+          Watch the app tutorial, then pick a plan to see what that tier unlocks.
         </p>
       </div>
+
+      {appVideoUrl ? (
+        <div className="mx-auto max-w-2xl">
+          <TutorialVideoPlayer
+            embedUrl={appVideoUrl}
+            title="How to use Jwelpixel"
+          />
+        </div>
+      ) : null}
 
       <div className="flex flex-wrap items-center justify-center gap-2">
         {PLAN_TUTORIALS.map((plan) => {
