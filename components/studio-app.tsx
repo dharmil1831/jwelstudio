@@ -196,12 +196,14 @@ export function StudioApp({
   initialMode = "model",
   initialPlacement = "auto",
   initialShot = "editorial",
+  initialVideoCast = "product",
 }: {
   initialSession?: { email: string; credits: number } | null;
   initialTab?: StudioTab;
   initialMode?: GenerationMode;
   initialPlacement?: Placement;
   initialShot?: Shot;
+  initialVideoCast?: VideoCastId;
 }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -268,7 +270,7 @@ export function StudioApp({
   const [videoPreset, setVideoPreset] = useState<VideoPresetId>("slow_orbit");
   const [videoAspect, setVideoAspect] = useState<VideoAspectId>("vertical");
   const [videoPurpose, setVideoPurpose] = useState<VideoPurposeId>("promotional");
-  const [videoCast, setVideoCast] = useState<VideoCastId>("product");
+  const [videoCast, setVideoCast] = useState<VideoCastId>(initialVideoCast);
   const [videoShopName, setVideoShopName] = useState("");
   const [videoLogoSrc, setVideoLogoSrc] = useState<string | null>(null);
   const [videoEndCard, setVideoEndCard] = useState(false);

@@ -58,7 +58,11 @@ export default async function Home() {
         <main className="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 sm:pt-10">
           <section id="studio" className="scroll-mt-20">
             <StudioJourney
-              initialSession={{ email: user.email, credits: user.credits }}
+              initialSession={{
+                email: user.email,
+                credits: user.credits,
+                plan: user.plan,
+              }}
             />
           </section>
         </main>
