@@ -167,7 +167,7 @@ export function StudioJourney({
                       href="/pricing"
                       className="jp-btn jp-btn-gold mt-5 block w-full rounded-xl py-3 text-center text-sm font-semibold"
                     >
-                      Unlock on Diamond
+                      Free try used · Diamond
                     </Link>
                   ) : (
                     <button

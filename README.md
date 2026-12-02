@@ -1,13 +1,13 @@
 # Jewel Studio
 
-AI model shots for jewelry: sign up with **email + password**, get **5 free generations**, then buy credits in **INR** via Razorpay.
+AI model shots for jewelry: sign up with **email + password**, get **10 free credits** (includes 1 video try), then buy credits. India pays in rupees. Other countries pay in dollars.
 
 ## Prerequisites
 
 - Node.js 20+
 - PostgreSQL — local, [Supabase](https://supabase.com), or [Neon](https://neon.tech)
 - [OpenAI API key](https://platform.openai.com/api-keys)
-- [Razorpay](https://dashboard.razorpay.com) test keys for payments — see [RAZORPAY.md](RAZORPAY.md)
+- [Paddle](https://vendors.paddle.com) seller account for payments
 
 ## Setup
 
@@ -60,13 +60,11 @@ If those env vars are missing, the app keeps using local disk (nothing breaks).
 - **5 credits** on first account (1 credit = 1 generation)
 - Same email (or phone, if provided) cannot register twice
 
-## Payments (Razorpay)
+## Payments (Paddle)
 
-Full setup: **[RAZORPAY.md](RAZORPAY.md)**
-
-1. Add `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` (test keys) to `.env`
-2. Log in → visit `/pricing` → **Buy with Razorpay**
-3. For production: add webhook `https://your-domain.com/api/razorpay/webhook` + `RAZORPAY_WEBHOOK_SECRET`
+1. Create the four packs in Paddle and add the price ids to `.env`
+2. Log in → visit `/pricing` → **Buy once**
+3. For production: notification URL `https://your-domain.com/api/paddle/webhook`
 
 ## Gallery
 
@@ -97,5 +95,5 @@ See [MOBILE.md](MOBILE.md) for PWA + Capacitor App Store path.
 | `POST /api/auth/logout` | Log out |
 | `POST /api/generate` | Generate model shot (auth required) |
 | `GET /api/generations` | User gallery |
-| `POST /api/razorpay/create-order` | Start INR checkout |
-| `POST /api/razorpay/verify` | Confirm payment |
+| `POST /api/paddle/checkout` | Start card checkout |
+| `POST /api/paddle/webhook` | Confirm payment and add credits |

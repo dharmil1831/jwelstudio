@@ -234,6 +234,7 @@ export function StudioApp({
   const [canThemes, setCanThemes] = useState(false);
   const [canSelfie, setCanSelfie] = useState(false);
   const [canVideo, setCanVideo] = useState(false);
+  const [videoTrialAvailable, setVideoTrialAvailable] = useState(false);
   const [customPrompt, setCustomPrompt] = useState("");
   const [promptConsent, setPromptConsent] = useState(false);
   const [selfieConsent, setSelfieConsent] = useState(false);
@@ -413,6 +414,7 @@ export function StudioApp({
             setCanThemes(Boolean(d.features?.themes));
             setCanSelfie(Boolean(d.features?.selfieTryOn));
             setCanVideo(Boolean(d.features?.videoGeneration));
+            setVideoTrialAvailable(Boolean(d.videoTrialAvailable));
           setCanModelTemplates(Boolean(d.features?.modelTemplates));
             if (d.authenticated && typeof d.credits === "number") {
             const nextPlan =
@@ -434,6 +436,7 @@ export function StudioApp({
               setCanThemes(false);
               setCanSelfie(false);
               setCanVideo(false);
+            setVideoTrialAvailable(false);
             setCanModelTemplates(false);
             setModelTemplateId(null);
             if (signedOut) {
@@ -466,6 +469,7 @@ export function StudioApp({
           setCanThemes(false);
           setCanSelfie(false);
           setCanVideo(false);
+          setVideoTrialAvailable(false);
           setCanModelTemplates(false);
           setModelTemplateId(null);
           setGenerationReady(null);
@@ -1331,6 +1335,10 @@ export function StudioApp({
 
       if (!res.ok) throw new Error(data.error ?? "Video failed");
       if (typeof data.credits === "number") syncCredits(data.credits);
+      if (videoTrialAvailable) {
+        setVideoTrialAvailable(false);
+        setCanVideo(false);
+      }
       const mime =
         typeof data.mimeType === "string" && data.mimeType.startsWith("video/")
           ? data.mimeType
@@ -1393,7 +1401,14 @@ export function StudioApp({
       setLoading(false);
       setBrandingVideo(false);
     }
-  }, [file, videoAspect, customPrompt, videoLogoSrc, ensurePromptAllowed]);
+  }, [
+    file,
+    videoAspect,
+    customPrompt,
+    videoLogoSrc,
+    ensurePromptAllowed,
+    videoTrialAvailable,
+  ]);
 
   const selectTab = useCallback((next: StudioTab) => {
     if (tabRef.current !== next) releaseSavedLook();
@@ -1681,7 +1696,7 @@ export function StudioApp({
         >
           Log in / Sign up
         </Link>
-        <p className="mt-3 text-xs text-foreground/55">5 free generations for new accounts.</p>
+        <p className="mt-3 text-xs text-foreground/55">10 free credits for new accounts (includes 1 video try).</p>
       </div>
       </>
     );
@@ -2125,6 +2140,9 @@ export function StudioApp({
           <div className="space-y-4">
             {!canVideo ? (
               <p className="rounded-lg bg-primary/10 px-3 py-2 text-[11px] text-foreground/65">
+                {plan === "free"
+                  ? "Your free video try is used. "
+                  : null}
                 Video unlocks on{" "}
                 <Link href="/pricing" className="font-medium text-primary underline">
                   Diamond
@@ -2133,6 +2151,12 @@ export function StudioApp({
               </p>
             ) : (
               <>
+                {videoTrialAvailable ? (
+                  <p className="rounded-lg bg-primary/10 px-3 py-2 text-[11px] text-foreground/65">
+                    Free plan includes <span className="font-medium text-foreground/80">1 video try</span>{" "}
+                    ({CREDIT_COST_PER_VIDEO} credits). Upgrade to Diamond for more.
+                  </p>
+                ) : null}
                 <div className="jp-card rounded-2xl p-3">
                   <p className="text-xs font-medium uppercase tracking-widest text-primary/90">
                     Your prompt

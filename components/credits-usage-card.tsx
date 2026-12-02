@@ -11,8 +11,8 @@ import Link from "next/link";
 
 export function planCreditAllotment(plan: PlanId | string | null | undefined): number {
   const id = normalizePlanId(plan);
-  if (id === "free") return 5;
-  return getCreditPacks().find((p) => p.id === id)?.credits ?? 5;
+  if (id === "free") return 10;
+  return getCreditPacks().find((p) => p.id === id)?.credits ?? 10;
 }
 
 function ringStyle(pct: number, color = "var(--primary)") {

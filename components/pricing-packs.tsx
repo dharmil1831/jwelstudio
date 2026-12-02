@@ -95,10 +95,12 @@ export function PricingPacks({
           <p className="mt-6 font-[family-name:var(--font-display)] text-4xl font-normal tracking-tight text-heading">
             Free
           </p>
-          <p className="mt-1 text-sm text-foreground/55">5 generations included</p>
+          <p className="mt-1 text-sm text-foreground/55">10 credits included</p>
 
           <ul className="mt-6 flex-1 space-y-3 text-sm text-foreground/70">
             {[
+              "10 starter credits (new accounts)",
+              "1 video try (uses 8 credits)",
               "Model shot & catalog background",
               "WhatsApp & Instagram formats",
               "Download-ready exports",

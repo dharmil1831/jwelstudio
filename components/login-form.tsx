@@ -249,7 +249,7 @@ export function LoginForm() {
         >
           <p className="text-sm text-foreground/70">
             Create an account with email and password. You get{" "}
-            <strong>5 free</strong> generations. Phone is optional (used for SMS
+            <strong>10 free</strong> credits (includes 1 video try). Phone is optional (used for SMS
             login / reset).
           </p>
           <input

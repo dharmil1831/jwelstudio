@@ -19,7 +19,7 @@ const primaryButtonClass =
 export function AuthPanel({
   onSignedIn,
   heading = "Sign in to Jwelpixel",
-  subheading = "First time here? Continue with Gmail. You get 5 free credits.",
+  subheading = "First time here? Continue with Gmail. You get 10 free credits.",
 }: {
   onSignedIn: () => void;
   heading?: string;
@@ -471,7 +471,7 @@ export function AuthSheet({
           heading="Sign in to continue"
           subheading={
             reason ??
-            "First time? Continue with Gmail. You get 5 free credits."
+            "First time? Continue with Gmail. You get 10 free credits."
           }
         />
       </div>

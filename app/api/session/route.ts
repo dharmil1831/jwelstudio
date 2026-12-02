@@ -6,10 +6,19 @@ import {
   isOpenAIConfigured,
 } from "@/lib/env";
 import { featuresForPlan } from "@/lib/entitlements";
-import { isRazorpayConfigured } from "@/lib/razorpay";
+import { isPaddleConfigured } from "@/lib/paddle";
 import { getSessionUser } from "@/lib/session";
 import { STARTING_CREDITS } from "@/lib/users";
+import { resolveVideoAccess } from "@/lib/video-access";
 import { NextResponse } from "next/server";
+
+export const dynamic = "force-dynamic";
+
+function sessionResponse(body: object) {
+  return NextResponse.json(body, {
+    headers: { "Cache-Control": "private, no-store, max-age=0" },
+  });
+}
 
 export async function GET() {
   const user = await getSessionUser();
@@ -19,7 +28,7 @@ export async function GET() {
 
   const base = {
     generationConfigured,
-    razorpayConfigured: isRazorpayConfigured(),
+    paddleConfigured: isPaddleConfigured(),
     startingCredits: STARTING_CREDITS,
     providers: {
       openai: isOpenAIConfigured(),
@@ -29,14 +38,18 @@ export async function GET() {
   };
 
   if (!user) {
-    return NextResponse.json({
+    return sessionResponse({
       authenticated: false,
       isAdmin,
       ...base,
     });
   }
 
-  return NextResponse.json({
+  const features = featuresForPlan(user.plan);
+  const videoAccess = await resolveVideoAccess(user.id, user.plan);
+  features.videoGeneration = videoAccess.allowed;
+
+  return sessionResponse({
     authenticated: true,
     user: {
       email: user.email,
@@ -45,7 +58,8 @@ export async function GET() {
     },
     credits: user.credits,
     plan: user.plan,
-    features: featuresForPlan(user.plan),
+    features,
+    videoTrialAvailable: videoAccess.trialAvailable,
     isAdmin,
     ...base,
     provider: preference,

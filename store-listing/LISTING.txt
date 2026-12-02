@@ -1,0 +1,67 @@
+Jwelpixel store listing copy
+Paste these fields into Play Console and App Store Connect.
+The pictures are in store-listing/play and store-listing/apple.
+
+App name
+Jwelpixel
+
+Package / bundle id already in the Android project
+com.jwelpixel.app
+
+Play Store title (30 characters max)
+Jwelpixel: Jewelry Photos
+
+Play short description (80 characters max, this one is 52)
+AI model shots and catalog photos for jewelry shops.
+
+App Store subtitle (30 characters max)
+AI jewelry model shots
+
+Category
+Play: Art & Design
+App Store: Photo & Video
+
+Full description
+Jwelpixel turns one photo of a jewelry piece into catalog stills and model shots.
+
+Jewelry shops upload a picture of a necklace, ring, earring, or bracelet. The app makes product photos and short videos they can post on WhatsApp, Instagram, and their website. One image uses one credit. One video uses eight credits.
+
+A new account starts with 10 free credits, including one video try. Monthly plans add credits each month:
+
+Silver — 20 credits — ₹749 in India, $9 elsewhere
+Gold — 50 credits (40 + 10 free) — ₹1,499 in India, $18 elsewhere
+Platinum — 100 credits (80 + 20 free) — ₹2,999 in India, $36 elsewhere
+Diamond — 230 credits (180 + 50 free) — ₹8,249 in India, $99 elsewhere
+
+Plans renew each month until they are cancelled. Credits already added stay on the account. Nothing is shipped.
+
+Sign in with Google or a phone number. Generated photos stay on that account.
+
+Links
+Website https://jwelpixel.xyz
+Privacy policy https://jwelpixel.xyz/privacy
+Terms https://jwelpixel.xyz/terms
+Refunds https://jwelpixel.xyz/refund
+Support page https://jwelpixel.xyz/contact
+Support email jwelpixel@gmail.com
+
+What to upload
+Play phone screenshots, in this order, 1080 x 1920:
+1. phone-01-welcome.png — the real app welcome screen
+2. phone-02-pricing.png — the real pricing screen
+3. phone-03-model-shots.png — lifestyle model shot
+4. phone-04-catalog-photos.png — lifestyle catalog still
+5. phone-05-close-ups.png — lifestyle close-up
+6. phone-06-listing-ready.png — lifestyle set photo
+
+Play also needs:
+icon-512.png (512 x 512)
+feature-graphic-1024x500.png (1024 x 500)
+
+App Store, when an iPhone app is submitted:
+icon-1024.png (1024 x 1024, no transparency)
+iphone-6.7-01 through iphone-6.7-06 (1290 x 2796, the 6.7-inch iPhone size)
+
+Upload the welcome and pricing screenshots first. Those are the live app. The other four are example jewelry photos for the listing, the kind of image the app is built to make.
+
+There is no iPhone app in the project yet, so the Apple files are ready to upload later. The Android app id is com.jwelpixel.app.

@@ -121,7 +121,7 @@ Routes: [`/login`](../app/login/page.tsx), `POST /api/auth/login`, `signup`, `se
 
 | ID | Steps | Expected | Pass? | Notes |
 |----|-------|----------|-------|-------|
-| P1-A1 | Sign up new email (if open) | Account created; ~5 free gens messaging | | |
+| P1-A1 | Sign up new email (if open) | Account created; ~10 free credits + 1 video try messaging | | |
 | P1-A2 | Login wrong password | Clear error; no session | | |
 | P1-A3 | Login correct password | Studio access | | |
 | P1-A4 | Phone OTP login (if MSG91 enabled) | OTP sent + login works | | |

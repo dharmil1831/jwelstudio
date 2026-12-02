@@ -18,9 +18,8 @@ export const siteName = "Jwelpixel";
 export const defaultTitle = "Jwelpixel — AI model shots for jewelry";
 
 export const defaultDescription =
-  "Turn one jewelry photo into model shots and catalog pictures. Jwelpixel is an AI studio for jewelry brands. New accounts get 5 free generations.";
+  "Turn one jewelry photo into model shots and catalog pictures. Jwelpixel is an AI studio for jewelry brands. New accounts get 10 free credits, including one video try.";
 
-/** Pages search engines should list. Account and admin screens stay out. */
 export const publicSeoRoutes = [
   { path: "/", changeFrequency: "weekly" as const, priority: 1 },
   { path: "/pricing", changeFrequency: "monthly" as const, priority: 0.8 },
@@ -60,7 +59,7 @@ export const homeFaqs = [
   },
   {
     question: "Is there a free trial?",
-    answer: "New accounts get 5 free generations. You do not need a card to start.",
+    answer: "New accounts get 10 free credits — enough for image tries plus one AI video. You do not need a card to start.",
   },
   {
     question: "Can I use the pictures in my shop?",

@@ -13,7 +13,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Pricing — Jwelpixel",
   description:
-    "Credit packs for jewelry model shots and videos. New accounts start with 5 free generations.",
+    "Credit packs for jewelry model shots and videos. New accounts start with 10 free credits, including one video try.",
   alternates: { canonical: "/pricing" },
 };
 
@@ -74,7 +74,7 @@ export default async function PricingPage({
           </h1>
           <span className="jp-heading-rule" />
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-foreground/65 sm:text-lg">
-            Start with 5 free generations. Subscribe monthly for credits that
+            Start with 10 free credits (enough for one video try). Subscribe monthly for credits that
             renew — Silver → Gold → Platinum → Diamond.
           </p>
         </ScrollReveal>

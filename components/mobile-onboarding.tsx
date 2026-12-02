@@ -46,7 +46,7 @@ function slidesFor(images: HomePlaceholderSelection): Slide[] {
     },
     {
       title: "Ready for Instagram & WhatsApp",
-      body: "Right sizes for posts, stories, and catalogs. Your first 5 images are free.",
+      body: "Right sizes for posts, stories, and catalogs. New accounts get 10 free credits, including one video try.",
       before: images.stepUpload,
       after: images.stepDownload,
     },

@@ -57,7 +57,7 @@ export function MarketingShowcase({ images }: { images: HomePlaceholderSelection
           </Link>
         </div>
         <p className="relative mt-4 text-sm text-foreground/70">
-          Your first 5 generations are free · no card needed
+          Your first 10 credits are free · includes 1 video try
         </p>
 
         <ScrollReveal className="relative mx-auto mt-10 flex w-full max-w-5xl flex-col items-center gap-4 px-4 sm:mt-14 sm:px-6 lg:flex-row lg:justify-center lg:gap-8">

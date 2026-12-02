@@ -1,11 +1,11 @@
 import { getAppSettings } from "@/lib/app-settings";
-import { canUseFeature } from "@/lib/entitlements";
 import { isVideoGenerationConfigured } from "@/lib/env";
 import { generateJewelryWithGemini } from "@/lib/gemini";
 import { generateJewelryVideoWithGemini } from "@/lib/gemini-video";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/session";
 import { storeGenerationVideo } from "@/lib/storage";
+import { resolveVideoAccess } from "@/lib/video-access";
 import {
   buildVideoModelStillPrompt,
   buildVideoPrompt,
@@ -37,14 +37,15 @@ export async function POST(req: Request) {
   }
 
   const settings = await getAppSettings();
-  if (
-    !canUseFeature(user.plan, "videoGeneration") ||
-    !settings.featureVideoEnabled
-  ) {
+  const videoAccess = await resolveVideoAccess(user.id, user.plan);
+  if (!settings.featureVideoEnabled || !videoAccess.allowed) {
     return NextResponse.json(
       {
-        error:
-          "AI video is available on the Diamond plan. Upgrade on Pricing.",
+        error: !settings.featureVideoEnabled
+          ? "AI video is not available right now."
+          : user.plan === "free"
+            ? "Your free video try is used. Upgrade to Diamond for more videos."
+            : "AI video is available on the Diamond plan. Upgrade on Pricing.",
       },
       { status: 403 },
     );

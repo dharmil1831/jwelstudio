@@ -509,7 +509,7 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
             onClick={() => props.onRequireSignIn?.()}
             className="shrink-0 rounded-full bg-white px-3 py-1.5 text-[11px] font-bold text-primary ring-1 ring-primary/25"
           >
-            Sign in · 5 free credits
+            Sign in · 10 free credits
           </button>
         ) : (
           <button
@@ -1581,7 +1581,7 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
                 : !canGenerate
                   ? "Upload jewelry to generate"
                   : props.guest
-                    ? "Generate · sign in for 5 free credits"
+                    ? "Generate · sign in for 10 free credits"
                   : tool === "video"
                     ? `Generate video · ${CREDIT_COST_PER_VIDEO} credits`
                     : hasBatchQueue
@@ -1599,7 +1599,7 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
               You&apos;re browsing as a guest
             </h2>
             <p className="mt-2 text-sm text-foreground/70">
-              Sign in to get 5 free credits. Your Studio and saved looks live in your account.
+              Sign in to get 10 free credits. Your Studio and saved looks live in your account.
             </p>
             <div className="mt-6 flex flex-col gap-2">
               <button

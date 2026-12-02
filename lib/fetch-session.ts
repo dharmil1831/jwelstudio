@@ -13,6 +13,8 @@ export type ClientSession = {
     videoGeneration?: boolean;
     modelTemplates?: boolean;
   };
+  /** Free plan one-time video try still available. */
+  videoTrialAvailable?: boolean;
 };
 
 let inflight: Promise<ClientSession> | null = null;
