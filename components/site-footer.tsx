@@ -2,9 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 const LINKS = [
-  { href: "/", label: "Create" },
-  { href: "/pricing", label: "Pricing" },
+  { href: "/#studio", label: "Create" },
   { href: "/gallery", label: "Studio" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/login", label: "Log in" },
 ] as const;
 

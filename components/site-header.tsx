@@ -157,12 +157,30 @@ export function SiteHeader({
   const credits = session?.credits;
   const plan = session?.plan ?? null;
 
+  const navLinks = [
+    {
+      href: "/#studio",
+      label: "Create",
+      active: pathname === "/",
+    },
+    {
+      href: "/gallery",
+      label: "Studio",
+      active: pathname.startsWith("/gallery"),
+    },
+    {
+      href: "/pricing",
+      label: "Pricing",
+      active: pathname.startsWith("/pricing"),
+    },
+  ] as const;
+
   return (
     <header className="sticky top-0 z-40 w-full border-b border-primary/15 bg-background/98 pt-[env(safe-area-inset-top)] shadow-[0_2px_12px_rgba(76,45,120,0.10)] backdrop-blur-md">
-      <div className="mx-auto flex w-full max-w-6xl items-center gap-2 px-3 py-3 sm:gap-3 sm:px-6 sm:py-4">
+      <div className="mx-auto flex w-full max-w-6xl items-center gap-3 px-3 py-3 sm:gap-5 sm:px-6 sm:py-4">
         <Link
           href="/"
-          className="flex min-w-0 flex-1 items-center overflow-hidden hover:opacity-90"
+          className="flex min-w-0 shrink items-center overflow-hidden hover:opacity-90"
           aria-label="Jwelpixel home"
         >
           <Image
@@ -176,30 +194,54 @@ export function SiteHeader({
           />
         </Link>
 
-        <nav className="flex shrink-0 items-center gap-2 text-xs text-foreground/70 sm:gap-3 sm:text-sm">
-          <Link
-            href="/pricing"
-            className="transition-colors duration-200 hover:text-primary"
-          >
-            Pricing
-          </Link>
-          <Link
-            href="/gallery"
-            className="transition-colors duration-200 hover:text-primary"
-          >
-            Studio
-          </Link>
+        <nav
+          aria-label="Primary"
+          className="ml-auto flex shrink-0 items-center gap-1 sm:gap-1.5"
+        >
+          <div className="mr-1 hidden items-center gap-0.5 sm:flex md:mr-2 md:gap-1">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={link.active ? "page" : undefined}
+                className={`rounded-full px-3.5 py-2 text-sm font-semibold tracking-wide transition-colors duration-200 ${
+                  link.active
+                    ? "bg-primary/12 text-heading"
+                    : "text-foreground/65 hover:bg-primary/8 hover:text-heading"
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-1 sm:hidden">
+            {navLinks.map((link) => (
+              <Link
+                key={`m-${link.href}`}
+                href={link.href}
+                aria-current={link.active ? "page" : undefined}
+                className={`rounded-full px-2.5 py-1.5 text-[11px] font-semibold tracking-wide transition-colors duration-200 ${
+                  link.active
+                    ? "bg-primary/12 text-heading"
+                    : "text-foreground/65 hover:text-heading"
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
 
           {session === null ? (
             <Link
               href="/login"
-              className="jp-btn jp-btn-gold rounded-full bg-secondary px-3 py-1.5"
+              className="jp-btn jp-btn-primary ml-1 rounded-full px-3.5 py-2 text-xs font-semibold sm:ml-2 sm:px-4 sm:text-sm"
             >
-              Sign in
+              Log in
             </Link>
           ) : authenticated && email ? (
             <>
-              <div className="relative" ref={creditsRef}>
+              <div className="relative ml-1 sm:ml-2" ref={creditsRef}>
                 <CreditsUsageChip
                   credits={typeof credits === "number" ? credits : null}
                   plan={plan}
@@ -242,7 +284,7 @@ export function SiteHeader({
                   }}
                   className="jp-btn flex items-center gap-2 rounded-full border border-brand-gold/50 bg-secondary py-1 pl-1 pr-3 shadow-sm hover:border-brand-gold"
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-background">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-background">
                     {avatarLabel(email)}
                   </span>
                   <span className="hidden max-w-[10rem] truncate text-left text-sm font-medium text-foreground sm:block">
@@ -265,6 +307,14 @@ export function SiteHeader({
                         {isAdmin ? " · Admin" : ""}
                       </p>
                     </div>
+                    <Link
+                      href="/#studio"
+                      role="menuitem"
+                      onClick={() => setMenuOpen(false)}
+                      className="block px-4 py-2 text-sm text-foreground/80 hover:bg-accent/30"
+                    >
+                      Create
+                    </Link>
                     <Link
                       href="/profile"
                       role="menuitem"
@@ -315,7 +365,7 @@ export function SiteHeader({
           ) : (
             <Link
               href="/login"
-              className="rounded-full bg-primary px-4 py-1.5 font-medium text-background hover:bg-accent hover:text-foreground"
+              className="jp-btn jp-btn-primary ml-1 rounded-full px-3.5 py-2 text-xs font-semibold sm:ml-2 sm:px-4 sm:text-sm"
             >
               Log in
             </Link>
