@@ -13,11 +13,16 @@ function marqueeSources(sources: string[]): string[] {
 export function MarketingShowcase({ images }: { images: HomePlaceholderSelection }) {
   const strip = marqueeSources(images.hero);
   return (
-    <div className="w-full min-w-0 bg-background text-foreground">
+    <div className="w-full min-w-0 text-foreground">
       <section className="relative overflow-hidden pt-10 text-center sm:pt-16">
+        <div aria-hidden className="jp-home-hero-glow pointer-events-none absolute inset-0" />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(124,92,191,0.16),transparent_55%)]"
+          className="pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full bg-brand-gold/20 blur-3xl"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-20 top-10 h-80 w-80 rounded-full bg-primary/25 blur-3xl"
         />
         <p className="jp-fade-up relative px-4 text-[11px] font-semibold tracking-[0.18em] text-brand-gold-deep sm:tracking-[0.32em]">
           ✦ MODEL SHOTS & VIDEOS
@@ -94,7 +99,14 @@ export function MarketingShowcase({ images }: { images: HomePlaceholderSelection
         </ScrollReveal>
       </section>
 
-      <section id="process" className="mt-16 scroll-mt-20 bg-secondary/80 px-4 py-12 sm:mt-20 sm:px-6 sm:py-16">
+      <section
+        id="process"
+        className="jp-home-process-band relative mt-16 scroll-mt-20 overflow-hidden px-4 py-12 sm:mt-20 sm:px-6 sm:py-16"
+      >
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(ellipse_at_top,rgba(124,92,191,0.14),transparent_70%)]"
+        />
         <div className="mx-auto max-w-6xl">
           <ScrollReveal>
             <h2 className="jp-heading text-center font-[family-name:var(--font-display)] text-[clamp(1.75rem,5vw,2.25rem)] font-normal text-balance">
@@ -160,14 +172,18 @@ export function MarketingShowcase({ images }: { images: HomePlaceholderSelection
         </div>
       </section>
 
-      <section id="gallery" className="scroll-mt-20 bg-background px-4 py-12 sm:px-6 sm:py-16">
-        <ScrollReveal>
+      <section id="gallery" className="relative scroll-mt-20 overflow-hidden px-4 py-12 sm:px-6 sm:py-16">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(201,160,122,0.12),transparent_65%)]"
+        />
+        <ScrollReveal className="relative">
           <h2 className="jp-heading text-center font-[family-name:var(--font-display)] text-[clamp(1.75rem,5vw,2.25rem)] font-normal text-balance">
             Studio
           </h2>
           <span className="jp-heading-rule" />
         </ScrollReveal>
-        <div className="mx-auto mt-8 grid max-w-6xl grid-cols-2 gap-3 sm:mt-10 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+        <div className="relative mx-auto mt-8 grid max-w-6xl grid-cols-2 gap-3 sm:mt-10 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
           {images.gallery.map((src, index) => (
             <ScrollReveal
               key={src}

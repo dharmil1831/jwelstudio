@@ -19,7 +19,7 @@ export default async function Home() {
   const homeImages = showMarketing ? await getHomePlaceholders() : null;
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="jp-home-atmosphere min-h-screen text-foreground">
       {showMarketing && homeImages ? (
         <>
           <div className="hidden lg:block">
@@ -29,12 +29,13 @@ export default async function Home() {
             <MobileGuestHome images={homeImages}>
               <StudioApp />
             </MobileGuestHome>
-            <section className="px-4 pb-4 pt-10 text-center">
-              <h1 className="jp-heading font-[family-name:var(--font-display)] text-3xl font-normal leading-tight">
+            <section className="relative overflow-hidden px-4 pb-4 pt-10 text-center">
+              <div aria-hidden className="jp-home-hero-glow pointer-events-none absolute inset-0" />
+              <h1 className="jp-heading relative font-[family-name:var(--font-display)] text-3xl font-normal leading-tight">
                 Model shots and videos from one photo.
               </h1>
-              <span className="jp-heading-rule" />
-              <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-foreground/70">
+              <span className="jp-heading-rule relative" />
+              <p className="relative mx-auto mt-3 max-w-md text-sm leading-relaxed text-foreground/70">
                 Pick a look. Jwelpixel puts your jewelry on a model, or on a clean backdrop.
               </p>
             </section>
@@ -57,8 +58,9 @@ export default async function Home() {
       {user ? (
         <>
           {/* Web only — guided create journey */}
-          <main className="mx-auto hidden max-w-6xl px-4 pb-20 pt-8 sm:px-6 sm:pt-10 lg:block">
-            <section id="studio" className="scroll-mt-20">
+          <main className="relative mx-auto hidden max-w-6xl px-4 pb-20 pt-8 sm:px-6 sm:pt-10 lg:block">
+            <div aria-hidden className="jp-home-hero-glow pointer-events-none absolute inset-x-0 top-0 h-[28rem]" />
+            <section id="studio" className="relative scroll-mt-20">
               <StudioJourney
                 initialSession={{
                   email: user.email,
