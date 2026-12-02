@@ -1,4 +1,5 @@
 import { PricingPacks } from "@/components/pricing-packs";
+import { PlanTutorials } from "@/components/plan-tutorials";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import {
   PLAN_FEATURE_BULLETS,
@@ -120,6 +121,8 @@ export default async function PricingPage({
               ],
           }))}
         />
+
+        <PlanTutorials initialPlan={user?.plan ?? "free"} />
       </div>
     </div>
   );

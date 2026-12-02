@@ -22,6 +22,7 @@ import { SelfieConsentFields } from "@/components/selfie-consent-fields";
 import { ImageLightbox } from "@/components/image-lightbox";
 import { PLAN_LABELS, normalizePlanId } from "@/lib/entitlements";
 import { BrandedVideoStage } from "@/components/video-brand-fields";
+import { VideoFeatureTutorial } from "@/components/video-feature-tutorial";
 import { VideoLogoField } from "@/components/video-logo-field";
 import { videoLengthLabel } from "@/lib/brand-video";
 import { VideoIdlePreview } from "@/components/video-idle-preview";
@@ -1351,6 +1352,7 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
               ) : null}
               {tool === "video" ? (
                 <div className="flex flex-col gap-3">
+                  <VideoFeatureTutorial compact />
                   {!props.canVideo ? (
                     <p className="text-xs text-foreground/70">
                       Video unlocks on Diamond.{" "}

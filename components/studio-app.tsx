@@ -11,6 +11,7 @@ import { PromptConsentFields } from "@/components/prompt-consent-fields";
 import { SelfieCameraModal } from "@/components/selfie-camera-modal";
 import { SelfieConsentFields } from "@/components/selfie-consent-fields";
 import { BrandedVideoStage } from "@/components/video-brand-fields";
+import { VideoFeatureTutorial } from "@/components/video-feature-tutorial";
 import { VideoLogoField } from "@/components/video-logo-field";
 import { renderBrandedVideo, videoLengthLabel } from "@/lib/brand-video";
 import { ImageLightbox } from "@/components/image-lightbox";
@@ -2138,6 +2139,7 @@ export function StudioApp({
 
         {tab === "video" ? (
           <div className="space-y-4">
+            <VideoFeatureTutorial />
             {!canVideo ? (
               <p className="rounded-lg bg-primary/10 px-3 py-2 text-[11px] text-foreground/65">
                 {plan === "free"
