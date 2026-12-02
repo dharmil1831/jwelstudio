@@ -32,28 +32,29 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  opacity: 0.7;
+  opacity: 0.55;
   background-image:
-    radial-gradient(rgba(64, 32, 88, 0.09) 1px, transparent 1px),
+    radial-gradient(rgba(64, 32, 88, 0.08) 1px, transparent 1px),
     linear-gradient(
       135deg,
       transparent 45%,
-      rgba(201, 160, 122, 0.12) 49%,
-      rgba(201, 160, 122, 0.12) 51%,
+      rgba(201, 160, 122, 0.1) 49%,
+      rgba(201, 160, 122, 0.1) 51%,
       transparent 55%
     ),
     linear-gradient(
       45deg,
       transparent 45%,
-      rgba(124, 92, 191, 0.08) 49%,
-      rgba(124, 92, 191, 0.08) 51%,
+      rgba(124, 92, 191, 0.07) 49%,
+      rgba(124, 92, 191, 0.07) 51%,
       transparent 55%
     );
   background-size:
     20px 20px,
     48px 48px,
     48px 48px;
-  mask-image: radial-gradient(ellipse 95% 80% at 50% 18%, #000 20%, transparent 82%);
+  /* Keep lattice continuous down the page — no hard fade into a flat band */
+  mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
 }
 
 .jp-home-atmosphere > * {
@@ -68,13 +69,9 @@
     radial-gradient(circle at 82% 24%, rgba(167, 139, 250, 0.18), transparent 40%);
 }
 
+/* Transparent so atmosphere + pattern show through — no mismatched flat strip */
 .jp-home-process-band {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.72) 0%,
-    rgba(244, 238, 250, 0.9) 55%,
-    rgba(232, 224, 240, 0.95) 100%
-  );
+  background: transparent;
 }
 
 .jp-nav-shell {

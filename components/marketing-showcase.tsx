@@ -101,12 +101,8 @@ export function MarketingShowcase({ images }: { images: HomePlaceholderSelection
 
       <section
         id="process"
-        className="jp-home-process-band relative mt-4 scroll-mt-28 overflow-hidden px-4 py-8 sm:mt-6 sm:px-6 sm:py-10"
+        className="jp-home-process-band relative mt-2 scroll-mt-28 overflow-hidden px-4 pb-8 pt-6 sm:mt-3 sm:px-6 sm:pb-10 sm:pt-7"
       >
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(ellipse_at_top,rgba(124,92,191,0.14),transparent_70%)]"
-        />
         <div className="mx-auto max-w-6xl">
           <ScrollReveal>
             <h2 className="jp-heading text-center font-[family-name:var(--font-display)] text-[clamp(1.75rem,5vw,2.25rem)] font-normal text-balance">
@@ -172,11 +168,7 @@ export function MarketingShowcase({ images }: { images: HomePlaceholderSelection
         </div>
       </section>
 
-      <section id="gallery" className="relative scroll-mt-28 overflow-hidden px-4 py-10 sm:px-6 sm:py-12">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(201,160,122,0.12),transparent_65%)]"
-        />
+      <section id="gallery" className="relative scroll-mt-28 overflow-hidden px-4 py-8 sm:px-6 sm:py-10">
         <ScrollReveal className="relative">
           <h2 className="jp-heading text-center font-[family-name:var(--font-display)] text-[clamp(1.75rem,5vw,2.25rem)] font-normal text-balance">
             Studio
