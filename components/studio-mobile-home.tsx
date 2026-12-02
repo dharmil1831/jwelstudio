@@ -21,7 +21,8 @@ import { PromptConsentFields } from "@/components/prompt-consent-fields";
 import { SelfieConsentFields } from "@/components/selfie-consent-fields";
 import { ImageLightbox } from "@/components/image-lightbox";
 import { PLAN_LABELS, normalizePlanId } from "@/lib/entitlements";
-import { BrandedVideoStage, VideoBrandFields } from "@/components/video-brand-fields";
+import { BrandedVideoStage } from "@/components/video-brand-fields";
+import { VideoLogoField } from "@/components/video-logo-field";
 import { videoLengthLabel } from "@/lib/brand-video";
 import { VideoIdlePreview } from "@/components/video-idle-preview";
 import { ThemesPanel, type ThemeListItem } from "@/components/themes-panel";
@@ -69,15 +70,6 @@ import {
   VIDEO_ASPECT_HINTS,
   VIDEO_ASPECT_IDS,
   VIDEO_ASPECT_LABELS,
-  VIDEO_CAST_HINTS,
-  VIDEO_PHOTO_LOCK_NOTE,
-  VIDEO_CAST_IDS,
-  VIDEO_CAST_LABELS,
-  VIDEO_PRESET_IDS,
-  VIDEO_PRESET_LABELS,
-  VIDEO_PURPOSE_HINTS,
-  VIDEO_PURPOSE_IDS,
-  VIDEO_PURPOSE_LABELS,
   type VideoAspectId,
   type VideoCastId,
   type VideoPresetId,
@@ -898,10 +890,10 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
                     <span className="relative mx-auto block aspect-square w-full max-w-sm bg-[#1a1224]">
                       <BrandedVideoStage
                         src={props.resultUrl}
-                        name={props.videoShopName}
+                        name=""
                         logoSrc={props.videoLogoSrc}
-                        endCard={props.videoEndCard}
-                        unbox={props.videoPurpose === "reveal"}
+                        endCard={Boolean(props.videoLogoSrc)}
+                        unbox={false}
                         live={!props.videoBrandedFile}
                         onDuration={props.videoBrandedFile ? undefined : props.onVideoSeconds}
                       />
@@ -1370,10 +1362,10 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
                   ) : null}
                   <div className="rounded-xl bg-secondary/50 p-3 ring-1 ring-brand-gold/30">
                     <p className="text-[11px] font-semibold uppercase tracking-wide text-primary">
-                      Video prompt
+                      Your prompt
                     </p>
                     <p className="mt-1 text-[11px] text-foreground/55">
-                      Describe motion/mood. Leave empty to use presets below.
+                      Write the motion and mood yourself for the ~12s clip.
                     </p>
                     <div className="mt-2">
                       <PromptConsentFields
@@ -1394,61 +1386,9 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
                   <p className="text-[11px] text-foreground/55">
                     {VIDEO_ASPECT_HINTS[props.videoAspect]}
                   </p>
-                  <Chips
-                    label="Show jewelry as"
-                    value={props.videoCast}
-                    options={VIDEO_CAST_IDS}
-                    labels={VIDEO_CAST_LABELS}
-                    onChange={props.onVideoCast}
-                  />
-                  <p className="text-[11px] text-foreground/55">
-                    {VIDEO_CAST_HINTS[props.videoCast]}
-                  </p>
-                  {props.videoCast === "model" ? (
-                    <>
-                      <Chips
-                        label="Model type"
-                        value={props.subject}
-                        options={SUBJECTS}
-                        labels={SUBJECT_LABELS}
-                        onChange={props.onSubject}
-                      />
-                      <Chips
-                        label="Campaign look"
-                        value={props.lookPreset}
-                        options={LOOK_PRESET_IDS}
-                        labels={LOOK_PRESET_LABELS}
-                        onChange={props.onLook}
-                      />
-                      <p className="text-[11px] leading-relaxed text-foreground/55">
-                        {VIDEO_PHOTO_LOCK_NOTE}
-                      </p>
-                    </>
-                  ) : null}
-                  <Chips
-                    label="Video type"
-                    value={props.videoPurpose}
-                    options={VIDEO_PURPOSE_IDS}
-                    labels={VIDEO_PURPOSE_LABELS}
-                    onChange={props.onVideoPurpose}
-                  />
-                  <p className="text-[11px] text-foreground/55">
-                    {VIDEO_PURPOSE_HINTS[props.videoPurpose]}
-                  </p>
-                  <Chips
-                    label="Camera / motion"
-                    value={props.videoPreset}
-                    options={VIDEO_PRESET_IDS}
-                    labels={VIDEO_PRESET_LABELS}
-                    onChange={props.onVideoPreset}
-                  />
-                  <VideoBrandFields
-                    name={props.videoShopName}
-                    onName={props.onVideoShopName}
+                  <VideoLogoField
                     logoSrc={props.videoLogoSrc}
                     onLogoFile={props.onPickVideoLogo}
-                    endCard={props.videoEndCard}
-                    onEndCard={props.onVideoEndCard}
                   />
                   <p className="text-[11px] text-foreground/50">
                     Costs {CREDIT_COST_PER_VIDEO} credits · may take a few minutes

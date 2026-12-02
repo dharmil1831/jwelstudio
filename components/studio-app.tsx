@@ -10,7 +10,8 @@ import { GenerationPreviewPlaceholder } from "@/components/generation-preview-pl
 import { PromptConsentFields } from "@/components/prompt-consent-fields";
 import { SelfieCameraModal } from "@/components/selfie-camera-modal";
 import { SelfieConsentFields } from "@/components/selfie-consent-fields";
-import { BrandedVideoStage, VideoBrandFields } from "@/components/video-brand-fields";
+import { BrandedVideoStage } from "@/components/video-brand-fields";
+import { VideoLogoField } from "@/components/video-logo-field";
 import { renderBrandedVideo, videoLengthLabel } from "@/lib/brand-video";
 import { ImageLightbox } from "@/components/image-lightbox";
 import { ShareImageButton } from "@/components/share-image-button";
@@ -46,15 +47,6 @@ import {
   VIDEO_ASPECT_HINTS,
   VIDEO_ASPECT_IDS,
   VIDEO_ASPECT_LABELS,
-  VIDEO_CAST_HINTS,
-  VIDEO_PHOTO_LOCK_NOTE,
-  VIDEO_CAST_IDS,
-  VIDEO_CAST_LABELS,
-  VIDEO_PRESET_IDS,
-  VIDEO_PRESET_LABELS,
-  VIDEO_PURPOSE_HINTS,
-  VIDEO_PURPOSE_IDS,
-  VIDEO_PURPOSE_LABELS,
   type VideoAspectId,
   type VideoCastId,
   type VideoPresetId,
@@ -1291,6 +1283,10 @@ export function StudioApp({
 
   const generateVideo = useCallback(async () => {
     if (!file) return;
+    if (!customPrompt.trim()) {
+      setError("Write a prompt for your video.");
+      return;
+    }
     if (!ensurePromptAllowed()) return;
     setLoading(true);
     setError(null);
@@ -1315,13 +1311,12 @@ export function StudioApp({
         body: JSON.stringify({
           imageBase64: base64,
           mimeType,
-          preset: videoPreset,
+          // Fixed defaults — UI is prompt + ratio + logo only.
+          preset: "slow_orbit",
           aspect: videoAspect,
-          purpose: videoPurpose,
-          cast: videoCast,
-          subject: videoCast === "model" ? subject : undefined,
-          lookPreset: videoCast === "model" ? lookPreset : undefined,
-          customPrompt: customPrompt.trim() || undefined,
+          purpose: "promotional",
+          cast: "product",
+          customPrompt: customPrompt.trim(),
         }),
         signal: controller.signal,
       });
@@ -1343,9 +1338,8 @@ export function StudioApp({
       const generation =
         typeof data.generationId === "string" ? data.generationId : null;
       if (generation) setGenerationId(generation);
-      const wantsBrand = Boolean(videoShopName.trim() || videoLogoSrc);
-      const wantsUnbox = videoPurpose === "reveal";
-      if (data.resultUrl && (wantsBrand || wantsUnbox)) {
+      const wantsBrand = Boolean(videoLogoSrc);
+      if (data.resultUrl && wantsBrand) {
         setLoading(false);
         setBrandingVideo(true);
         try {
@@ -1353,10 +1347,10 @@ export function StudioApp({
             src: generation
               ? `/api/generations/${encodeURIComponent(generation)}/file`
               : data.resultUrl,
-            name: videoShopName.trim(),
+            name: "",
             logoSrc: videoLogoSrc,
-            endCard: videoEndCard && wantsBrand,
-            unbox: wantsUnbox,
+            endCard: true,
+            unbox: false,
           });
           if (brandedUrlRef.current) URL.revokeObjectURL(brandedUrlRef.current);
           const localUrl = URL.createObjectURL(branded.blob);
@@ -1401,20 +1395,7 @@ export function StudioApp({
       setLoading(false);
       setBrandingVideo(false);
     }
-  }, [
-    file,
-    videoPreset,
-    videoAspect,
-    videoPurpose,
-    videoCast,
-    subject,
-    lookPreset,
-    customPrompt,
-    videoShopName,
-    videoLogoSrc,
-    videoEndCard,
-    ensurePromptAllowed,
-  ]);
+  }, [file, videoAspect, customPrompt, videoLogoSrc, ensurePromptAllowed]);
 
   const selectTab = useCallback((next: StudioTab) => {
     if (tabRef.current !== next) releaseSavedLook();
@@ -2156,12 +2137,11 @@ export function StudioApp({
               <>
                 <div className="jp-card rounded-2xl p-3">
                   <p className="text-xs font-medium uppercase tracking-widest text-primary/90">
-                    Video prompt
+                    Your prompt
                   </p>
                   <p className="mt-1 text-[11px] leading-relaxed text-foreground/55">
-                    Describe the motion and mood like Gemini — e.g. “slow orbit,
-                    warm boutique light, keep every stone exact.” Clip is about
-                    12s (+ optional brand end card).
+                    Write what you want the ~12s clip to do. Example: “slow
+                    turntable, soft gold light, keep the jewelry exact.”
                   </p>
                   <div className="mt-3">
                     <PromptConsentFields
@@ -2215,122 +2195,15 @@ export function StudioApp({
                   </div>
                 </div>
 
-                <div>
-                  <p className="text-xs font-medium uppercase tracking-widest text-primary/90">
-                    Show jewelry as
-                  </p>
-                  <div className="mt-2 grid grid-cols-2 gap-2">
-                    {VIDEO_CAST_IDS.map((id) => (
-                      <button
-                        key={id}
-                        type="button"
-                        onClick={() => setVideoCast(id)}
-                        className={`rounded-xl px-3 py-2 text-left text-xs font-medium ring-1 transition ${
-                          videoCast === id
-                            ? "bg-primary text-background ring-primary"
-                            : "bg-background/50 text-foreground/70 ring-brand-gold/35 hover:ring-brand-gold"
-                        }`}
-                      >
-                        <span className="block">{VIDEO_CAST_LABELS[id]}</span>
-                        <span
-                          className={`mt-0.5 block text-[10px] font-normal ${
-                            videoCast === id
-                              ? "text-background/80"
-                              : "text-foreground/45"
-                          }`}
-                        >
-                          {VIDEO_CAST_HINTS[id]}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                  {videoCast === "model" ? (
-                    <div className="mt-3 space-y-3">
-                      <Field
-                        label="Model type"
-                        value={subject}
-                        onChange={dropLook(setSubject)}
-                        options={SUBJECTS.map(
-                          (k) => [k, SUBJECT_LABELS[k]] as const,
-                        )}
-                      />
-                      <Field
-                        label="Campaign look"
-                        value={lookPreset}
-                        onChange={dropLook(setLookPreset)}
-                        options={LOOK_PRESET_IDS.map(
-                          (k) => [k, LOOK_PRESET_LABELS[k]] as const,
-                        )}
-                      />
-                      <p className="text-[11px] leading-relaxed text-foreground/55">
-                        {VIDEO_PHOTO_LOCK_NOTE}
-                      </p>
-                    </div>
-                  ) : null}
-                </div>
-
-                <VideoBrandFields
-                  name={videoShopName}
-                  onName={setVideoShopName}
+                <VideoLogoField
                   logoSrc={videoLogoSrc}
                   onLogoFile={pickVideoLogo}
-                  endCard={videoEndCard}
-                  onEndCard={setVideoEndCard}
                 />
-
-                <details className="rounded-xl bg-secondary/40 p-3 ring-1 ring-brand-gold/25">
-                  <summary className="cursor-pointer text-xs font-semibold uppercase tracking-widest text-primary/90">
-                    Advanced motion options
-                  </summary>
-                  <div className="mt-3 space-y-4">
-                    <div>
-                      <p className="text-xs font-medium text-foreground/70">Video type</p>
-                      <div className="mt-2 flex flex-wrap gap-2">
-                        {VIDEO_PURPOSE_IDS.map((id) => (
-                          <button
-                            key={id}
-                            type="button"
-                            onClick={() => setVideoPurpose(id)}
-                            className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
-                              videoPurpose === id
-                                ? "bg-primary text-background"
-                                : "bg-background/50 text-foreground/70 hover:bg-primary/20"
-                            }`}
-                          >
-                            {VIDEO_PURPOSE_LABELS[id]}
-                          </button>
-                        ))}
-                      </div>
-                      <p className="mt-2 text-[11px] text-foreground/55">
-                        {VIDEO_PURPOSE_HINTS[videoPurpose]}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-xs font-medium text-foreground/70">Camera / motion</p>
-                      <div className="mt-2 flex flex-wrap gap-2">
-                        {VIDEO_PRESET_IDS.map((id) => (
-                          <button
-                            key={id}
-                            type="button"
-                            onClick={() => setVideoPreset(id)}
-                            className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
-                              videoPreset === id
-                                ? "bg-primary text-background"
-                                : "bg-background/50 text-foreground/70 hover:bg-primary/20"
-                            }`}
-                          >
-                            {VIDEO_PRESET_LABELS[id]}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </details>
               </>
             )}
             {videoSeconds != null && (resultMime?.startsWith("video/") || tab === "video") ? (
               <p className="text-xs font-semibold text-foreground/70">
-                {videoLengthLabel(videoSeconds, videoBrandedFile && videoEndCard)}
+                {videoLengthLabel(videoSeconds, videoBrandedFile)}
               </p>
             ) : null}
             <p className="text-[11px] text-foreground/50">
@@ -2688,6 +2561,8 @@ export function StudioApp({
               : tab === "video"
                 ? !file ||
                   !canVideo ||
+                  !customPrompt.trim() ||
+                  !promptConsent ||
                   (credits !== null && credits < CREDIT_COST_PER_VIDEO)
                 : !file || (credits !== null && credits < 1))
           }
@@ -2701,9 +2576,7 @@ export function StudioApp({
           className="rounded-xl bg-primary py-3 text-sm font-semibold text-background disabled:opacity-40 hover:bg-accent hover:text-foreground"
         >
           {brandingVideo
-            ? videoPurpose === "reveal" && !videoShopName.trim() && !videoLogoSrc
-              ? "Opening the box…"
-              : "Adding your brand…"
+            ? "Adding your logo…"
             : loading || batchRunning
             ? tab === "video"
               ? "Generating video…"
@@ -2914,9 +2787,7 @@ export function StudioApp({
             }
             label={
               brandingVideo
-                ? videoPurpose === "reveal" && !videoShopName.trim() && !videoLogoSrc
-                  ? "Opening the box…"
-                  : "Adding your brand…"
+                ? "Adding your logo…"
                 : tab === "video"
                   ? "Creating your jewelry video…"
                   : mode === "background"
@@ -2932,10 +2803,10 @@ export function StudioApp({
               >
                 <BrandedVideoStage
                   src={resultUrl}
-                  name={videoShopName}
+                  name=""
                   logoSrc={videoLogoSrc}
-                  endCard={videoEndCard}
-                  unbox={videoPurpose === "reveal"}
+                  endCard={Boolean(videoLogoSrc)}
+                  unbox={false}
                   live={!videoBrandedFile}
                   onDuration={videoBrandedFile ? undefined : setVideoSeconds}
                 />
@@ -3008,7 +2879,7 @@ export function StudioApp({
                     : downloadFilename(
                         resultUrl,
                         tab === "video" || resultMime?.startsWith("video/")
-                          ? `jwelpixel-video-${videoPurpose}-${videoAspect}`
+                          ? `jwelpixel-video-${videoAspect}`
                           : mode === "background"
                             ? `jwelpixel-background-${format}`
                             : `jwelpixel-model-${format}`,

@@ -55,8 +55,7 @@ export const CREATE_PATHS: CreatePathCard[] = [
     id: "video",
     label: "Motion video",
     hint: "Short jewelry clip",
-    detail:
-      "Write a prompt, pick ratio, upload logo — ~12s clip with optional brand end card.",
+    detail: "Write your own prompt, pick ratio, and optionally upload a logo.",
     image: "/mobile-looks/look-glamour.jpg",
     cta: "Choose piece",
     needsPiece: true,
