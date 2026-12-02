@@ -17,7 +17,7 @@
 /* Soft Plum home wash — lavender base + rose-gold bloom + premium lattice */
 .jp-home-atmosphere {
   position: relative;
-  isolation: isolate;
+  /* Do not use isolation:isolate — it traps mobile z-index and leaves SiteHeader on top of the studio */
   width: 100%;
   min-width: 100%;
   background:

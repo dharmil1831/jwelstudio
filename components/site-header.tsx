@@ -226,12 +226,12 @@ export function SiteHeader({
               setCreditsOpen(false);
               setMenuOpen((open) => !open);
             }}
-            className="jp-btn flex items-center gap-2 rounded-full border border-brand-gold/50 bg-secondary py-1 pl-1 pr-3 shadow-sm hover:border-brand-gold"
+            className="jp-btn flex items-center gap-2 rounded-full border border-brand-gold/50 bg-secondary p-1 shadow-sm hover:border-brand-gold sm:py-1 sm:pl-1 sm:pr-3"
           >
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-background">
               {avatarLabel(email)}
             </span>
-            <span className="hidden max-w-[10rem] truncate text-left text-sm font-bold text-foreground sm:block">
+            <span className="hidden max-w-[10rem] truncate text-left text-sm font-bold text-foreground lg:block">
               {email.split("@")[0]}
             </span>
           </button>
@@ -317,10 +317,11 @@ export function SiteHeader({
 
   return (
     <header className="sticky top-0 z-40 w-full overflow-visible border-b border-brand-gold/30 bg-[linear-gradient(180deg,rgba(255,255,255,0.97),rgba(243,238,248,0.95))] pt-[env(safe-area-inset-top)] shadow-[0_1px_0_rgba(76,45,120,0.06)] backdrop-blur-md">
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1.15fr)_auto_minmax(0,1fr)] items-center gap-3 px-4 py-3.5 sm:gap-4 sm:px-6 sm:py-4">
+      {/* Mobile: logo + account only. Desktop: logo | centered nav | account */}
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-3 py-3 sm:px-6 sm:py-3.5 lg:grid lg:grid-cols-[minmax(0,1.15fr)_auto_minmax(0,1fr)] lg:gap-4 lg:py-4">
         <Link
           href="/"
-          className="flex min-w-0 items-center justify-self-start hover:opacity-90"
+          className="flex min-w-0 shrink-0 items-center justify-self-start hover:opacity-90"
           aria-label="Jwelpixel home"
         >
           <Image
@@ -330,13 +331,13 @@ export function SiteHeader({
             width={991}
             height={263}
             priority
-            className="h-12 w-auto object-contain object-left sm:h-14 md:h-16"
+            className="h-10 w-auto max-w-[min(52vw,11.5rem)] object-contain object-left sm:h-12 sm:max-w-[14rem] md:h-14 md:max-w-none lg:h-16"
           />
         </Link>
 
         <nav
           aria-label="Primary"
-          className="jp-nav-shell flex items-center justify-self-center gap-0.5 p-1 sm:gap-1 sm:p-1.5"
+          className="jp-nav-shell hidden items-center justify-self-center gap-0.5 p-1 sm:gap-1 sm:p-1.5 lg:flex"
         >
           {navLinks.map((link) => (
             <Link
@@ -354,7 +355,7 @@ export function SiteHeader({
           ))}
         </nav>
 
-        <div className="flex items-center justify-self-end gap-2">
+        <div className="flex shrink-0 items-center justify-self-end gap-1.5 sm:gap-2">
           {accountControls}
         </div>
       </div>

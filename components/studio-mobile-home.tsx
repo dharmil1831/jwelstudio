@@ -488,19 +488,19 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
   ];
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-background font-sans text-foreground">
-      <header className="relative z-10 flex items-center gap-2 border-b border-primary/15 bg-background px-4 pb-3.5 pt-3.5 shadow-[0_2px_12px_rgba(76,45,120,0.10)]">
+    <div className="jp-home-atmosphere flex h-full min-h-0 flex-col font-sans text-foreground">
+      <header className="relative z-10 flex items-center gap-2 border-b border-brand-gold/30 bg-white/92 px-3 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] shadow-[0_2px_12px_rgba(76,45,120,0.10)] backdrop-blur-md sm:px-4">
         <button
           type="button"
           onClick={() => showScreen("home")}
-          className="min-w-0 max-w-[58%] shrink text-left"
+          className="min-w-0 flex-1 text-left"
           aria-label="Jwelpixel home"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/brand/jwelpixel-logo-v7.png"
             alt="Jwelpixel"
-            className="h-11 w-auto max-w-full object-contain object-left"
+            className="h-11 w-auto max-w-[min(100%,13rem)] object-contain object-left"
           />
         </button>
         <span className="min-w-2 flex-1" />
@@ -546,7 +546,7 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
         </button>
       </header>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-3 pt-3">
+      <div className="relative z-[1] min-h-0 flex-1 overflow-y-auto px-4 pb-3 pt-3">
         {screen === "home" ? (
           <>
             <div className="mb-3 flex flex-wrap gap-1.5">
