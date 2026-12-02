@@ -1368,8 +1368,24 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
                       .
                     </p>
                   ) : null}
+                  <div className="rounded-xl bg-secondary/50 p-3 ring-1 ring-brand-gold/30">
+                    <p className="text-[11px] font-semibold uppercase tracking-wide text-primary">
+                      Video prompt
+                    </p>
+                    <p className="mt-1 text-[11px] text-foreground/55">
+                      Describe motion/mood. Leave empty to use presets below.
+                    </p>
+                    <div className="mt-2">
+                      <PromptConsentFields
+                        value={props.customPrompt}
+                        consented={props.promptConsent}
+                        onChange={props.onCustomPrompt}
+                        onConsentChange={props.onPromptConsent}
+                      />
+                    </div>
+                  </div>
                   <Chips
-                    label="Ratio"
+                    label="Aspect ratio"
                     value={props.videoAspect}
                     options={VIDEO_ASPECT_IDS}
                     labels={VIDEO_ASPECT_LABELS}

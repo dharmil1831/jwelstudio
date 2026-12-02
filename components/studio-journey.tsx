@@ -15,7 +15,37 @@ import {
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
-type Step = "path" | "piece" | "videoCast" | "create";
+type Step = "path" | "piece" | "create";
+
+function StepDots({ current }: { current: Step }) {
+  const order: Step[] = ["path", "piece", "create"];
+  const labels = ["Mode", "Piece", "Studio"];
+  const idx = order.indexOf(current);
+  return (
+    <ol className="mb-8 flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em]">
+      {labels.map((label, i) => {
+        const active = i === idx;
+        const done = i < idx;
+        return (
+          <li key={label} className="flex items-center gap-2">
+            {i > 0 ? <span className="text-brand-gold/50">/</span> : null}
+            <span
+              className={
+                active
+                  ? "text-heading"
+                  : done
+                    ? "text-brand-gold-deep"
+                    : "text-foreground/35"
+              }
+            >
+              {label}
+            </span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
 
 export function StudioJourney({
   initialSession,
@@ -29,7 +59,6 @@ export function StudioJourney({
   const [step, setStep] = useState<Step>("path");
   const [path, setPath] = useState<StudioCreatePath | null>(null);
   const [pieceId, setPieceId] = useState<JewelryPieceId | null>(null);
-  const [videoOnModel, setVideoOnModel] = useState(false);
   const [canVideo, setCanVideo] = useState(
     (initialSession?.plan ?? "").toLowerCase() === "diamond",
   );
@@ -63,12 +92,8 @@ export function StudioJourney({
     setStep("piece");
   }
 
-  function openPiece(id: JewelryPieceId) {
-    setPieceId(id);
-    if (path === "video") {
-      setStep("videoCast");
-      return;
-    }
+  function openStudio(nextPiece: JewelryPieceId | null) {
+    setPieceId(nextPiece);
     setStep("create");
   }
 
@@ -77,6 +102,7 @@ export function StudioJourney({
     const shot = piece?.shot ?? "editorial";
     return (
       <div className="space-y-5">
+        <StepDots current="create" />
         <div className="jp-card flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3">
           <p className="text-sm text-foreground/70">
             <span className="font-semibold text-heading">{pathLabel(path)}</span>
@@ -85,22 +111,21 @@ export function StudioJourney({
                 <span className="mx-2 text-brand-gold">·</span>
                 <span className="font-medium text-heading">{piece.label}</span>
               </>
-            ) : null}
-            {path === "video" ? (
+            ) : (
               <>
                 <span className="mx-2 text-brand-gold">·</span>
-                <span>{videoOnModel ? "On-model clip" : "Jewelry-only clip"}</span>
+                <span>Auto piece setup</span>
               </>
-            ) : null}
+            )}
           </p>
           <div className="flex flex-wrap gap-2">
             {path !== "batch" ? (
               <button
                 type="button"
-                onClick={() => setStep(path === "video" ? "videoCast" : "piece")}
+                onClick={() => setStep("piece")}
                 className="jp-btn jp-btn-gold rounded-full px-4 py-2 text-xs font-semibold"
               >
-                Adjust setup
+                Change piece
               </button>
             ) : null}
             <button
@@ -118,104 +143,33 @@ export function StudioJourney({
         </div>
 
         <StudioApp
-          key={`${path}-${pieceId ?? "none"}-${videoOnModel ? "model" : "product"}`}
+          key={`${path}-${pieceId ?? "auto"}`}
           initialSession={initialSession}
           initialTab={path}
           initialMode={modeForPath(path)}
           initialPlacement={placement}
           initialShot={shot}
-          initialVideoCast={videoOnModel ? "model" : "product"}
+          initialVideoCast={path === "video" ? "product" : "product"}
         />
       </div>
-    );
-  }
-
-  if (step === "videoCast" && path === "video" && piece) {
-    return (
-      <section className="mx-auto max-w-4xl">
-        <ScrollReveal className="text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-gold-deep">
-            Motion video · {piece.label}
-          </p>
-          <h2 className="jp-heading mt-3 font-[family-name:var(--font-display)] text-[clamp(1.7rem,4vw,2.5rem)] font-normal text-balance">
-            How should the clip look?
-          </h2>
-          <span className="jp-heading-rule" />
-        </ScrollReveal>
-
-        <div className="mt-10 grid gap-5 sm:grid-cols-2">
-          {[
-            {
-              onModel: false,
-              title: "Jewelry only",
-              hint: "Product motion — no person in frame",
-              image: piece.productImage,
-            },
-            {
-              onModel: true,
-              title: "Worn on model",
-              hint: "Model already wearing your piece",
-              image: piece.modelImage,
-            },
-          ].map((option, index) => (
-            <ScrollReveal
-              key={option.title}
-              delay={(index === 0 ? 0 : 1) as 0 | 1}
-              className="jp-card flex h-full flex-col overflow-hidden rounded-[1.5rem] p-3"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={option.image}
-                alt=""
-                className="jp-media aspect-[5/4] w-full rounded-xl object-cover"
-              />
-              <div className="flex flex-1 flex-col px-2 pb-2 pt-4">
-                <h3 className="jp-heading font-[family-name:var(--font-display)] text-2xl">
-                  {option.title}
-                </h3>
-                <p className="mt-1 text-sm text-foreground/60">{option.hint}</p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setVideoOnModel(option.onModel);
-                    setStep("create");
-                  }}
-                  className="jp-btn jp-btn-primary mt-5 w-full rounded-xl py-3 text-sm font-semibold"
-                >
-                  Open video studio
-                </button>
-              </div>
-            </ScrollReveal>
-          ))}
-        </div>
-
-        <div className="mt-8 flex justify-center gap-3">
-          <button
-            type="button"
-            onClick={() => setStep("piece")}
-            className="jp-btn rounded-full border border-foreground/15 bg-secondary px-5 py-2.5 text-sm font-semibold text-foreground/70 hover:border-brand-gold/50"
-          >
-            ← Piece type
-          </button>
-        </div>
-      </section>
     );
   }
 
   if (step === "piece" && path) {
     return (
       <section className="mx-auto max-w-5xl">
+        <StepDots current="piece" />
         <ScrollReveal>
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-gold-deep">
             {pathLabel(path)}
           </p>
           <h2 className="jp-heading mt-2 font-[family-name:var(--font-display)] text-3xl font-normal sm:text-4xl">
-            Pick the piece you’re uploading
+            Which piece are you uploading?
           </h2>
           <span className="jp-heading-rule !mx-0" />
           <p className="mt-3 max-w-xl text-sm text-foreground/65">
-            This sets placement and framing defaults. You can still fine-tune
-            everything inside the studio.
+            Sets smart defaults for placement. You can change anything later in
+            the studio.
           </p>
         </ScrollReveal>
 
@@ -230,8 +184,8 @@ export function StudioJourney({
               >
                 <button
                   type="button"
-                  onClick={() => openPiece(item.id)}
-                  className="jp-card group flex w-full flex-col overflow-hidden rounded-2xl text-left"
+                  onClick={() => openStudio(item.id)}
+                  className="jp-card group flex w-full flex-col overflow-hidden rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -253,7 +207,14 @@ export function StudioJourney({
           })}
         </div>
 
-        <div className="mt-8 flex justify-center">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => openStudio(null)}
+            className="jp-btn jp-btn-gold rounded-full px-5 py-2.5 text-sm font-semibold"
+          >
+            Not sure — open studio
+          </button>
           <button
             type="button"
             onClick={() => setStep("path")}
@@ -268,6 +229,7 @@ export function StudioJourney({
 
   return (
     <section className="mx-auto max-w-6xl">
+      <StepDots current="path" />
       <ScrollReveal className="mx-auto max-w-2xl text-center">
         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-gold-deep">
           ✦ Studio
@@ -277,8 +239,8 @@ export function StudioJourney({
         </h2>
         <span className="jp-heading-rule" />
         <p className="mt-4 text-sm leading-relaxed text-foreground/65 sm:text-base">
-          Start with a create mode. Jwelpixel covers on-model shots, catalog
-          stills, motion video, and batch sets — then open the full studio.
+          Pick a create mode, then open the full studio with the right tools
+          ready — including video when you’re on Diamond.
         </p>
       </ScrollReveal>
 
@@ -289,48 +251,49 @@ export function StudioJourney({
             <ScrollReveal
               key={item.id}
               delay={Math.min(index, 3) as 0 | 1 | 2 | 3}
-              className="jp-card flex h-full flex-col overflow-hidden rounded-[1.5rem] p-3"
             >
-              <div className="relative">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={item.image}
-                  alt=""
-                  className="jp-media aspect-[4/5] w-full rounded-xl object-cover"
-                />
-                {item.planNote ? (
-                  <span className="absolute left-3 top-3 rounded-full bg-heading/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white">
-                    {item.planNote}
-                  </span>
-                ) : null}
-              </div>
-              <div className="flex flex-1 flex-col px-1.5 pb-1.5 pt-4">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-gold-deep">
-                  {item.hint}
-                </p>
-                <h3 className="jp-heading mt-1 font-[family-name:var(--font-display)] text-2xl font-normal">
-                  {item.label}
-                </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-foreground/60">
-                  {item.detail}
-                </p>
-                {locked ? (
-                  <Link
-                    href="/pricing"
-                    className="jp-btn jp-btn-gold mt-5 block w-full rounded-xl py-3 text-center text-sm font-semibold"
-                  >
-                    Unlock on Diamond
-                  </Link>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => openPath(item.id)}
-                    className="jp-btn jp-btn-primary mt-5 w-full rounded-xl py-3 text-sm font-semibold"
-                  >
-                    {item.cta}
-                  </button>
-                )}
-              </div>
+              <article className="jp-card flex h-full flex-col overflow-hidden rounded-[1.5rem] p-3">
+                <div className="relative overflow-hidden rounded-xl">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.image}
+                    alt=""
+                    className="aspect-[4/5] w-full object-cover"
+                  />
+                  {item.planNote ? (
+                    <span className="absolute left-3 top-3 rounded-full bg-heading/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white">
+                      {item.planNote}
+                    </span>
+                  ) : null}
+                </div>
+                <div className="flex flex-1 flex-col px-1.5 pb-1.5 pt-4">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-gold-deep">
+                    {item.hint}
+                  </p>
+                  <h3 className="jp-heading mt-1 font-[family-name:var(--font-display)] text-2xl font-normal">
+                    {item.label}
+                  </h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-foreground/60">
+                    {item.detail}
+                  </p>
+                  {locked ? (
+                    <Link
+                      href="/pricing"
+                      className="jp-btn jp-btn-gold mt-5 block w-full rounded-xl py-3 text-center text-sm font-semibold"
+                    >
+                      Unlock on Diamond
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => openPath(item.id)}
+                      className="jp-btn jp-btn-primary mt-5 w-full rounded-xl py-3 text-sm font-semibold"
+                    >
+                      {item.cta}
+                    </button>
+                  )}
+                </div>
+              </article>
             </ScrollReveal>
           );
         })}

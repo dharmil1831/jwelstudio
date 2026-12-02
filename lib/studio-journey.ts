@@ -55,7 +55,8 @@ export const CREATE_PATHS: CreatePathCard[] = [
     id: "video",
     label: "Motion video",
     hint: "Short jewelry clip",
-    detail: "Turn one photo into a 12–15s marketing video with brand end card.",
+    detail:
+      "Write a prompt, pick ratio, upload logo — ~12s clip with optional brand end card.",
     image: "/mobile-looks/look-glamour.jpg",
     cta: "Choose piece",
     needsPiece: true,

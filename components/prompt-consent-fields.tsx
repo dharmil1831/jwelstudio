@@ -32,9 +32,9 @@ export function PromptConsentFields({
       <textarea
         value={value}
         onChange={(e) => onChange(e.target.value.slice(0, 2000))}
-        placeholder="Soft temple light. Keep every stone exact."
-        className="min-h-24 w-full rounded-xl bg-background px-3 py-2 text-sm outline-none ring-1 ring-primary/20 focus:ring-2 focus:ring-primary"
-        rows={3}
+        placeholder="Slow orbit, warm boutique light. Keep every stone exact."
+        className="min-h-28 w-full rounded-xl bg-background px-3 py-3 text-sm outline-none ring-1 ring-brand-gold/35 focus:ring-2 focus:ring-brand-gold"
+        rows={4}
       />
       <p className="text-[11px] leading-relaxed text-foreground/60">
         {PROMPT_DISCLAIMER} See{" "}

@@ -2154,9 +2154,31 @@ export function StudioApp({
               </p>
             ) : (
               <>
+                <div className="jp-card rounded-2xl p-3">
+                  <p className="text-xs font-medium uppercase tracking-widest text-primary/90">
+                    Video prompt
+                  </p>
+                  <p className="mt-1 text-[11px] leading-relaxed text-foreground/55">
+                    Describe the motion and mood like Gemini — e.g. “slow orbit,
+                    warm boutique light, keep every stone exact.” Clip is about
+                    12s (+ optional brand end card).
+                  </p>
+                  <div className="mt-3">
+                    <PromptConsentFields
+                      value={customPrompt}
+                      consented={promptConsent}
+                      onChange={editPrompt}
+                      onConsentChange={(next) => {
+                        setPromptConsent(next);
+                        writePromptConsent(next);
+                      }}
+                    />
+                  </div>
+                </div>
+
                 <div>
                   <p className="text-xs font-medium uppercase tracking-widest text-primary/90">
-                    Ratio
+                    Aspect ratio
                   </p>
                   <div className="mt-2 grid grid-cols-2 gap-2">
                     {VIDEO_ASPECT_IDS.map((id) => (
@@ -2164,12 +2186,20 @@ export function StudioApp({
                         key={id}
                         type="button"
                         onClick={() => setVideoAspect(id)}
-                        className={`rounded-lg px-3 py-2 text-left text-xs font-medium ${
+                        className={`jp-btn rounded-xl px-3 py-3 text-left text-xs font-medium ring-1 transition ${
                           videoAspect === id
-                            ? "bg-primary text-background"
-                            : "bg-background/50 text-foreground/70 hover:bg-primary/20"
+                            ? "bg-primary text-background ring-primary"
+                            : "bg-background/50 text-foreground/70 ring-brand-gold/35 hover:ring-brand-gold"
                         }`}
                       >
+                        <span
+                          className={`mb-2 block rounded-md border ${
+                            videoAspect === id
+                              ? "border-background/40 bg-background/15"
+                              : "border-brand-gold/40 bg-secondary"
+                          } ${id === "vertical" ? "mx-auto h-10 w-6" : "h-6 w-full"}`}
+                          aria-hidden
+                        />
                         <span className="block">{VIDEO_ASPECT_LABELS[id]}</span>
                         <span
                           className={`mt-0.5 block text-[10px] font-normal ${
@@ -2195,10 +2225,10 @@ export function StudioApp({
                         key={id}
                         type="button"
                         onClick={() => setVideoCast(id)}
-                        className={`rounded-lg px-3 py-2 text-left text-xs font-medium ${
+                        className={`rounded-xl px-3 py-2 text-left text-xs font-medium ring-1 transition ${
                           videoCast === id
-                            ? "bg-primary text-background"
-                            : "bg-background/50 text-foreground/70 hover:bg-primary/20"
+                            ? "bg-primary text-background ring-primary"
+                            : "bg-background/50 text-foreground/70 ring-brand-gold/35 hover:ring-brand-gold"
                         }`}
                       >
                         <span className="block">{VIDEO_CAST_LABELS[id]}</span>
@@ -2239,62 +2269,65 @@ export function StudioApp({
                   ) : null}
                 </div>
 
-                <div>
-                  <p className="text-xs font-medium uppercase tracking-widest text-primary/90">
-                    Video type
-                  </p>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {VIDEO_PURPOSE_IDS.map((id) => (
-                      <button
-                        key={id}
-                        type="button"
-                        onClick={() => setVideoPurpose(id)}
-                        className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
-                          videoPurpose === id
-                            ? "bg-primary text-background"
-                            : "bg-background/50 text-foreground/70 hover:bg-primary/20"
-                        }`}
-                      >
-                        {VIDEO_PURPOSE_LABELS[id]}
-                      </button>
-                    ))}
-                  </div>
-                  <p className="mt-2 text-[11px] text-foreground/55">
-                    {VIDEO_PURPOSE_HINTS[videoPurpose]}
-                  </p>
-                </div>
+                <VideoBrandFields
+                  name={videoShopName}
+                  onName={setVideoShopName}
+                  logoSrc={videoLogoSrc}
+                  onLogoFile={pickVideoLogo}
+                  endCard={videoEndCard}
+                  onEndCard={setVideoEndCard}
+                />
 
-                <div>
-                  <p className="text-xs font-medium uppercase tracking-widest text-primary/90">
-                    Camera / motion
-                  </p>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {VIDEO_PRESET_IDS.map((id) => (
-                      <button
-                        key={id}
-                        type="button"
-                        onClick={() => setVideoPreset(id)}
-                        className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
-                          videoPreset === id
-                            ? "bg-primary text-background"
-                            : "bg-background/50 text-foreground/70 hover:bg-primary/20"
-                        }`}
-                      >
-                        {VIDEO_PRESET_LABELS[id]}
-                      </button>
-                    ))}
+                <details className="rounded-xl bg-secondary/40 p-3 ring-1 ring-brand-gold/25">
+                  <summary className="cursor-pointer text-xs font-semibold uppercase tracking-widest text-primary/90">
+                    Advanced motion options
+                  </summary>
+                  <div className="mt-3 space-y-4">
+                    <div>
+                      <p className="text-xs font-medium text-foreground/70">Video type</p>
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        {VIDEO_PURPOSE_IDS.map((id) => (
+                          <button
+                            key={id}
+                            type="button"
+                            onClick={() => setVideoPurpose(id)}
+                            className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
+                              videoPurpose === id
+                                ? "bg-primary text-background"
+                                : "bg-background/50 text-foreground/70 hover:bg-primary/20"
+                            }`}
+                          >
+                            {VIDEO_PURPOSE_LABELS[id]}
+                          </button>
+                        ))}
+                      </div>
+                      <p className="mt-2 text-[11px] text-foreground/55">
+                        {VIDEO_PURPOSE_HINTS[videoPurpose]}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-xs font-medium text-foreground/70">Camera / motion</p>
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        {VIDEO_PRESET_IDS.map((id) => (
+                          <button
+                            key={id}
+                            type="button"
+                            onClick={() => setVideoPreset(id)}
+                            className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
+                              videoPreset === id
+                                ? "bg-primary text-background"
+                                : "bg-background/50 text-foreground/70 hover:bg-primary/20"
+                            }`}
+                          >
+                            {VIDEO_PRESET_LABELS[id]}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
                   </div>
-                </div>
+                </details>
               </>
             )}
-            <VideoBrandFields
-              name={videoShopName}
-              onName={setVideoShopName}
-              logoSrc={videoLogoSrc}
-              onLogoFile={pickVideoLogo}
-              endCard={videoEndCard}
-              onEndCard={setVideoEndCard}
-            />
             {videoSeconds != null && (resultMime?.startsWith("video/") || tab === "video") ? (
               <p className="text-xs font-semibold text-foreground/70">
                 {videoLengthLabel(videoSeconds, videoBrandedFile && videoEndCard)}

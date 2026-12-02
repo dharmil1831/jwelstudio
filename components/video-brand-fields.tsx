@@ -22,22 +22,28 @@ export function VideoBrandFields({
   onEndCard,
 }: VideoBrandFieldsProps) {
   return (
-    <div className="flex flex-col gap-2 rounded-xl bg-secondary/50 p-3 ring-1 ring-primary/20">
-      <p className="text-xs font-semibold uppercase tracking-wide text-primary">Shop on the video</p>
+    <div className="flex flex-col gap-2 rounded-xl bg-secondary/50 p-3 ring-1 ring-brand-gold/35">
+      <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+        Shop branding on video
+      </p>
       <input
         value={name}
         maxLength={40}
         onChange={(e) => onName(e.target.value)}
         placeholder="Shop name"
-        className="w-full rounded-lg bg-background px-3 py-2 text-sm outline-none ring-1 ring-primary/20"
+        className="w-full rounded-lg bg-background px-3 py-2 text-sm outline-none ring-1 ring-brand-gold/30 focus:ring-2 focus:ring-brand-gold"
       />
-      <label className="flex items-center gap-3 rounded-lg bg-background px-3 py-2 text-sm ring-1 ring-primary/20">
+      <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-dashed border-brand-gold/50 bg-background px-3 py-3 text-sm transition hover:border-brand-gold hover:bg-primary/5">
         {logoSrc ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={logoSrc} alt="" className="h-10 w-10 rounded-md object-contain" />
-        ) : null}
+          <img src={logoSrc} alt="" className="h-10 w-10 rounded-md object-contain ring-1 ring-brand-gold/40" />
+        ) : (
+          <span className="flex h-10 w-10 items-center justify-center rounded-md bg-brand-gold/15 text-brand-gold-deep">
+            +
+          </span>
+        )}
         <span className="font-semibold text-foreground/80">
-          {logoSrc ? "Logo added. Tap to replace." : "Add logo"}
+          {logoSrc ? "Logo added. Tap to replace." : "Upload logo"}
         </span>
         <input
           type="file"
@@ -85,7 +91,6 @@ export function VideoBrandFields({
   );
 }
 
-/** Case doors that follow the video clock, so a late start does not finish the open early. */
 export function UnboxPlayback({ time }: { time: number }) {
   const motion = unboxMotion(time);
   if (!motion || (motion.door <= 0 && motion.frame <= 0.02)) return null;
@@ -132,7 +137,6 @@ type BrandedVideoStageProps = {
   name: string;
   logoSrc: string | null;
   endCard: boolean;
-  /** Paint the mark on the player when it is not already in the file. */
   live: boolean;
   unbox?: boolean;
   onDuration?: (seconds: number) => void;
