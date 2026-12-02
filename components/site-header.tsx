@@ -336,14 +336,14 @@ export function SiteHeader({
 
         <nav
           aria-label="Primary"
-          className="jp-nav-shell flex justify-self-center"
+          className="jp-nav-shell flex justify-self-center gap-1 px-1.5 sm:gap-1.5 sm:px-2"
         >
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               aria-current={link.active ? "page" : undefined}
-              className={`rounded-full px-2.5 py-1.5 text-[11px] font-bold tracking-wide transition-colors duration-200 sm:px-3.5 sm:text-sm ${
+              className={`rounded-full px-3.5 py-2 text-xs font-extrabold tracking-wide transition-colors duration-200 sm:px-5 sm:py-2.5 sm:text-[0.95rem] ${
                 link.active
                   ? "bg-primary text-background shadow-sm shadow-primary/30"
                   : "bg-transparent text-heading hover:bg-primary/10"
