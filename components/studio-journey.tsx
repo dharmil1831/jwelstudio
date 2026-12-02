@@ -14,38 +14,6 @@ import { useEffect, useState } from "react";
 
 type Step = "path" | "create";
 
-function StepDots({ current }: { current: Step }) {
-  const labels = [
-    { id: "path" as const, label: "Mode" },
-    { id: "create" as const, label: "Studio" },
-  ];
-  const idx = labels.findIndex((item) => item.id === current);
-  return (
-    <ol className="mb-8 flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em]">
-      {labels.map((item, i) => {
-        const active = i === idx;
-        const done = i < idx;
-        return (
-          <li key={item.id} className="flex items-center gap-2">
-            {i > 0 ? <span className="text-brand-gold/50">/</span> : null}
-            <span
-              className={
-                active
-                  ? "text-heading"
-                  : done
-                    ? "text-brand-gold-deep"
-                    : "text-foreground/35"
-              }
-            >
-              {item.label}
-            </span>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
 export function StudioJourney({
   initialSession,
 }: {
@@ -82,12 +50,9 @@ export function StudioJourney({
 
   if (step === "create" && path) {
     return (
-      <div className="space-y-5">
-        <StepDots current="create" />
-        <div className="jp-card flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3">
-          <p className="text-sm text-foreground/70">
-            <span className="font-semibold text-heading">{pathLabel(path)}</span>
-          </p>
+      <div className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm font-semibold text-heading">{pathLabel(path)}</p>
           <button
             type="button"
             onClick={() => {
@@ -115,12 +80,8 @@ export function StudioJourney({
 
   return (
     <section className="mx-auto max-w-6xl">
-      <StepDots current="path" />
       <ScrollReveal className="mx-auto max-w-2xl text-center">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-gold-deep">
-          ✦ Studio
-        </p>
-        <h2 className="jp-heading mt-3 font-[family-name:var(--font-display)] text-[clamp(1.75rem,5vw,2.75rem)] font-normal text-balance">
+        <h2 className="jp-heading font-[family-name:var(--font-display)] text-[clamp(1.75rem,5vw,2.75rem)] font-normal text-balance">
           How do you want to create today?
         </h2>
         <span className="jp-heading-rule" />
@@ -130,7 +91,7 @@ export function StudioJourney({
         </p>
       </ScrollReveal>
 
-      <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         {CREATE_PATHS.map((item, index) => {
           const locked = item.id === "video" && !canVideo;
           return (

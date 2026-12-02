@@ -1714,24 +1714,20 @@ export function StudioApp({
           <p className="text-sm text-foreground/70">
             Sign in for credits and saves
           </p>
-        ) : (
-        <div className="flex items-center justify-between gap-3">
-          <p className="text-sm text-foreground/70">
-              <span className="text-lg font-semibold text-foreground">
-              {credits ?? "—"}
-              </span>{" "}
+        ) : credits === 0 ? (
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-sm text-foreground/70">
+              <span className="text-lg font-semibold text-foreground">0</span>{" "}
               left
-          </p>
-          {credits === 0 ? (
+            </p>
             <Link
               href="/pricing"
               className="rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-background"
             >
               Buy credits
             </Link>
-          ) : null}
-        </div>
-        )}
+          </div>
+        ) : null}
 
         {generationReady === false ? (
           <p className="rounded-lg bg-primary/15 px-3 py-2 text-xs text-primary">
@@ -2681,7 +2677,7 @@ export function StudioApp({
         ) : null}
       </aside>
 
-      <section className="flex min-h-[420px] flex-col items-center justify-center gap-4">
+      <section className="flex min-h-[min(70vh,560px)] flex-col items-center justify-center gap-4 rounded-2xl border border-primary/15 bg-secondary/70 p-6 shadow-sm">
         {batchItems.some((i) => i.status !== "idle" || Boolean(i.resultUrl)) &&
         tab !== "video" ? (
           <div className="w-full space-y-4">
@@ -2971,13 +2967,16 @@ export function StudioApp({
             ) : null}
           </>
         ) : (
-          <p className="max-w-sm text-center text-sm text-foreground/55">
-            {tab === "video"
-              ? "Your jewelry video will appear here after generation. Pick ratio, type, and motion first."
-              : mode === "background"
-                ? "Your jewelry on a styled background will appear here after generation."
-                : "Your AI model shot will appear here after generation."}
-          </p>
+          <div className="flex w-full max-w-md flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-brand-gold/45 bg-background/40 px-6 py-16 text-center">
+            <p className="text-sm font-semibold text-heading">Preview</p>
+            <p className="text-sm leading-relaxed text-foreground/55">
+              {tab === "video"
+                ? "Your jewelry video will appear here after generation. Pick ratio, type, and motion first."
+                : mode === "background"
+                  ? "Your jewelry on a styled background will appear here after generation."
+                  : "Your AI model shot will appear here after generation."}
+            </p>
+          </div>
         )}
       </section>
     </div>

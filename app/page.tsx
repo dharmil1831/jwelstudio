@@ -58,9 +58,9 @@ export default async function Home() {
       {user ? (
         <>
           {/* Web only — guided create journey */}
-          <main className="relative mx-auto hidden max-w-6xl px-4 pb-20 pt-8 sm:px-6 sm:pt-10 lg:block">
+          <main className="relative mx-auto hidden max-w-6xl px-4 pb-16 pt-5 sm:px-6 sm:pt-6 lg:block">
             <div aria-hidden className="jp-home-hero-glow pointer-events-none absolute inset-x-0 top-0 h-[28rem]" />
-            <section id="studio" className="relative scroll-mt-20">
+            <section id="studio" className="relative scroll-mt-28">
               <StudioJourney
                 initialSession={{
                   email: user.email,

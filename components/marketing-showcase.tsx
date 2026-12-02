@@ -14,7 +14,7 @@ export function MarketingShowcase({ images }: { images: HomePlaceholderSelection
   const strip = marqueeSources(images.hero);
   return (
     <div className="w-full min-w-0 text-foreground">
-      <section className="relative overflow-hidden pt-10 text-center sm:pt-16">
+      <section className="relative overflow-hidden pt-8 text-center sm:pt-12">
         <div aria-hidden className="jp-home-hero-glow pointer-events-none absolute inset-0" />
         <div
           aria-hidden
@@ -65,7 +65,7 @@ export function MarketingShowcase({ images }: { images: HomePlaceholderSelection
           Your first 10 credits are free · includes 1 video try
         </p>
 
-        <ScrollReveal className="relative mx-auto mt-10 flex w-full max-w-5xl flex-col items-center gap-4 px-4 sm:mt-14 sm:px-6 lg:flex-row lg:justify-center lg:gap-8">
+        <ScrollReveal className="relative mx-auto mt-8 flex w-full max-w-5xl flex-col items-center gap-4 px-4 sm:mt-10 sm:px-6 lg:flex-row lg:justify-center lg:gap-8">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={images.before}
@@ -101,7 +101,7 @@ export function MarketingShowcase({ images }: { images: HomePlaceholderSelection
 
       <section
         id="process"
-        className="jp-home-process-band relative mt-16 scroll-mt-20 overflow-hidden px-4 py-12 sm:mt-20 sm:px-6 sm:py-16"
+        className="jp-home-process-band relative mt-10 scroll-mt-28 overflow-hidden px-4 py-10 sm:mt-14 sm:px-6 sm:py-12"
       >
         <div
           aria-hidden
@@ -114,7 +114,7 @@ export function MarketingShowcase({ images }: { images: HomePlaceholderSelection
             </h2>
             <span className="jp-heading-rule" />
           </ScrollReveal>
-          <div className="mt-10 grid gap-6 sm:mt-14 lg:grid-cols-3 lg:gap-8">
+          <div className="mt-8 grid gap-5 sm:mt-10 lg:grid-cols-3 lg:gap-6">
             <ScrollReveal as="article" delay={0} className="jp-card rounded-2xl p-5 sm:p-6">
               <p className="font-[family-name:var(--font-display)] text-2xl text-brand-gold-deep">01</p>
               <h3 className="jp-heading mt-3 font-[family-name:var(--font-display)] text-2xl">
@@ -172,7 +172,7 @@ export function MarketingShowcase({ images }: { images: HomePlaceholderSelection
         </div>
       </section>
 
-      <section id="gallery" className="relative scroll-mt-20 overflow-hidden px-4 py-12 sm:px-6 sm:py-16">
+      <section id="gallery" className="relative scroll-mt-28 overflow-hidden px-4 py-10 sm:px-6 sm:py-12">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(201,160,122,0.12),transparent_65%)]"

@@ -48,7 +48,7 @@ export function ScrollReveal({
           }
         }
       },
-      { threshold: 0.14, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.08, rootMargin: "40px 0px -4% 0px" },
     );
 
     observer.observe(node);

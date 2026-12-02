@@ -316,11 +316,11 @@ export function SiteHeader({
     );
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-brand-gold/25 bg-[linear-gradient(180deg,rgba(255,255,255,0.96),rgba(243,238,248,0.94))] pt-[env(safe-area-inset-top)] shadow-[0_2px_16px_rgba(76,45,120,0.10)] backdrop-blur-md">
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3">
+    <header className="sticky top-0 z-40 w-full border-b border-brand-gold/30 bg-[linear-gradient(180deg,rgba(255,255,255,0.97),rgba(243,238,248,0.95))] pt-[env(safe-area-inset-top)] shadow-[0_1px_0_rgba(76,45,120,0.06)] backdrop-blur-md">
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-3 py-2 sm:gap-3 sm:px-6 sm:py-2.5">
         <Link
           href="/"
-          className="flex min-w-0 items-center justify-self-start overflow-hidden hover:opacity-90"
+          className="flex min-h-11 min-w-0 items-center justify-self-start overflow-hidden hover:opacity-90"
           aria-label="Jwelpixel home"
         >
           <Image
@@ -330,23 +330,23 @@ export function SiteHeader({
             width={991}
             height={263}
             priority
-            className="h-10 w-auto max-w-[min(100%,11rem)] object-contain object-left sm:h-12 sm:max-w-[15rem] md:h-14 md:max-w-none"
+            className="h-10 w-auto max-w-[min(100%,11rem)] object-contain object-left sm:h-11 sm:max-w-[14rem] md:h-12 md:max-w-none"
           />
         </Link>
 
         <nav
           aria-label="Primary"
-          className="jp-nav-shell flex justify-self-center gap-1 px-1.5 sm:gap-1.5 sm:px-2"
+          className="jp-nav-shell flex items-center justify-self-center gap-0.5 p-0.5 sm:gap-1 sm:p-1"
         >
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               aria-current={link.active ? "page" : undefined}
-              className={`rounded-full px-3.5 py-2 text-xs font-extrabold tracking-wide transition-colors duration-200 sm:px-5 sm:py-2.5 sm:text-[0.95rem] ${
+              className={`rounded-full px-3.5 py-2 text-xs font-extrabold tracking-wide transition-colors duration-200 sm:px-5 sm:py-2.5 sm:text-sm ${
                 link.active
-                  ? "bg-primary text-background shadow-sm shadow-primary/30"
-                  : "bg-transparent text-heading hover:bg-primary/10"
+                  ? "bg-primary text-background"
+                  : "text-heading hover:bg-primary/10"
               }`}
             >
               {link.label}
@@ -354,7 +354,7 @@ export function SiteHeader({
           ))}
         </nav>
 
-        <div className="flex items-center justify-self-end gap-2">
+        <div className="flex min-h-11 items-center justify-self-end gap-2">
           {accountControls}
         </div>
       </div>
