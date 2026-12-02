@@ -7,7 +7,7 @@ from PIL import Image
 
 SRC = Path(
     r"C:\Users\Legion\.cursor\projects\e-model-jwellery\assets"
-    r"\Jewel_Pixel_Logo_H_1-c647d36e-ac9e-437c-a9ba-46ea284b949a.png"
+    r"\Jewel_Pixel_Logo_H2-6fee281b-9a13-40ef-b9aa-fab4735ba15c.png"
 )
 OUT_DIR = Path(__file__).resolve().parents[1] / "public" / "brand"
 LOGO = OUT_DIR / "jwelpixel-logo-v7.png"
