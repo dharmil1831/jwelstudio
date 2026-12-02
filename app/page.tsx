@@ -55,17 +55,29 @@ export default async function Home() {
         </>
       ) : null}
       {user ? (
-        <main className="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 sm:pt-10">
-          <section id="studio" className="scroll-mt-20">
-            <StudioJourney
+        <>
+          {/* Web only — guided create journey */}
+          <main className="mx-auto hidden max-w-6xl px-4 pb-20 pt-8 sm:px-6 sm:pt-10 lg:block">
+            <section id="studio" className="scroll-mt-20">
+              <StudioJourney
+                initialSession={{
+                  email: user.email,
+                  credits: user.credits,
+                  plan: user.plan,
+                }}
+              />
+            </section>
+          </main>
+          {/* Mobile keeps existing studio shell */}
+          <div className="lg:hidden">
+            <StudioApp
               initialSession={{
                 email: user.email,
                 credits: user.credits,
-                plan: user.plan,
               }}
             />
-          </section>
-        </main>
+          </div>
+        </>
       ) : null}
     </div>
   );
