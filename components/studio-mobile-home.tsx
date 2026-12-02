@@ -591,7 +591,7 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
             ) : null}
             {show("editing") ? (
               <section className="mb-4">
-                <h3 className="mb-2 font-[family-name:var(--font-display)] text-xl font-medium">
+                <h3 className="jp-heading mb-2 font-[family-name:var(--font-display)] text-xl font-medium">
                   Transparent
                 </h3>
                 <div className="grid grid-cols-4 gap-2">
@@ -639,7 +639,7 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
             ) : null}
             {show("listing") ? (
               <section className="mb-4">
-                <h3 className="mb-2 font-[family-name:var(--font-display)] text-xl font-medium">Sizes</h3>
+                <h3 className="jp-heading mb-2 font-[family-name:var(--font-display)] text-xl font-medium">Sizes</h3>
                 <div className="flex gap-3 overflow-x-auto pb-1">
                   <SizeCard id="square" label="Square" src={jewelryCutout} onClick={() => openSize("square")} />
                   <SizeCard id="catalog" label="Portrait" src={jewelryCutout} onClick={() => openSize("catalog")} />
@@ -663,7 +663,7 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
             ) : null}
             {feed === "marketing" ? (
               <div className="mb-4">
-                <h3 className="mb-2 font-[family-name:var(--font-display)] text-xl text-foreground">
+                <h3 className="jp-heading mb-2 font-[family-name:var(--font-display)] text-xl">
                   Brand and festival
                 </h3>
                 <div className="mt-3">
@@ -1562,7 +1562,7 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
                       : "model",
                 )
               }
-              className="rounded-full bg-primary py-3 text-sm font-bold text-white disabled:opacity-40"
+              className="jp-btn jp-btn-primary rounded-full py-3 text-sm font-bold disabled:opacity-40"
             >
               {props.brandingVideo
                 ? props.videoPurpose === "reveal" &&
@@ -1595,7 +1595,7 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
 
         {screen === "profile" && props.guest ? (
           <div className="rounded-2xl border border-primary/15 bg-white p-5">
-            <h2 className="font-[family-name:var(--font-display)] text-3xl font-normal">
+            <h2 className="jp-heading font-[family-name:var(--font-display)] text-3xl font-normal">
               You&apos;re browsing as a guest
             </h2>
             <p className="mt-2 text-sm text-foreground/70">
@@ -1605,7 +1605,7 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
               <button
                 type="button"
                 onClick={() => props.onRequireSignIn?.()}
-                className="rounded-xl bg-primary py-3 text-center text-sm font-semibold text-white"
+                className="jp-btn jp-btn-primary rounded-xl py-3 text-center text-sm font-semibold"
               >
                 Sign in or create account
               </button>
@@ -1627,7 +1627,7 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
         {screen === "profile" && !props.guest ? (
           <div className="space-y-4">
             <div className="rounded-2xl border border-primary/15 bg-white p-5">
-              <h2 className="font-[family-name:var(--font-display)] text-3xl font-normal">Your profile</h2>
+              <h2 className="jp-heading font-[family-name:var(--font-display)] text-3xl font-normal">Your profile</h2>
               <p className="mt-1 text-sm font-semibold text-foreground">
                 {profileLabel(props.userEmail)}
               </p>
@@ -1803,7 +1803,7 @@ function ToolGlyph({ id }: { id: Tool }) {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mb-4">
-      <h3 className="mb-2 font-[family-name:var(--font-display)] text-xl font-medium">{title}</h3>
+      <h3 className="jp-heading mb-2 font-[family-name:var(--font-display)] text-xl font-medium">{title}</h3>
       <div className="flex gap-3 overflow-x-auto pb-1">{children}</div>
     </section>
   );

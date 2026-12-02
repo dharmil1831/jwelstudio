@@ -74,7 +74,6 @@ function BeforeAfter({ before, after }: { before: string; after: string }) {
   );
 }
 
-/** First-run welcome + before/after tour for phones. Desktop keeps the marketing page. */
 export function MobileOnboarding({
   images,
   onDone,
@@ -118,16 +117,17 @@ export function MobileOnboarding({
             alt=""
             className="mx-auto h-12 w-12 object-contain"
           />
-          <h1 className="mt-4 font-[family-name:var(--font-display)] text-[34px] leading-[1.1] text-foreground">
+          <h1 className="jp-heading jp-fade-up mt-4 font-[family-name:var(--font-display)] text-[34px] leading-[1.1]">
             Welcome to Jwelpixel
           </h1>
-          <p className="mx-auto mt-3 max-w-xs text-[15px] leading-relaxed text-foreground/65">
+          <span className="jp-heading-rule jp-fade-up jp-fade-up-delay-1" />
+          <p className="jp-fade-up jp-fade-up-delay-2 mx-auto mt-3 max-w-xs text-[15px] leading-relaxed text-foreground/65">
             Turn one phone photo of your jewelry into catalog and model shots — in seconds.
           </p>
           <button
             type="button"
             onClick={() => setStep(0)}
-            className="mt-7 w-full rounded-full bg-primary py-3.5 text-[16px] font-semibold text-white shadow-lg shadow-primary/30 transition active:scale-[0.99]"
+            className="jp-btn jp-btn-primary jp-btn-shimmer jp-fade-up jp-fade-up-delay-3 mt-7 w-full rounded-full py-3.5 text-[16px] font-semibold shadow-lg shadow-primary/30"
           >
             Get Started
           </button>
@@ -171,9 +171,10 @@ export function MobileOnboarding({
       </div>
 
       <div className="mx-auto w-full max-w-sm text-center">
-        <h2 className="font-[family-name:var(--font-display)] text-[28px] leading-[1.15] text-foreground">
+        <h2 className="jp-heading font-[family-name:var(--font-display)] text-[28px] leading-[1.15]">
           {slide.title}
         </h2>
+        <span className="jp-heading-rule" />
         <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-foreground/65">
           {slide.body}
         </p>
@@ -198,14 +199,14 @@ export function MobileOnboarding({
         <button
           type="button"
           onClick={() => setStep(step === 0 ? "welcome" : step - 1)}
-          className="h-12 rounded-full border border-primary/30 bg-white text-[15px] font-semibold text-primary"
+          className="jp-btn jp-btn-gold h-12 rounded-full bg-white text-[15px] font-semibold"
         >
           Previous
         </button>
         <button
           type="button"
           onClick={() => (last ? onDone() : setStep(step + 1))}
-          className="h-12 rounded-full bg-primary text-[15px] font-semibold text-white shadow-md shadow-primary/25"
+          className="jp-btn jp-btn-primary h-12 rounded-full text-[15px] font-semibold shadow-md shadow-primary/25"
         >
           {last ? "Start creating" : "Next"}
         </button>
@@ -214,10 +215,6 @@ export function MobileOnboarding({
   );
 }
 
-/**
- * Signed-out phone home: onboarding on first visit, then the studio in guest mode.
- * The studio itself is passed in so this stays a thin client wrapper.
- */
 export function MobileGuestHome({
   images,
   children,
