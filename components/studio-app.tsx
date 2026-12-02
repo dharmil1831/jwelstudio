@@ -380,7 +380,7 @@ export function StudioApp({
     function loadSession(attempt = 0) {
       void fetchClientSession()
         .then((d) => {
-          if (cancelled) return;
+            if (cancelled) return;
           if (!d.authenticated && seededRef.current) {
             if (attempt < 1) {
               window.setTimeout(() => {
@@ -407,14 +407,14 @@ export function StudioApp({
           }
           const signedOut = wasAuthenticatedRef.current && !d.authenticated;
           wasAuthenticatedRef.current = Boolean(d.authenticated);
-          setAuthenticated(Boolean(d.authenticated));
-          setCanCustomPrompt(Boolean(d.features?.customPrompt));
-          setCanBrand(Boolean(d.features?.brandOverlay));
-          setCanThemes(Boolean(d.features?.themes));
-          setCanSelfie(Boolean(d.features?.selfieTryOn));
-          setCanVideo(Boolean(d.features?.videoGeneration));
+            setAuthenticated(Boolean(d.authenticated));
+            setCanCustomPrompt(Boolean(d.features?.customPrompt));
+            setCanBrand(Boolean(d.features?.brandOverlay));
+            setCanThemes(Boolean(d.features?.themes));
+            setCanSelfie(Boolean(d.features?.selfieTryOn));
+            setCanVideo(Boolean(d.features?.videoGeneration));
           setCanModelTemplates(Boolean(d.features?.modelTemplates));
-          if (d.authenticated && typeof d.credits === "number") {
+            if (d.authenticated && typeof d.credits === "number") {
             const nextPlan =
               typeof d.plan === "string"
                 ? d.plan
@@ -425,15 +425,15 @@ export function StudioApp({
             setUserEmail(
               typeof d.user?.email === "string" ? d.user.email : null,
             );
-          } else {
-            setCredits(null);
+            } else {
+              setCredits(null);
             setPlan(null);
             setUserEmail(null);
-            setCanCustomPrompt(false);
-            setCanBrand(false);
-            setCanThemes(false);
-            setCanSelfie(false);
-            setCanVideo(false);
+              setCanCustomPrompt(false);
+              setCanBrand(false);
+              setCanThemes(false);
+              setCanSelfie(false);
+              setCanVideo(false);
             setCanModelTemplates(false);
             setModelTemplateId(null);
             if (signedOut) {
@@ -443,10 +443,10 @@ export function StudioApp({
               setResultMime(null);
               setGenerationId(null);
             }
-          }
-          if (typeof d.generationConfigured === "boolean") {
-            setGenerationReady(d.generationConfigured);
-          }
+            }
+            if (typeof d.generationConfigured === "boolean") {
+              setGenerationReady(d.generationConfigured);
+            }
         })
         .catch(() => {
           if (cancelled) return;
@@ -598,12 +598,12 @@ export function StudioApp({
         setError(SELFIE_CONSENT_REQUIRED_MESSAGE);
         return;
       }
-      if (next && !isAcceptedImage(next)) {
+    if (next && !isAcceptedImage(next)) {
         setError("Please choose a JPG, PNG, WebP, or HEIC selfie.");
-        return;
-      }
-      setSelfieFile(next);
-      setError(null);
+      return;
+    }
+    setSelfieFile(next);
+    setError(null);
     },
     [selfieConsent],
   );
@@ -726,8 +726,8 @@ export function StudioApp({
     setCustomPrompt(style.customPrompt ?? "");
     setLookNotice(null);
     if (!keepResult) {
-      setResultUrl(null);
-      setResultMime(null);
+    setResultUrl(null);
+    setResultMime(null);
     }
     setError(null);
   }, []);
@@ -1377,9 +1377,7 @@ export function StudioApp({
           setResultMime(mime);
           setVideoBrandedFile(false);
           setLookNotice(
-            wantsUnbox
-              ? "Your video is ready. The lid plays on screen. Download saves the jewelry clip."
-              : "Your video is ready. The shop name plays on screen. Download saves the jewelry clip.",
+            "Your video is ready. Logo branding could not be baked in — download saves the jewelry clip.",
           );
         } finally {
           setBrandingVideo(false);
@@ -1674,17 +1672,17 @@ export function StudioApp({
         {authSheetEl}
         {selfieCameraEl}
         <div className="hidden rounded-2xl border border-primary/30 bg-primary/10 p-8 text-center lg:block">
-          <p className="text-foreground/80">
-            Log in to upload jewelry and generate model shots or background stills.
-          </p>
-          <Link
-            href="/login"
-            className="mt-4 inline-block rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-background"
-          >
-            Log in / Sign up
-          </Link>
-          <p className="mt-3 text-xs text-foreground/55">5 free generations for new accounts.</p>
-        </div>
+        <p className="text-foreground/80">
+          Log in to upload jewelry and generate model shots or background stills.
+        </p>
+        <Link
+          href="/login"
+          className="mt-4 inline-block rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-background"
+        >
+          Log in / Sign up
+        </Link>
+        <p className="mt-3 text-xs text-foreground/55">5 free generations for new accounts.</p>
+      </div>
       </>
     );
   }
@@ -1701,22 +1699,22 @@ export function StudioApp({
             Sign in for credits and saves
           </p>
         ) : (
-          <div className="flex items-center justify-between gap-3">
-            <p className="text-sm text-foreground/70">
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-sm text-foreground/70">
               <span className="text-lg font-semibold text-foreground">
-                {credits ?? "—"}
+              {credits ?? "—"}
               </span>{" "}
               left
-            </p>
-            {credits === 0 ? (
-              <Link
-                href="/pricing"
-                className="rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-background"
-              >
-                Buy credits
-              </Link>
-            ) : null}
-          </div>
+          </p>
+          {credits === 0 ? (
+            <Link
+              href="/pricing"
+              className="rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-background"
+            >
+              Buy credits
+            </Link>
+          ) : null}
+        </div>
         )}
 
         {generationReady === false ? (
@@ -1970,51 +1968,51 @@ export function StudioApp({
             ) : null}
           </div>
         ) : (
-          <div>
-            <p className="text-xs font-medium uppercase tracking-widest text-primary/90">
-              Jewelry photo
-            </p>
-            <input
-              id="jewelry-upload"
-              type="file"
+        <div>
+          <p className="text-xs font-medium uppercase tracking-widest text-primary/90">
+            Jewelry photo
+          </p>
+          <input
+            id="jewelry-upload"
+            type="file"
               accept={JEWELRY_UPLOAD_ACCEPT}
-              className="sr-only"
-              onChange={onPick}
-            />
-            <label
-              htmlFor="jewelry-upload"
-              onDragOver={(e) => {
-                e.preventDefault();
-                setDragActive(true);
-              }}
-              onDragLeave={() => setDragActive(false)}
-              onDrop={onDrop}
-              className={`mt-2 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed px-4 py-8 text-center text-sm transition ${
-                dragActive
-                  ? "border-primary bg-primary/15 text-primary"
-                  : "border-primary/30 bg-background/40 text-foreground/70 hover:border-primary"
-              }`}
-            >
-              {file && previewUrl ? (
-                <>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={previewUrl}
-                    alt="Selected"
-                    className="mb-2 max-h-28 w-full rounded-lg object-contain"
-                  />
-                  <span className="text-xs text-foreground/80">{file.name}</span>
-                </>
-              ) : (
-                <>
-                  Drop or tap to upload
-                  <span className="mt-1 block text-xs text-foreground/45">
+            className="sr-only"
+            onChange={onPick}
+          />
+          <label
+            htmlFor="jewelry-upload"
+            onDragOver={(e) => {
+              e.preventDefault();
+              setDragActive(true);
+            }}
+            onDragLeave={() => setDragActive(false)}
+            onDrop={onDrop}
+            className={`mt-2 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed px-4 py-8 text-center text-sm transition ${
+              dragActive
+                ? "border-primary bg-primary/15 text-primary"
+                : "border-primary/30 bg-background/40 text-foreground/70 hover:border-primary"
+            }`}
+          >
+            {file && previewUrl ? (
+              <>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={previewUrl}
+                  alt="Selected"
+                  className="mb-2 max-h-28 w-full rounded-lg object-contain"
+                />
+                <span className="text-xs text-foreground/80">{file.name}</span>
+              </>
+            ) : (
+              <>
+                Drop or tap to upload
+                <span className="mt-1 block text-xs text-foreground/45">
                     {JEWELRY_UPLOAD_HINT}
-                  </span>
-                </>
-              )}
-            </label>
-          </div>
+                </span>
+              </>
+            )}
+          </label>
+        </div>
         )}
 
         {tab === "model" ? (
@@ -2032,22 +2030,22 @@ export function StudioApp({
                     if (!next) setSelfieFile(null);
                   }}
                 />
-                {selfieFile && selfiePreviewUrl ? (
+                  {selfieFile && selfiePreviewUrl ? (
                   <div className="flex flex-col items-center rounded-xl border border-primary/20 bg-background/40 px-4 py-3">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={selfiePreviewUrl}
-                      alt="Selfie"
-                      className="mb-2 max-h-20 w-full rounded-lg object-contain"
-                    />
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={selfiePreviewUrl}
+                        alt="Selfie"
+                        className="mb-2 max-h-20 w-full rounded-lg object-contain"
+                      />
                     <span className="text-xs text-foreground/70">{selfieFile.name}</span>
-                    <button
-                      type="button"
-                      className="mt-2 text-[11px] text-primary underline"
+                      <button
+                        type="button"
+                        className="mt-2 text-[11px] text-primary underline"
                       onClick={() => setSelfieFile(null)}
-                    >
-                      Remove
-                    </button>
+                      >
+                        Remove
+                      </button>
                   </div>
                 ) : (
                   <p className="text-xs text-foreground/55">
@@ -2088,7 +2086,7 @@ export function StudioApp({
                       className="sr-only"
                       onChange={onSelfiePick}
                     />
-                  </label>
+                </label>
                 </div>
               </div>
             ) : (
@@ -2211,8 +2209,8 @@ export function StudioApp({
             </p>
           </div>
         ) : canCustomPrompt ? (
-          <div>
-            <p className="text-xs font-medium uppercase tracking-widest text-primary/90">
+                <div>
+                  <p className="text-xs font-medium uppercase tracking-widest text-primary/90">
               Custom prompt
             </p>
             <div className="mt-2">
@@ -2224,12 +2222,12 @@ export function StudioApp({
                   setPromptConsent(next);
                   writePromptConsent(next);
                 }}
-              />
-            </div>
+                      />
+                    </div>
             <p className="mt-1 text-[11px] text-foreground/50">
               Gold+ feature. Leave empty to use the options below.
             </p>
-          </div>
+                </div>
         ) : (
           <p className="rounded-lg bg-primary/10 px-3 py-2 text-[11px] text-foreground/65">
             Custom prompt unlocks on{" "}
@@ -2242,11 +2240,11 @@ export function StudioApp({
 
         {tab === "video" ? null : tab === "batch" ? (
           <>
-            <div>
-              <p className="text-xs font-medium uppercase tracking-widest text-primary/90">
+                <div>
+                  <p className="text-xs font-medium uppercase tracking-widest text-primary/90">
                 Backdrop
-              </p>
-              <div className="mt-2 flex flex-wrap gap-2">
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-2">
                 {BATCH_BACKDROP_MODES.map((id) => {
                   const festivalLocksScene =
                     festivalSelected(brand) && id !== "scene";
@@ -2254,52 +2252,52 @@ export function StudioApp({
                     ? id === "scene"
                     : batchBackdropMode === id;
                   return (
-                    <button
-                      key={id}
-                      type="button"
+                      <button
+                        key={id}
+                        type="button"
                       disabled={festivalLocksScene}
                       onClick={() => setBatchBackdropMode(id)}
                       className={`rounded-lg px-3 py-1.5 text-xs font-medium disabled:cursor-not-allowed disabled:opacity-40 ${
                         active
-                          ? "bg-primary text-background"
+                            ? "bg-primary text-background"
                           : "bg-background/60 text-foreground/70 hover:bg-secondary"
-                      }`}
-                    >
+                        }`}
+                      >
                       {BATCH_BACKDROP_LABELS[id]}
-                    </button>
+                      </button>
                   );
                 })}
-              </div>
+                  </div>
               <p className="mt-1.5 text-[11px] text-foreground/55">
                 {festivalSelected(brand)
                   ? "Festival selected — Keep scene is required so festive props can appear (solid white would hide them)."
                   : BATCH_BACKDROP_HINTS[batchBackdropMode]}
               </p>
-            </div>
-            <div>
-              <p className="text-xs font-medium uppercase tracking-widest text-primary/90">
+                </div>
+                <div>
+                  <p className="text-xs font-medium uppercase tracking-widest text-primary/90">
                 Jewelry shadow
-              </p>
-              <div className="mt-2 flex flex-wrap gap-2">
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-2">
                 {JEWELRY_SHADOWS.map((id) => (
-                  <button
-                    key={id}
-                    type="button"
+                      <button
+                        key={id}
+                        type="button"
                     onClick={() => dropLook(setJewelryShadow)(id)}
-                    className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
+                        className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
                       jewelryShadow === id
-                        ? "bg-primary text-background"
+                            ? "bg-primary text-background"
                         : "bg-background/60 text-foreground/70 hover:bg-secondary"
-                    }`}
-                  >
+                        }`}
+                      >
                     {JEWELRY_SHADOW_LABELS[id]}
-                  </button>
-                ))}
-              </div>
+                      </button>
+                    ))}
+                  </div>
               <p className="mt-1.5 text-[11px] text-foreground/55">
                 {JEWELRY_SHADOW_HINTS[jewelryShadow]}
-              </p>
-            </div>
+            </p>
+          </div>
             <Field
               label="Framing"
               value={framing}
@@ -2509,7 +2507,7 @@ export function StudioApp({
                 Custom size {customSize.width}×{customSize.height} is on. Change it next to White, Black, Transparent, and Original.
               </p>
             ) : (
-              <p className="text-[11px] leading-relaxed text-foreground/55">
+            <p className="text-[11px] leading-relaxed text-foreground/55">
                 Presets target Instagram and WhatsApp.
               </p>
             )}
@@ -2563,7 +2561,7 @@ export function StudioApp({
                   !canVideo ||
                   !customPrompt.trim() ||
                   !promptConsent ||
-                  (credits !== null && credits < CREDIT_COST_PER_VIDEO)
+                (credits !== null && credits < CREDIT_COST_PER_VIDEO)
                 : !file || (credits !== null && credits < 1))
           }
           onClick={() =>
@@ -2582,18 +2580,18 @@ export function StudioApp({
               ? "Generating video…"
               : batchItems.length > 0
                 ? "Generating batch…"
-                : "Generating…"
+              : "Generating…"
             : batchItems.length > 0 && tab !== "video"
               ? `Generate all (${batchItems.length * CREDIT_COST_PER_GENERATION} credits)`
-              : tab === "video"
-                ? `Generate video (${CREDIT_COST_PER_VIDEO} credits)`
-                : appliedThemeId
-                  ? "Generate with applied theme"
-                  : mode === "background"
-                    ? "Generate background"
+            : tab === "video"
+              ? `Generate video (${CREDIT_COST_PER_VIDEO} credits)`
+              : appliedThemeId
+                ? "Generate with applied theme"
+                : mode === "background"
+                  ? "Generate background"
                     : modelTemplateId && !selfieFile
                       ? "Generate with this model"
-                      : "Generate model shot"}
+                  : "Generate model shot"}
         </button>
         {batchItems.length > 0 && tab !== "video" && batchRunning ? (
           <button
@@ -2789,10 +2787,10 @@ export function StudioApp({
               brandingVideo
                 ? "Adding your logo…"
                 : tab === "video"
-                  ? "Creating your jewelry video…"
-                  : mode === "background"
-                    ? "Creating your background still…"
-                    : "Creating your model shot…"
+                ? "Creating your jewelry video…"
+                : mode === "background"
+                  ? "Creating your background still…"
+                  : "Creating your model shot…"
             }
           />
         ) : resultUrl && tab !== "batch" ? (
@@ -2877,13 +2875,13 @@ export function StudioApp({
                   finishedUrl
                     ? `jwelpixel-background-${format}.png`
                     : downloadFilename(
-                        resultUrl,
-                        tab === "video" || resultMime?.startsWith("video/")
+                  resultUrl,
+                  tab === "video" || resultMime?.startsWith("video/")
                           ? `jwelpixel-video-${videoAspect}`
-                          : mode === "background"
-                            ? `jwelpixel-background-${format}`
-                            : `jwelpixel-model-${format}`,
-                        resultMime,
+                    : mode === "background"
+                      ? `jwelpixel-background-${format}`
+                      : `jwelpixel-model-${format}`,
+                  resultMime,
                       )
                 }
                 exportFormat={
@@ -2931,11 +2929,11 @@ export function StudioApp({
                   finishedUrl
                     ? `jwelpixel-background-${format}.png`
                     : downloadFilename(
-                        resultUrl,
-                        mode === "background"
-                          ? `jwelpixel-background-${format}`
-                          : `jwelpixel-model-${format}`,
-                        resultMime,
+                  resultUrl,
+                  mode === "background"
+                    ? `jwelpixel-background-${format}`
+                    : `jwelpixel-model-${format}`,
+                  resultMime,
                       )
                 }
                 generationId={
@@ -2949,10 +2947,10 @@ export function StudioApp({
         ) : (
           <p className="max-w-sm text-center text-sm text-foreground/55">
             {tab === "video"
-                ? "Your jewelry video will appear here after generation. Pick ratio, type, and motion first."
-                : mode === "background"
-                  ? "Your jewelry on a styled background will appear here after generation."
-                  : "Your AI model shot will appear here after generation."}
+              ? "Your jewelry video will appear here after generation. Pick ratio, type, and motion first."
+              : mode === "background"
+                ? "Your jewelry on a styled background will appear here after generation."
+                : "Your AI model shot will appear here after generation."}
           </p>
         )}
       </section>
