@@ -10,6 +10,8 @@ export type PricingPack = {
   amountPaise: number;
   amountCents: number;
   credits: number;
+  baseCredits: number;
+  bonusCredits: number;
   bullets: string[];
   highlight: boolean;
 };
@@ -39,6 +41,13 @@ function formatInr(paise: number) {
 
 function formatUsd(cents: number) {
   return `$${(cents / 100).toFixed(0)}`;
+}
+
+function creditLine(pack: PricingPack): string {
+  if (pack.bonusCredits > 0) {
+    return `${pack.baseCredits} credits + ${pack.bonusCredits} free · ${pack.credits} total / month`;
+  }
+  return `${pack.credits} credits / month`;
 }
 
 export function PricingPacks({
@@ -83,14 +92,14 @@ export function PricingPacks({
           <p className="mt-2 text-sm leading-relaxed text-foreground/60">
             Try Jwelpixel with starter credits on every new account.
           </p>
-          <p className="mt-6 font-[family-name:var(--font-display)] text-4xl font-normal tracking-tight">
-            ₹0
+          <p className="mt-6 font-[family-name:var(--font-display)] text-4xl font-normal tracking-tight text-heading">
+            Free
           </p>
           <p className="mt-1 text-sm text-foreground/55">5 generations included</p>
 
           <ul className="mt-6 flex-1 space-y-3 text-sm text-foreground/70">
             {[
-              "Model shot & background",
+              "Model shot & catalog background",
               "WhatsApp & Instagram formats",
               "Download-ready exports",
             ].map((item) => (
@@ -160,15 +169,12 @@ export function PricingPacks({
                   / month
                 </span>
               </h2>
-              <p className="mt-1 text-sm text-foreground/55">
-                {formatInr(pack.amountPaise)} · {pack.credits} generations
+              <p className="mt-1 text-sm font-medium text-foreground/70">
+                {formatInr(pack.amountPaise)}
+                <span className="font-normal text-foreground/55"> / month</span>
               </p>
-              <p className="mt-3 text-sm leading-relaxed text-foreground/60">
-                {featured
-                  ? "Best balance of credits, brand tools, and festival marketing."
-                  : topTier
-                    ? "Full studio power including AI jewelry video."
-                    : `${pack.credits} generations renew each month.`}
+              <p className="mt-2 text-sm leading-relaxed text-foreground/60">
+                {creditLine(pack)}
               </p>
 
               <ul className="mt-6 flex-1 space-y-3 text-sm text-foreground/70">

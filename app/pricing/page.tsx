@@ -111,6 +111,8 @@ export default async function PricingPage({
             amountPaise: pack.amountPaise,
             amountCents: pack.amountCents,
             credits: pack.credits,
+            baseCredits: pack.baseCredits,
+            bonusCredits: pack.bonusCredits,
             highlight: pack.id === "gold",
             bullets:
               PLAN_FEATURE_BULLETS[pack.id as PaidPlanId] ?? [

@@ -1,32 +1,60 @@
 export type CreditPack = {
   id: string;
   label: string;
-  /** India price in paise. */
   amountPaise: number;
-  /** Price outside India, in US cents. Paddle cannot sell a pack under $10. */
   amountCents: number;
+  /** Total credits granted on purchase (base + bonus). */
   credits: number;
+  /** Plan generations included in the price. */
+  baseCredits: number;
+  /** Extra free credits on top of base. */
+  bonusCredits: number;
 };
-
-const USD_CENTS: Record<string, number> = {
-  silver: 1500,
-  gold: 3500,
-  platinum: 6500,
-  diamond: 11900,
-};
-
-function withUsd(pack: Omit<CreditPack, "amountCents"> & { amountCents?: number }): CreditPack {
-  return {
-    ...pack,
-    amountCents: pack.amountCents ?? USD_CENTS[pack.id] ?? 0,
-  };
-}
 
 export function getCreditPacks(): CreditPack[] {
   return [
-    { id: "silver", label: "Silver", amountPaise: 119900, amountCents: 1500, credits: 20 },
-    { id: "gold", label: "Gold", amountPaise: 279900, amountCents: 3500, credits: 50 },
-    { id: "platinum", label: "Platinum", amountPaise: 549900, amountCents: 6500, credits: 100 },
-    { id: "diamond", label: "Diamond", amountPaise: 999900, amountCents: 11900, credits: 200 },
-  ].map(withUsd);
+    {
+      id: "silver",
+      label: "Silver",
+      amountCents: 900,
+      amountPaise: 74900,
+      baseCredits: 20,
+      bonusCredits: 0,
+      credits: 20,
+    },
+    {
+      id: "gold",
+      label: "Gold",
+      amountCents: 1800,
+      amountPaise: 149900,
+      baseCredits: 40,
+      bonusCredits: 10,
+      credits: 50,
+    },
+    {
+      id: "platinum",
+      label: "Platinum",
+      amountCents: 3600,
+      amountPaise: 299900,
+      baseCredits: 80,
+      bonusCredits: 20,
+      credits: 100,
+    },
+    {
+      id: "diamond",
+      label: "Diamond",
+      amountCents: 9900,
+      amountPaise: 824900,
+      baseCredits: 180,
+      bonusCredits: 50,
+      credits: 230,
+    },
+  ];
+}
+
+export function creditPackSummary(pack: CreditPack): string {
+  if (pack.bonusCredits > 0) {
+    return `${pack.baseCredits} credits + ${pack.bonusCredits} free (${pack.credits} total)`;
+  }
+  return `${pack.credits} credits / month`;
 }
