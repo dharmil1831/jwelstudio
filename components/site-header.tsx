@@ -316,8 +316,8 @@ export function SiteHeader({
     );
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-brand-gold/30 bg-[linear-gradient(180deg,rgba(255,255,255,0.97),rgba(243,238,248,0.95))] pt-[env(safe-area-inset-top)] shadow-[0_1px_0_rgba(76,45,120,0.06)] backdrop-blur-md">
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1.15fr)_auto_minmax(0,1fr)] items-center gap-3 px-3 py-3 sm:gap-4 sm:px-6 sm:py-3.5">
+    <header className="sticky top-0 z-40 w-full overflow-visible border-b border-brand-gold/30 bg-[linear-gradient(180deg,rgba(255,255,255,0.97),rgba(243,238,248,0.95))] pt-[env(safe-area-inset-top)] shadow-[0_1px_0_rgba(76,45,120,0.06)] backdrop-blur-md">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1.15fr)_auto_minmax(0,1fr)] items-center gap-3 px-4 py-3.5 sm:gap-4 sm:px-6 sm:py-4">
         <Link
           href="/"
           className="flex min-w-0 items-center gap-3 justify-self-start hover:opacity-90"
@@ -330,13 +330,13 @@ export function SiteHeader({
             width={255}
             height={255}
             priority
-            className="h-12 w-12 shrink-0 object-contain drop-shadow-sm sm:h-14 sm:w-14 md:h-[4.25rem] md:w-[4.25rem]"
+            className="h-14 w-14 shrink-0 object-contain drop-shadow-sm sm:h-16 sm:w-16 md:h-[4.5rem] md:w-[4.5rem]"
           />
-          <span className="min-w-0 leading-none">
-            <span className="block truncate font-[family-name:var(--font-display)] text-[1.15rem] font-semibold tracking-[0.02em] text-heading sm:text-[1.35rem] md:text-[1.55rem]">
+          <span className="min-w-0 py-0.5">
+            <span className="block font-[family-name:var(--font-display)] text-[1.2rem] font-semibold leading-tight tracking-[0.02em] text-heading sm:text-[1.45rem] md:text-[1.65rem]">
               JWELPIXEL
             </span>
-            <span className="mt-1 block truncate text-[0.58rem] font-bold uppercase tracking-[0.18em] text-primary sm:text-[0.65rem] sm:tracking-[0.22em]">
+            <span className="mt-1.5 block text-[0.6rem] font-bold uppercase leading-none tracking-[0.18em] text-primary sm:text-[0.7rem] sm:tracking-[0.22em]">
               AI Jewelry Studio
             </span>
           </span>
