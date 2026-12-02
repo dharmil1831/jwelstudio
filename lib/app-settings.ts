@@ -36,11 +36,10 @@ export async function getAppSettings(): Promise<AppSettingsMap> {
     const rows = await prisma.appSetting.findMany();
     const map = { ...DEFAULTS };
     for (const row of rows) {
-      if (
-        row.key === "loginTutorialVideoUrl" ||
-        row.key === "videoFeatureTutorialUrl"
-      ) {
-        (map as Record<string, string>)[row.key] = row.value;
+      if (row.key === "loginTutorialVideoUrl") {
+        map.loginTutorialVideoUrl = row.value;
+      } else if (row.key === "videoFeatureTutorialUrl") {
+        map.videoFeatureTutorialUrl = row.value;
       } else if (row.key in DEFAULTS) {
         const k = row.key as keyof AppSettingsMap;
         if (typeof DEFAULTS[k] === "boolean") {
