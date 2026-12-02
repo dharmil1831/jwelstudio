@@ -18,6 +18,8 @@
 .jp-home-atmosphere {
   position: relative;
   isolation: isolate;
+  width: 100%;
+  min-width: 100%;
   background:
     radial-gradient(ellipse 90% 55% at 50% -8%, rgba(124, 92, 191, 0.28), transparent 58%),
     radial-gradient(ellipse 50% 40% at 100% 12%, rgba(201, 160, 122, 0.22), transparent 55%),
@@ -32,6 +34,9 @@
   position: absolute;
   inset: 0;
   z-index: 0;
+  width: 100%;
+  min-width: 100%;
+  height: 100%;
   opacity: 0.55;
   background-image:
     radial-gradient(rgba(64, 32, 88, 0.08) 1px, transparent 1px),
@@ -53,8 +58,15 @@
     20px 20px,
     48px 48px,
     48px 48px;
-  /* Keep lattice continuous down the page — no hard fade into a flat band */
-  mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+  background-repeat: repeat;
+  background-position: 0 0;
+  /* Fade only vertically; keep mask full-width so the right edge never goes bare */
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 78%, transparent 100%);
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-image: linear-gradient(180deg, #000 0%, #000 78%, transparent 100%);
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
 }
 
 .jp-home-atmosphere > * {
