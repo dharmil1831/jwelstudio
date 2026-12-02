@@ -320,26 +320,18 @@ export function SiteHeader({
       <div className="mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1.15fr)_auto_minmax(0,1fr)] items-center gap-3 px-4 py-3.5 sm:gap-4 sm:px-6 sm:py-4">
         <Link
           href="/"
-          className="flex min-w-0 items-center gap-3 justify-self-start hover:opacity-90"
+          className="flex min-w-0 items-center justify-self-start hover:opacity-90"
           aria-label="Jwelpixel home"
         >
           <Image
-            src="/brand/jwelpixel-emblem-v7.png"
+            src="/brand/jwelpixel-logo-v7.png"
             unoptimized
-            alt=""
-            width={255}
-            height={255}
+            alt="Jwelpixel — AI jewelry studio"
+            width={991}
+            height={263}
             priority
-            className="h-14 w-14 shrink-0 object-contain drop-shadow-sm sm:h-16 sm:w-16 md:h-[4.5rem] md:w-[4.5rem]"
+            className="h-12 w-auto object-contain object-left sm:h-14 md:h-16"
           />
-          <span className="min-w-0 py-0.5">
-            <span className="block font-[family-name:var(--font-display)] text-[1.2rem] font-semibold leading-tight tracking-[0.02em] text-heading sm:text-[1.45rem] md:text-[1.65rem]">
-              JWELPIXEL
-            </span>
-            <span className="mt-1.5 block text-[0.6rem] font-bold uppercase leading-none tracking-[0.18em] text-primary sm:text-[0.7rem] sm:tracking-[0.22em]">
-              AI Jewelry Studio
-            </span>
-          </span>
         </Link>
 
         <nav
