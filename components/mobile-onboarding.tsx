@@ -113,7 +113,7 @@ export function MobileOnboarding({
         <div className="mx-auto mb-auto mt-6 w-full max-w-sm text-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/brand/jwelpixel-emblem-v4.png"
+            src="/brand/jwelpixel-emblem-v7.png"
             alt=""
             className="mx-auto h-12 w-12 object-contain"
           />

@@ -25,13 +25,13 @@ export const metadata: Metadata = {
     locale: "en_IN",
     title: defaultTitle,
     description: defaultDescription,
-    images: [{ url: "/brand/jwelpixel-emblem-v4.png", alt: "Jwelpixel" }],
+    images: [{ url: "/brand/jwelpixel-emblem-v7.png", alt: "Jwelpixel" }],
   },
   twitter: {
     card: "summary_large_image",
     title: defaultTitle,
     description: defaultDescription,
-    images: ["/brand/jwelpixel-emblem-v4.png"],
+    images: ["/brand/jwelpixel-emblem-v7.png"],
   },
   robots: { index: true, follow: true },
   ...(googleSiteVerification()
@@ -95,7 +95,7 @@ export default async function RootLayout({
                 "@type": "Organization",
                 name: siteName,
                 url: siteUrl(),
-                logo: `${siteUrl()}/brand/jwelpixel-emblem-v4.png`,
+                logo: `${siteUrl()}/brand/jwelpixel-emblem-v7.png`,
                 email: "jwelpixel@gmail.com",
               },
               {

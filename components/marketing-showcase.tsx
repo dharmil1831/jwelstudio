@@ -75,7 +75,7 @@ export function MarketingShowcase({ images }: { images: HomePlaceholderSelection
           </span>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/brand/jwelpixel-emblem-v4.png"
+            src="/brand/jwelpixel-emblem-v7.png"
             alt="Jwelpixel"
             className="jp-logo-glow jp-float-soft h-24 w-24 shrink-0 object-contain sm:h-28 sm:w-28"
           />

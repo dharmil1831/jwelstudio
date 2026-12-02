@@ -166,11 +166,11 @@ export function SiteHeader({
           aria-label="Jwelpixel home"
         >
           <Image
-            src="/brand/jwelpixel-logo-v4.png"
+            src="/brand/jwelpixel-logo-v7.png"
             unoptimized
-            alt="Jwelpixel — AI model shots & videos for jewelry"
-            width={1321}
-            height={400}
+            alt="Jwelpixel — AI jewelry studio"
+            width={991}
+            height={263}
             priority
             className="h-8 w-auto max-w-full object-contain object-left sm:h-14"
           />

@@ -1,6 +1,5 @@
 "use client";
 
-/** Calm video-tab preview — not the generating animation. */
 export function VideoIdlePreview({
   previewUrl,
   onUpload,
@@ -12,7 +11,7 @@ export function VideoIdlePreview({
     <div className="relative mx-auto flex h-full w-full flex-col items-center justify-center gap-3 bg-[#2a1f33] px-4 text-center">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/brand/jwelpixel-emblem-v4.png"
+        src="/brand/jwelpixel-emblem-v7.png"
         alt=""
         className="h-16 w-16 object-contain opacity-95"
       />

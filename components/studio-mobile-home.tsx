@@ -497,7 +497,7 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/brand/jwelpixel-logo-v4.png"
+            src="/brand/jwelpixel-logo-v7.png"
             alt="Jwelpixel"
             className="h-8 w-auto max-w-full object-contain object-left"
           />

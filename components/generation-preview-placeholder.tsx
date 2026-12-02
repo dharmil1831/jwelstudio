@@ -71,7 +71,7 @@ export function GenerationPreviewPlaceholder({
           <span />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/brand/jwelpixel-emblem-v4.png"
+            src="/brand/jwelpixel-emblem-v7.png"
             alt=""
             className={`gen-preview-logo ${compact ? "gen-preview-logo-compact" : ""}`}
           />
