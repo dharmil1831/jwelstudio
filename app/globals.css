@@ -15,6 +15,36 @@
 }
 
 /* Soft Plum home wash — lavender base + rose-gold bloom + premium lattice */
+/* When the full-screen mobile studio is open, hide the desktop SiteHeader so the logo isn't crushed */
+@media (max-width: 1023px) {
+  body:has(.jp-mobile-studio) .jp-site-header {
+    display: none !important;
+  }
+}
+
+.jp-header-logo {
+  display: block;
+  height: 2.75rem;
+  width: auto;
+  max-width: 12.5rem;
+  object-fit: contain;
+  object-position: left center;
+}
+
+@media (min-width: 640px) {
+  .jp-header-logo {
+    height: 3.25rem;
+    max-width: 16rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .jp-header-logo {
+    height: 4rem;
+    max-width: none;
+  }
+}
+
 .jp-home-atmosphere {
   position: relative;
   /* Do not use isolation:isolate — it traps mobile z-index and leaves SiteHeader on top of the studio */

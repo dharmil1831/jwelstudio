@@ -316,12 +316,12 @@ export function SiteHeader({
     );
 
   return (
-    <header className="sticky top-0 z-40 w-full overflow-visible border-b border-brand-gold/30 bg-[linear-gradient(180deg,rgba(255,255,255,0.97),rgba(243,238,248,0.95))] pt-[env(safe-area-inset-top)] shadow-[0_1px_0_rgba(76,45,120,0.06)] backdrop-blur-md">
+    <header className="jp-site-header sticky top-0 z-40 w-full overflow-visible border-b border-brand-gold/30 bg-[linear-gradient(180deg,rgba(255,255,255,0.97),rgba(243,238,248,0.95))] pt-[env(safe-area-inset-top)] shadow-[0_1px_0_rgba(76,45,120,0.06)] backdrop-blur-md">
       {/* Mobile: logo + account only. Desktop: logo | centered nav | account */}
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-3 py-3 sm:px-6 sm:py-3.5 lg:grid lg:grid-cols-[minmax(0,1.15fr)_auto_minmax(0,1fr)] lg:gap-4 lg:py-4">
         <Link
           href="/"
-          className="flex min-w-0 shrink-0 items-center justify-self-start hover:opacity-90"
+          className="flex shrink-0 items-center justify-self-start hover:opacity-90"
           aria-label="Jwelpixel home"
         >
           <Image
@@ -331,7 +331,7 @@ export function SiteHeader({
             width={991}
             height={263}
             priority
-            className="h-10 w-auto max-w-[min(52vw,11.5rem)] object-contain object-left sm:h-12 sm:max-w-[14rem] md:h-14 md:max-w-none lg:h-16"
+            className="jp-header-logo"
           />
         </Link>
 

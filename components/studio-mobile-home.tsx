@@ -500,7 +500,9 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
           <img
             src="/brand/jwelpixel-logo-v7.png"
             alt="Jwelpixel"
-            className="h-11 w-auto max-w-[min(100%,13rem)] object-contain object-left"
+            width={991}
+            height={263}
+            className="jp-header-logo"
           />
         </button>
         <span className="min-w-2 flex-1" />

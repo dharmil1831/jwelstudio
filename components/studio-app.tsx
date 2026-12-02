@@ -1471,7 +1471,7 @@ export function StudioApp({
   );
 
   const mobileHome = (
-      <div className="fixed inset-0 z-[60] lg:hidden">
+      <div className="jp-mobile-studio fixed inset-0 z-[60] lg:hidden">
         <StudioMobileHome
           guest={guest}
           onRequireSignIn={requireSignIn}
