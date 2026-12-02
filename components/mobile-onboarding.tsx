@@ -86,7 +86,7 @@ export function MobileOnboarding({
 
   if (step === "welcome") {
     return (
-      <div className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-background px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))] font-sans text-foreground lg:hidden">
+      <div className="jp-home-atmosphere fixed inset-0 z-[60] flex flex-col overflow-y-auto px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))] font-sans text-foreground lg:hidden">
         <div className="relative mx-auto mt-auto w-full max-w-sm pt-2">
           <div className="grid h-[42dvh] min-h-[220px] grid-cols-2 grid-rows-2 gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -117,11 +117,11 @@ export function MobileOnboarding({
             alt=""
             className="mx-auto h-12 w-12 object-contain"
           />
-          <h1 className="jp-heading jp-fade-up mt-4 font-[family-name:var(--font-display)] text-[34px] leading-[1.1]">
+          <h1 className="jp-heading jp-fade-up mt-4 font-[family-name:var(--font-display)] text-[34px] leading-[1.1] text-heading">
             Welcome to Jwelpixel
           </h1>
           <span className="jp-heading-rule jp-fade-up jp-fade-up-delay-1" />
-          <p className="jp-fade-up jp-fade-up-delay-2 mx-auto mt-3 max-w-xs text-[15px] leading-relaxed text-foreground/65">
+          <p className="jp-fade-up jp-fade-up-delay-2 mx-auto mt-3 max-w-xs text-[15px] leading-relaxed text-foreground/75">
             Turn one phone photo of your jewelry into catalog and model shots — in seconds.
           </p>
           <button

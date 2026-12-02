@@ -316,11 +316,11 @@ export function SiteHeader({
     );
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-primary/15 bg-background/98 pt-[env(safe-area-inset-top)] shadow-[0_2px_12px_rgba(76,45,120,0.10)] backdrop-blur-md">
-      <div className="relative mx-auto flex w-full max-w-6xl items-center gap-3 px-3 py-3 sm:px-6 sm:py-4">
+    <header className="sticky top-0 z-40 w-full border-b border-brand-gold/25 bg-[linear-gradient(180deg,rgba(255,255,255,0.94),rgba(243,238,248,0.92))] pt-[env(safe-area-inset-top)] shadow-[0_2px_16px_rgba(76,45,120,0.10)] backdrop-blur-md">
+      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-3 py-2.5 sm:gap-4 sm:px-6 sm:py-3">
         <Link
           href="/"
-          className="relative z-10 flex min-w-0 shrink items-center overflow-hidden hover:opacity-90"
+          className="flex min-w-0 shrink items-center overflow-hidden hover:opacity-90"
           aria-label="Jwelpixel home"
         >
           <Image
@@ -330,50 +330,45 @@ export function SiteHeader({
             width={991}
             height={263}
             priority
-            className="h-11 w-auto max-w-full object-contain object-left sm:h-16 md:h-[4.5rem]"
+            className="h-10 w-auto max-w-[min(100%,11rem)] object-contain object-left sm:h-12 sm:max-w-[15rem] md:h-14 md:max-w-none"
           />
         </Link>
 
-        <nav
-          aria-label="Primary"
-          className="absolute left-1/2 top-1/2 z-10 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-1 md:flex"
-        >
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              aria-current={link.active ? "page" : undefined}
-              className={`rounded-full px-4 py-2 text-[15px] font-bold tracking-wide transition-colors duration-200 ${
-                link.active
-                  ? "bg-primary/15 text-heading"
-                  : "text-heading/80 hover:bg-primary/10 hover:text-heading"
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="relative z-10 ml-auto flex shrink-0 items-center gap-2">
-          <nav
-            aria-label="Primary mobile"
-            className="flex items-center gap-0.5 md:hidden"
-          >
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <nav aria-label="Primary" className="jp-nav-shell hidden md:inline-flex">
             {navLinks.map((link) => (
               <Link
-                key={`m-${link.href}`}
+                key={link.href}
                 href={link.href}
                 aria-current={link.active ? "page" : undefined}
-                className={`rounded-full px-2.5 py-1.5 text-xs font-bold tracking-wide transition-colors duration-200 ${
+                className={`rounded-full px-3.5 py-1.5 text-sm font-bold tracking-wide transition-colors duration-200 ${
                   link.active
-                    ? "bg-primary/15 text-heading"
-                    : "text-heading/80 hover:text-heading"
+                    ? "bg-primary text-background shadow-sm shadow-primary/30"
+                    : "text-heading hover:bg-primary/10"
                 }`}
               >
                 {link.label}
               </Link>
             ))}
           </nav>
+
+          <nav aria-label="Primary mobile" className="jp-nav-shell md:hidden">
+            {navLinks.map((link) => (
+              <Link
+                key={`m-${link.href}`}
+                href={link.href}
+                aria-current={link.active ? "page" : undefined}
+                className={`rounded-full px-2.5 py-1 text-[11px] font-bold tracking-wide transition-colors duration-200 ${
+                  link.active
+                    ? "bg-primary text-background"
+                    : "text-heading hover:bg-primary/10"
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+
           {accountControls}
         </div>
       </div>

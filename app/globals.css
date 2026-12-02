@@ -14,14 +14,51 @@
   --heading: #402058;
 }
 
-/* Soft Plum home wash — lavender base + rose-gold bloom */
+/* Soft Plum home wash — lavender base + rose-gold bloom + premium lattice */
 .jp-home-atmosphere {
+  position: relative;
+  isolation: isolate;
   background:
     radial-gradient(ellipse 90% 55% at 50% -8%, rgba(124, 92, 191, 0.28), transparent 58%),
     radial-gradient(ellipse 50% 40% at 100% 12%, rgba(201, 160, 122, 0.22), transparent 55%),
     radial-gradient(ellipse 45% 35% at 0% 18%, rgba(167, 139, 250, 0.2), transparent 50%),
     radial-gradient(ellipse 70% 45% at 50% 100%, rgba(64, 32, 88, 0.08), transparent 60%),
     linear-gradient(180deg, #efe8f7 0%, #e8e0f0 42%, #e4dcf0 100%);
+}
+
+.jp-home-atmosphere::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(rgba(64, 32, 88, 0.07) 0.8px, transparent 0.8px),
+    linear-gradient(
+      135deg,
+      transparent 46%,
+      rgba(201, 160, 122, 0.08) 49%,
+      rgba(201, 160, 122, 0.08) 51%,
+      transparent 54%
+    ),
+    linear-gradient(
+      45deg,
+      transparent 46%,
+      rgba(124, 92, 191, 0.05) 49%,
+      rgba(124, 92, 191, 0.05) 51%,
+      transparent 54%
+    );
+  background-size:
+    22px 22px,
+    56px 56px,
+    56px 56px;
+  mask-image: radial-gradient(ellipse 85% 70% at 50% 20%, #000 15%, transparent 78%);
+}
+
+.jp-home-atmosphere > * {
+  position: relative;
+  z-index: 1;
 }
 
 .jp-home-hero-glow {
@@ -38,6 +75,25 @@
     rgba(244, 238, 250, 0.9) 55%,
     rgba(232, 224, 240, 0.95) 100%
   );
+}
+
+.jp-nav-shell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.2rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--brand-gold) 45%, transparent);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.92),
+      rgba(248, 243, 252, 0.88)
+    );
+  box-shadow:
+    0 8px 24px rgba(76, 45, 120, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
 }
 
 @theme inline {
