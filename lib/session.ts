@@ -7,6 +7,7 @@ import {
   verifySignedPayload,
 } from "@/lib/auth-utils";
 import { normalizePlanId, type PlanId } from "@/lib/entitlements";
+import { ensureFreeStarterCredits } from "@/lib/free-plan-grant";
 import { isPrismaConnectivityError, prisma } from "@/lib/prisma";
 import { createSupabaseServerClient, openSupabaseSession } from "@/lib/supabase-auth";
 import { cookies } from "next/headers";
@@ -48,6 +49,17 @@ function toSessionUser(user: {
   };
 }
 
+async function withFreePlanGrant(user: {
+  id: string;
+  email: string;
+  phone: string | null;
+  credits: number;
+  plan: string;
+}): Promise<SessionUser> {
+  const granted = await ensureFreeStarterCredits(user);
+  return toSessionUser({ ...user, credits: granted.credits });
+}
+
 async function sessionFromSupabase(): Promise<SessionUser | null> {
   const jar = await cookies();
   if (!jar.getAll().some((cookie) => cookie.name.startsWith("sb-"))) return null;
@@ -58,7 +70,7 @@ async function sessionFromSupabase(): Promise<SessionUser | null> {
   const user = await prisma.user.findUnique({ where: { authUserId: data.user.id } });
   if (!user) return null;
   noteLastSeen(user.id, user.lastSeenAt);
-  return toSessionUser(user);
+  return withFreePlanGrant(user);
 }
 
 export async function getSessionUser(): Promise<SessionUser | null> {
@@ -82,7 +94,7 @@ export async function getSessionUser(): Promise<SessionUser | null> {
     const user = await prisma.user.findUnique({ where: { id: payload.userId } });
     if (!user) return null;
     noteLastSeen(user.id, user.lastSeenAt);
-    return toSessionUser(user);
+    return withFreePlanGrant(user);
   } catch (error) {
     if (isPrismaConnectivityError(error)) {
       console.error(
