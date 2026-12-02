@@ -316,11 +316,11 @@ export function SiteHeader({
     );
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-brand-gold/25 bg-[linear-gradient(180deg,rgba(255,255,255,0.94),rgba(243,238,248,0.92))] pt-[env(safe-area-inset-top)] shadow-[0_2px_16px_rgba(76,45,120,0.10)] backdrop-blur-md">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-3 py-2.5 sm:gap-4 sm:px-6 sm:py-3">
+    <header className="sticky top-0 z-40 w-full border-b border-brand-gold/25 bg-[linear-gradient(180deg,rgba(255,255,255,0.96),rgba(243,238,248,0.94))] pt-[env(safe-area-inset-top)] shadow-[0_2px_16px_rgba(76,45,120,0.10)] backdrop-blur-md">
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3">
         <Link
           href="/"
-          className="flex min-w-0 shrink items-center overflow-hidden hover:opacity-90"
+          className="flex min-w-0 items-center justify-self-start overflow-hidden hover:opacity-90"
           aria-label="Jwelpixel home"
         >
           <Image
@@ -334,41 +334,27 @@ export function SiteHeader({
           />
         </Link>
 
-        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          <nav aria-label="Primary" className="jp-nav-shell hidden md:inline-flex">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                aria-current={link.active ? "page" : undefined}
-                className={`rounded-full px-3.5 py-1.5 text-sm font-bold tracking-wide transition-colors duration-200 ${
-                  link.active
-                    ? "bg-primary text-background shadow-sm shadow-primary/30"
-                    : "text-heading hover:bg-primary/10"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+        <nav
+          aria-label="Primary"
+          className="jp-nav-shell flex justify-self-center"
+        >
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={link.active ? "page" : undefined}
+              className={`rounded-full px-2.5 py-1.5 text-[11px] font-bold tracking-wide transition-colors duration-200 sm:px-3.5 sm:text-sm ${
+                link.active
+                  ? "bg-primary text-background shadow-sm shadow-primary/30"
+                  : "bg-transparent text-heading hover:bg-primary/10"
+              }`}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
 
-          <nav aria-label="Primary mobile" className="jp-nav-shell md:hidden">
-            {navLinks.map((link) => (
-              <Link
-                key={`m-${link.href}`}
-                href={link.href}
-                aria-current={link.active ? "page" : undefined}
-                className={`rounded-full px-2.5 py-1 text-[11px] font-bold tracking-wide transition-colors duration-200 ${
-                  link.active
-                    ? "bg-primary text-background"
-                    : "text-heading hover:bg-primary/10"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-
+        <div className="flex items-center justify-self-end gap-2">
           {accountControls}
         </div>
       </div>
