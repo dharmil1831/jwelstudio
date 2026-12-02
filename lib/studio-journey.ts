@@ -39,8 +39,8 @@ export const CREATE_PATHS: CreatePathCard[] = [
     hint: "Worn on a person",
     detail: "Campaign portraits with your jewelry styled on a model.",
     image: "/mobile-looks/look-bridal.jpg",
-    cta: "Choose piece",
-    needsPiece: true,
+    cta: "Open studio",
+    needsPiece: false,
   },
   {
     id: "background",
@@ -48,8 +48,8 @@ export const CREATE_PATHS: CreatePathCard[] = [
     hint: "Product on backdrop",
     detail: "Clean stills for WhatsApp, Instagram, and store listings.",
     image: "/mobile-looks/product-gold.jpg",
-    cta: "Choose piece",
-    needsPiece: true,
+    cta: "Open studio",
+    needsPiece: false,
   },
   {
     id: "video",
@@ -57,8 +57,8 @@ export const CREATE_PATHS: CreatePathCard[] = [
     hint: "Short jewelry clip",
     detail: "Write your own prompt, pick ratio, and optionally upload a logo.",
     image: "/mobile-looks/look-glamour.jpg",
-    cta: "Choose piece",
-    needsPiece: true,
+    cta: "Open video studio",
+    needsPiece: false,
     planNote: "Diamond",
   },
   {
