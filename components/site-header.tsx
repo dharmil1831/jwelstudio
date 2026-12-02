@@ -175,12 +175,152 @@ export function SiteHeader({
     },
   ] as const;
 
+  const accountControls =
+    session === null ? (
+      <Link
+        href="/login"
+        className="jp-btn jp-btn-primary rounded-full px-3.5 py-2 text-xs font-bold sm:px-5 sm:py-2.5 sm:text-sm"
+      >
+        Log in
+      </Link>
+    ) : authenticated && email ? (
+      <>
+        <div className="relative" ref={creditsRef}>
+          <CreditsUsageChip
+            credits={typeof credits === "number" ? credits : null}
+            plan={plan}
+            onClick={() => {
+              setMenuOpen(false);
+              setCreditsOpen((open) => !open);
+            }}
+          />
+          {creditsOpen ? (
+            <div className="absolute right-0 z-50 mt-2 w-[300px] rounded-2xl border border-primary/20 bg-[#f3eef8] p-3 shadow-lg">
+              <div className="mb-2 flex items-center justify-between px-1">
+                <p className="text-sm font-semibold text-foreground">
+                  Your credits
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setCreditsOpen(false)}
+                  className="text-xs text-primary underline"
+                >
+                  Close
+                </button>
+              </div>
+              <CreditsUsageCard
+                credits={typeof credits === "number" ? credits : null}
+                plan={plan}
+                compact
+              />
+            </div>
+          ) : null}
+        </div>
+        <div className="relative" ref={menuRef}>
+          <button
+            type="button"
+            aria-expanded={menuOpen}
+            aria-haspopup="menu"
+            aria-label={`Account menu for ${email}`}
+            onClick={() => {
+              setCreditsOpen(false);
+              setMenuOpen((open) => !open);
+            }}
+            className="jp-btn flex items-center gap-2 rounded-full border border-brand-gold/50 bg-secondary py-1 pl-1 pr-3 shadow-sm hover:border-brand-gold"
+          >
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-background">
+              {avatarLabel(email)}
+            </span>
+            <span className="hidden max-w-[10rem] truncate text-left text-sm font-bold text-foreground sm:block">
+              {email.split("@")[0]}
+            </span>
+          </button>
+
+          {menuOpen ? (
+            <div
+              role="menu"
+              className="absolute right-0 z-50 mt-2 w-64 rounded-xl border border-primary/20 bg-secondary py-1 shadow-lg"
+            >
+              <div className="border-b border-primary/15 px-4 py-3">
+                <p className="text-xs text-foreground/55">Signed in as</p>
+                <p className="mt-0.5 break-all text-sm font-medium text-foreground">
+                  {email}
+                </p>
+                <p className="mt-1 text-xs text-foreground/55">
+                  {credits ?? "—"} credits left
+                  {isAdmin ? " · Admin" : ""}
+                </p>
+              </div>
+              <Link
+                href="/#studio"
+                role="menuitem"
+                onClick={() => setMenuOpen(false)}
+                className="block px-4 py-2 text-sm font-semibold text-foreground/80 hover:bg-accent/30"
+              >
+                Create
+              </Link>
+              <Link
+                href="/profile"
+                role="menuitem"
+                onClick={() => setMenuOpen(false)}
+                className="block px-4 py-2 text-sm font-semibold text-foreground/80 hover:bg-accent/30"
+              >
+                Profile
+              </Link>
+              <Link
+                href="/gallery"
+                role="menuitem"
+                onClick={() => setMenuOpen(false)}
+                className="block px-4 py-2 text-sm font-semibold text-foreground/80 hover:bg-accent/30"
+              >
+                Studio
+              </Link>
+              <Link
+                href="/pricing"
+                role="menuitem"
+                onClick={() => setMenuOpen(false)}
+                className="block px-4 py-2 text-sm font-bold text-primary hover:bg-accent/30"
+              >
+                Buy credits
+              </Link>
+              {isAdmin ? (
+                <Link
+                  href="/admin"
+                  role="menuitem"
+                  onClick={() => setMenuOpen(false)}
+                  className="block px-4 py-2 text-sm font-bold text-foreground hover:bg-accent/30"
+                >
+                  Admin panel
+                </Link>
+              ) : null}
+              <button
+                type="button"
+                role="menuitem"
+                disabled={loggingOut}
+                onClick={() => void logout()}
+                className="block w-full px-4 py-2 text-left text-sm font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50"
+              >
+                {loggingOut ? "Logging out…" : "Log out"}
+              </button>
+            </div>
+          ) : null}
+        </div>
+      </>
+    ) : (
+      <Link
+        href="/login"
+        className="jp-btn jp-btn-primary rounded-full px-3.5 py-2 text-xs font-bold sm:px-5 sm:py-2.5 sm:text-sm"
+      >
+        Log in
+      </Link>
+    );
+
   return (
     <header className="sticky top-0 z-40 w-full border-b border-primary/15 bg-background/98 pt-[env(safe-area-inset-top)] shadow-[0_2px_12px_rgba(76,45,120,0.10)] backdrop-blur-md">
-      <div className="mx-auto flex w-full max-w-6xl items-center gap-3 px-3 py-3 sm:gap-5 sm:px-6 sm:py-4">
+      <div className="relative mx-auto flex w-full max-w-6xl items-center gap-3 px-3 py-3 sm:px-6 sm:py-4">
         <Link
           href="/"
-          className="flex min-w-0 shrink items-center overflow-hidden hover:opacity-90"
+          className="relative z-10 flex min-w-0 shrink items-center overflow-hidden hover:opacity-90"
           aria-label="Jwelpixel home"
         >
           <Image
@@ -196,181 +336,46 @@ export function SiteHeader({
 
         <nav
           aria-label="Primary"
-          className="ml-auto flex shrink-0 items-center gap-1 sm:gap-1.5"
+          className="absolute left-1/2 top-1/2 z-10 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-1 md:flex"
         >
-          <div className="mr-1 hidden items-center gap-0.5 sm:flex md:mr-2 md:gap-1">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                aria-current={link.active ? "page" : undefined}
-                className={`rounded-full px-3.5 py-2 text-sm font-semibold tracking-wide transition-colors duration-200 ${
-                  link.active
-                    ? "bg-primary/12 text-heading"
-                    : "text-foreground/65 hover:bg-primary/8 hover:text-heading"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={link.active ? "page" : undefined}
+              className={`rounded-full px-4 py-2 text-[15px] font-bold tracking-wide transition-colors duration-200 ${
+                link.active
+                  ? "bg-primary/15 text-heading"
+                  : "text-heading/80 hover:bg-primary/10 hover:text-heading"
+              }`}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
 
-          <div className="flex items-center gap-1 sm:hidden">
+        <div className="relative z-10 ml-auto flex shrink-0 items-center gap-2">
+          <nav
+            aria-label="Primary mobile"
+            className="flex items-center gap-0.5 md:hidden"
+          >
             {navLinks.map((link) => (
               <Link
                 key={`m-${link.href}`}
                 href={link.href}
                 aria-current={link.active ? "page" : undefined}
-                className={`rounded-full px-2.5 py-1.5 text-[11px] font-semibold tracking-wide transition-colors duration-200 ${
+                className={`rounded-full px-2.5 py-1.5 text-xs font-bold tracking-wide transition-colors duration-200 ${
                   link.active
-                    ? "bg-primary/12 text-heading"
-                    : "text-foreground/65 hover:text-heading"
+                    ? "bg-primary/15 text-heading"
+                    : "text-heading/80 hover:text-heading"
                 }`}
               >
                 {link.label}
               </Link>
             ))}
-          </div>
-
-          {session === null ? (
-            <Link
-              href="/login"
-              className="jp-btn jp-btn-primary ml-1 rounded-full px-3.5 py-2 text-xs font-semibold sm:ml-2 sm:px-4 sm:text-sm"
-            >
-              Log in
-            </Link>
-          ) : authenticated && email ? (
-            <>
-              <div className="relative ml-1 sm:ml-2" ref={creditsRef}>
-                <CreditsUsageChip
-                  credits={typeof credits === "number" ? credits : null}
-                  plan={plan}
-                  onClick={() => {
-                    setMenuOpen(false);
-                    setCreditsOpen((open) => !open);
-                  }}
-                />
-                {creditsOpen ? (
-                  <div className="absolute right-0 z-50 mt-2 w-[300px] rounded-2xl border border-primary/20 bg-[#f3eef8] p-3 shadow-lg">
-                    <div className="mb-2 flex items-center justify-between px-1">
-                      <p className="text-sm font-semibold text-foreground">
-                        Your credits
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => setCreditsOpen(false)}
-                        className="text-xs text-primary underline"
-                      >
-                        Close
-                      </button>
-                    </div>
-                    <CreditsUsageCard
-                      credits={typeof credits === "number" ? credits : null}
-                      plan={plan}
-                      compact
-                    />
-                  </div>
-                ) : null}
-              </div>
-              <div className="relative" ref={menuRef}>
-                <button
-                  type="button"
-                  aria-expanded={menuOpen}
-                  aria-haspopup="menu"
-                  aria-label={`Account menu for ${email}`}
-                  onClick={() => {
-                    setCreditsOpen(false);
-                    setMenuOpen((open) => !open);
-                  }}
-                  className="jp-btn flex items-center gap-2 rounded-full border border-brand-gold/50 bg-secondary py-1 pl-1 pr-3 shadow-sm hover:border-brand-gold"
-                >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-background">
-                    {avatarLabel(email)}
-                  </span>
-                  <span className="hidden max-w-[10rem] truncate text-left text-sm font-medium text-foreground sm:block">
-                    {email.split("@")[0]}
-                  </span>
-                </button>
-
-                {menuOpen ? (
-                  <div
-                    role="menu"
-                    className="absolute right-0 z-50 mt-2 w-64 rounded-xl border border-primary/20 bg-secondary py-1 shadow-lg"
-                  >
-                    <div className="border-b border-primary/15 px-4 py-3">
-                      <p className="text-xs text-foreground/55">Signed in as</p>
-                      <p className="mt-0.5 break-all text-sm font-medium text-foreground">
-                        {email}
-                      </p>
-                      <p className="mt-1 text-xs text-foreground/55">
-                        {credits ?? "—"} credits left
-                        {isAdmin ? " · Admin" : ""}
-                      </p>
-                    </div>
-                    <Link
-                      href="/#studio"
-                      role="menuitem"
-                      onClick={() => setMenuOpen(false)}
-                      className="block px-4 py-2 text-sm text-foreground/80 hover:bg-accent/30"
-                    >
-                      Create
-                    </Link>
-                    <Link
-                      href="/profile"
-                      role="menuitem"
-                      onClick={() => setMenuOpen(false)}
-                      className="block px-4 py-2 text-sm text-foreground/80 hover:bg-accent/30"
-                    >
-                      Profile
-                    </Link>
-                    <Link
-                      href="/gallery"
-                      role="menuitem"
-                      onClick={() => setMenuOpen(false)}
-                      className="block px-4 py-2 text-sm text-foreground/80 hover:bg-accent/30"
-                    >
-                      Studio
-                    </Link>
-                    <Link
-                      href="/pricing"
-                      role="menuitem"
-                      onClick={() => setMenuOpen(false)}
-                      className="block px-4 py-2 text-sm text-primary hover:bg-accent/30"
-                    >
-                      Buy credits
-                    </Link>
-                    {isAdmin ? (
-                      <Link
-                        href="/admin"
-                        role="menuitem"
-                        onClick={() => setMenuOpen(false)}
-                        className="block px-4 py-2 text-sm font-medium text-foreground hover:bg-accent/30"
-                      >
-                        Admin panel
-                      </Link>
-                    ) : null}
-                    <button
-                      type="button"
-                      role="menuitem"
-                      disabled={loggingOut}
-                      onClick={() => void logout()}
-                      className="block w-full px-4 py-2 text-left text-sm text-red-700 hover:bg-red-50 disabled:opacity-50"
-                    >
-                      {loggingOut ? "Logging out…" : "Log out"}
-                    </button>
-                  </div>
-                ) : null}
-              </div>
-            </>
-          ) : (
-            <Link
-              href="/login"
-              className="jp-btn jp-btn-primary ml-1 rounded-full px-3.5 py-2 text-xs font-semibold sm:ml-2 sm:px-4 sm:text-sm"
-            >
-              Log in
-            </Link>
-          )}
-        </nav>
+          </nav>
+          {accountControls}
+        </div>
       </div>
     </header>
   );
