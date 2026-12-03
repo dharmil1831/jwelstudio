@@ -50,68 +50,20 @@
 
 .jp-home-atmosphere {
   position: relative;
-  /* Do not use isolation:isolate — it traps mobile z-index and leaves SiteHeader on top of the studio */
   width: 100%;
-  min-width: 100%;
-  background:
-    radial-gradient(ellipse 90% 55% at 50% -8%, rgba(124, 92, 191, 0.28), transparent 58%),
-    radial-gradient(ellipse 50% 40% at 100% 12%, rgba(201, 160, 122, 0.22), transparent 55%),
-    radial-gradient(ellipse 45% 35% at 0% 18%, rgba(167, 139, 250, 0.2), transparent 50%),
-    radial-gradient(ellipse 70% 45% at 50% 100%, rgba(64, 32, 88, 0.08), transparent 60%),
-    linear-gradient(180deg, #efe8f7 0%, #e8e0f0 42%, #e4dcf0 100%);
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
+  background: linear-gradient(180deg, #f3eef8 0%, #ebe4f4 45%, #e8e0f0 100%);
 }
 
+/* No diamond lattice — soft wash only */
 .jp-home-atmosphere::before {
-  content: "";
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  width: 100%;
-  min-width: 100%;
-  height: 100%;
-  opacity: 0.55;
-  background-image:
-    radial-gradient(rgba(64, 32, 88, 0.08) 1px, transparent 1px),
-    linear-gradient(
-      135deg,
-      transparent 45%,
-      rgba(201, 160, 122, 0.1) 49%,
-      rgba(201, 160, 122, 0.1) 51%,
-      transparent 55%
-    ),
-    linear-gradient(
-      45deg,
-      transparent 45%,
-      rgba(124, 92, 191, 0.07) 49%,
-      rgba(124, 92, 191, 0.07) 51%,
-      transparent 55%
-    );
-  background-size:
-    20px 20px,
-    48px 48px,
-    48px 48px;
-  background-repeat: repeat;
-  background-position: 0 0;
-  /* Fade only vertically; keep mask full-width so the right edge never goes bare */
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 78%, transparent 100%);
-  -webkit-mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-image: linear-gradient(180deg, #000 0%, #000 78%, transparent 100%);
-  mask-size: 100% 100%;
-  mask-repeat: no-repeat;
-}
-
-.jp-home-atmosphere > * {
-  position: relative;
-  z-index: 1;
+  content: none;
 }
 
 .jp-home-hero-glow {
-  background:
-    radial-gradient(circle at 50% 0%, rgba(124, 92, 191, 0.22), transparent 52%),
-    radial-gradient(circle at 18% 30%, rgba(224, 196, 154, 0.16), transparent 42%),
-    radial-gradient(circle at 82% 24%, rgba(167, 139, 250, 0.18), transparent 40%);
+  display: none;
 }
 
 /* Transparent so atmosphere + pattern show through — no mismatched flat strip */
