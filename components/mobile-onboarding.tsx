@@ -17,6 +17,16 @@ function readOnboardingDone(): boolean {
   }
 }
 
+function subscribeMobile(cb: () => void) {
+  const mq = window.matchMedia("(max-width: 1023px)");
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
+
+function readIsMobile(): boolean {
+  return window.matchMedia("(max-width: 1023px)").matches;
+}
+
 type Slide = {
   title: string;
   body: string;
@@ -86,7 +96,7 @@ export function MobileOnboarding({
 
   if (step === "welcome") {
     return (
-      <div className="jp-mobile-onboarding jp-home-atmosphere fixed inset-0 z-[70] flex flex-col overflow-hidden overscroll-none bg-[#efe8f7] px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))] font-sans text-foreground lg:hidden">
+      <div className="jp-mobile-onboarding jp-home-atmosphere fixed inset-0 z-[70] flex flex-col overflow-y-auto overscroll-contain bg-[#efe8f7] px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))] font-sans text-foreground">
         <div className="relative mx-auto mt-auto w-full max-w-sm shrink-0 pt-2">
           <div className="grid h-[min(42dvh,280px)] min-h-[200px] grid-cols-2 grid-rows-2 gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -161,7 +171,7 @@ export function MobileOnboarding({
   const last = step === slides.length - 1;
 
   return (
-    <div className="jp-mobile-onboarding fixed inset-0 z-[70] flex flex-col overflow-hidden overscroll-none bg-background px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-[max(0.75rem,env(safe-area-inset-top))] font-sans text-foreground lg:hidden">
+    <div className="jp-mobile-onboarding fixed inset-0 z-[70] flex flex-col overflow-hidden overscroll-contain bg-background px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-[max(0.75rem,env(safe-area-inset-top))] font-sans text-foreground">
       <div className="flex h-10 shrink-0 items-center justify-end">
         <button
           type="button"
@@ -224,16 +234,19 @@ export function MobileGuestHome({
   images: HomePlaceholderSelection;
   children: React.ReactNode;
 }) {
+  const isMobile = useSyncExternalStore(subscribeMobile, readIsMobile, () => false);
   const doneBefore = useSyncExternalStore(subscribeNever, readOnboardingDone, () => null);
   const [dismissed, setDismissed] = useState(false);
   const showOnboarding = doneBefore === null ? null : !doneBefore && !dismissed;
 
-  // Never lock document scroll — this component stays mounted (lg:hidden) on desktop
-  // and was freezing the marketing page. Fixed overlays don't need body overflow:hidden.
+  // Always clear leftover locks; never apply new ones from this tree on desktop
   useEffect(() => {
     document.body.style.overflow = "";
     document.documentElement.style.overflow = "";
-  }, []);
+  }, [isMobile, showOnboarding]);
+
+  // Desktop marketing page must not mount mobile shells at all
+  if (!isMobile) return null;
 
   function finish(then?: "sign-in") {
     try {
@@ -247,9 +260,8 @@ export function MobileGuestHome({
     }
   }
 
-  // Never mount studio under the welcome banner — that caused Transparent/Sizes + bottom nav bleed-through
   if (showOnboarding === null) {
-    return <div className="jp-mobile-onboarding fixed inset-0 z-[70] bg-[#efe8f7] lg:hidden" />;
+    return <div className="jp-mobile-onboarding fixed inset-0 z-[70] bg-[#efe8f7]" />;
   }
 
   if (showOnboarding) {

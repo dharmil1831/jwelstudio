@@ -29,7 +29,7 @@ export default async function PricingPage({
   const user = await getSessionUser();
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-background px-5 py-14 text-foreground sm:px-8 sm:py-16">
+    <div className="relative min-h-screen overflow-x-hidden bg-background px-5 py-14 text-foreground sm:px-8 sm:py-16">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(124,92,191,0.18),transparent_55%)]"

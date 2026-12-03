@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { GoogleTagManager } from "@/components/google-tag-manager";
 import { JsonLd } from "@/components/json-ld";
+import { ScrollRestore } from "@/components/scroll-restore";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { hasAdminSession } from "@/lib/admin";
@@ -107,6 +108,7 @@ export default async function RootLayout({
             ],
           }}
         />
+        <ScrollRestore />
         <SiteHeader initialSession={initialSession} />
         <div className="flex-1">{children}</div>
         <SiteFooter />
