@@ -391,11 +391,17 @@
   }
 }
 
+html {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
 body {
   background-color: #e8e0f0;
   color: #2a1f33;
   font-family: var(--font-sans);
   overflow-x: hidden;
+  overflow-y: auto;
 }
 
 /* Keep the footer clear of the fixed mobile tab bar on pages that show it. */

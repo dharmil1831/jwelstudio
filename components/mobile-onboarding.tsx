@@ -74,22 +74,6 @@ function BeforeAfter({ before, after }: { before: string; after: string }) {
   );
 }
 
-function useLockBodyScroll(locked: boolean) {
-  useEffect(() => {
-    if (!locked) {
-      document.body.style.overflow = "";
-      document.documentElement.style.overflow = "";
-      return;
-    }
-    document.body.style.overflow = "hidden";
-    document.documentElement.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = "";
-      document.documentElement.style.overflow = "";
-    };
-  }, [locked]);
-}
-
 export function MobileOnboarding({
   images,
   onDone,
@@ -99,7 +83,6 @@ export function MobileOnboarding({
 }) {
   const slides = slidesFor(images);
   const [step, setStep] = useState<"welcome" | number>("welcome");
-  // Body lock is owned by MobileGuestHome — avoid double-lock leaving overflow stuck
 
   if (step === "welcome") {
     return (
@@ -244,8 +227,13 @@ export function MobileGuestHome({
   const doneBefore = useSyncExternalStore(subscribeNever, readOnboardingDone, () => null);
   const [dismissed, setDismissed] = useState(false);
   const showOnboarding = doneBefore === null ? null : !doneBefore && !dismissed;
-  const lockScroll = showOnboarding === null || showOnboarding === true;
-  useLockBodyScroll(Boolean(lockScroll));
+
+  // Never lock document scroll — this component stays mounted (lg:hidden) on desktop
+  // and was freezing the marketing page. Fixed overlays don't need body overflow:hidden.
+  useEffect(() => {
+    document.body.style.overflow = "";
+    document.documentElement.style.overflow = "";
+  }, []);
 
   function finish(then?: "sign-in") {
     try {
@@ -253,8 +241,6 @@ export function MobileGuestHome({
     } catch {
       /* private mode */
     }
-    document.body.style.overflow = "";
-    document.documentElement.style.overflow = "";
     setDismissed(true);
     if (then === "sign-in") {
       window.setTimeout(() => window.dispatchEvent(new Event(OPEN_SIGN_IN_EVENT)), 0);
