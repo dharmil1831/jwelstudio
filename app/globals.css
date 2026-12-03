@@ -15,9 +15,12 @@
 }
 
 /* Soft Plum home wash — lavender base + rose-gold bloom + premium lattice */
-/* When the full-screen mobile studio is open, hide the desktop SiteHeader so the logo isn't crushed */
+/* When the full-screen mobile studio/onboarding is open, hide chrome that caused scroll/bleed-through */
 @media (max-width: 1023px) {
-  body:has(.jp-mobile-studio) .jp-site-header {
+  body:has(.jp-mobile-studio) .jp-site-header,
+  body:has(.jp-mobile-onboarding) .jp-site-header,
+  body:has(.jp-mobile-studio) .site-footer,
+  body:has(.jp-mobile-onboarding) .site-footer {
     display: none !important;
   }
 }

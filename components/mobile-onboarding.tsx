@@ -2,7 +2,7 @@
 
 import type { HomePlaceholderSelection } from "@/lib/home-placeholders";
 import Link from "next/link";
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 export const ONBOARDING_DONE_KEY = "jwelpixel-onboarding-v1";
 export const OPEN_SIGN_IN_EVENT = "jewel-open-sign-in";
@@ -74,6 +74,17 @@ function BeforeAfter({ before, after }: { before: string; after: string }) {
   );
 }
 
+function useLockBodyScroll(locked: boolean) {
+  useEffect(() => {
+    if (!locked) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [locked]);
+}
+
 export function MobileOnboarding({
   images,
   onDone,
@@ -83,12 +94,13 @@ export function MobileOnboarding({
 }) {
   const slides = slidesFor(images);
   const [step, setStep] = useState<"welcome" | number>("welcome");
+  useLockBodyScroll(true);
 
   if (step === "welcome") {
     return (
-      <div className="jp-home-atmosphere fixed inset-0 z-[60] flex flex-col overflow-y-auto px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))] font-sans text-foreground lg:hidden">
-        <div className="relative mx-auto mt-auto w-full max-w-sm pt-2">
-          <div className="grid h-[42dvh] min-h-[220px] grid-cols-2 grid-rows-2 gap-3">
+      <div className="jp-mobile-onboarding jp-home-atmosphere fixed inset-0 z-[70] flex flex-col overflow-hidden overscroll-none bg-[#efe8f7] px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))] font-sans text-foreground lg:hidden">
+        <div className="relative mx-auto mt-auto w-full max-w-sm shrink-0 pt-2">
+          <div className="grid h-[min(42dvh,280px)] min-h-[200px] grid-cols-2 grid-rows-2 gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={images.hero[0] ?? images.after}
@@ -110,24 +122,26 @@ export function MobileOnboarding({
           </div>
         </div>
 
-        <div className="mx-auto mb-auto mt-6 w-full max-w-sm text-center">
+        <div className="relative z-[1] mx-auto mb-auto mt-6 w-full max-w-sm shrink-0 text-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/brand/jwelpixel-emblem-v7.png"
-            alt=""
-            className="mx-auto h-12 w-12 object-contain"
+            src="/brand/jwelpixel-logo-v7.png"
+            alt="Jwelpixel"
+            width={991}
+            height={263}
+            className="mx-auto h-12 w-auto max-w-[14rem] object-contain"
           />
-          <h1 className="jp-heading jp-fade-up mt-4 font-[family-name:var(--font-display)] text-[34px] leading-[1.1] text-heading">
+          <h1 className="jp-heading mt-4 font-[family-name:var(--font-display)] text-[34px] leading-[1.1] text-heading">
             Welcome to Jwelpixel
           </h1>
-          <span className="jp-heading-rule jp-fade-up jp-fade-up-delay-1" />
-          <p className="jp-fade-up jp-fade-up-delay-2 mx-auto mt-3 max-w-xs text-[15px] leading-relaxed text-foreground/75">
+          <span className="jp-heading-rule" />
+          <p className="mx-auto mt-3 max-w-xs text-[15px] leading-relaxed text-foreground/75">
             Turn one phone photo of your jewelry into catalog and model shots — in seconds.
           </p>
           <button
             type="button"
             onClick={() => setStep(0)}
-            className="jp-btn jp-btn-primary jp-btn-shimmer jp-fade-up jp-fade-up-delay-3 mt-7 w-full rounded-full py-3.5 text-[16px] font-semibold shadow-lg shadow-primary/30"
+            className="jp-btn jp-btn-primary mt-7 w-full rounded-full py-3.5 text-[16px] font-semibold shadow-lg shadow-primary/30"
           >
             Get Started
           </button>
@@ -159,8 +173,8 @@ export function MobileOnboarding({
   const last = step === slides.length - 1;
 
   return (
-    <div className="fixed inset-0 z-[60] flex flex-col bg-background px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-[max(0.75rem,env(safe-area-inset-top))] font-sans text-foreground lg:hidden">
-      <div className="flex h-10 items-center justify-end">
+    <div className="jp-mobile-onboarding fixed inset-0 z-[70] flex flex-col overflow-hidden overscroll-none bg-background px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-[max(0.75rem,env(safe-area-inset-top))] font-sans text-foreground lg:hidden">
+      <div className="flex h-10 shrink-0 items-center justify-end">
         <button
           type="button"
           onClick={() => onDone()}
@@ -170,7 +184,7 @@ export function MobileOnboarding({
         </button>
       </div>
 
-      <div className="mx-auto w-full max-w-sm text-center">
+      <div className="mx-auto w-full max-w-sm shrink-0 text-center">
         <h2 className="jp-heading font-[family-name:var(--font-display)] text-[28px] leading-[1.15]">
           {slide.title}
         </h2>
@@ -184,7 +198,7 @@ export function MobileOnboarding({
         <BeforeAfter key={step} before={slide.before} after={slide.after} />
       </div>
 
-      <div className="mx-auto mt-5 flex w-full max-w-sm items-center justify-center gap-2" aria-hidden>
+      <div className="mx-auto mt-5 flex w-full max-w-sm shrink-0 items-center justify-center gap-2" aria-hidden>
         {slides.map((_, i) => (
           <span
             key={i}
@@ -195,7 +209,7 @@ export function MobileOnboarding({
         ))}
       </div>
 
-      <div className="mx-auto mt-5 grid w-full max-w-sm grid-cols-2 gap-3">
+      <div className="mx-auto mt-5 grid w-full max-w-sm shrink-0 grid-cols-2 gap-3">
         <button
           type="button"
           onClick={() => setStep(step === 0 ? "welcome" : step - 1)}
@@ -225,6 +239,8 @@ export function MobileGuestHome({
   const doneBefore = useSyncExternalStore(subscribeNever, readOnboardingDone, () => null);
   const [dismissed, setDismissed] = useState(false);
   const showOnboarding = doneBefore === null ? null : !doneBefore && !dismissed;
+  const lockScroll = showOnboarding === null || showOnboarding === true;
+  useLockBodyScroll(lockScroll);
 
   function finish(then?: "sign-in") {
     try {
@@ -238,14 +254,14 @@ export function MobileGuestHome({
     }
   }
 
-  return (
-    <>
-      {children}
-      {showOnboarding === null ? (
-        <div className="fixed inset-0 z-[60] bg-background lg:hidden" />
-      ) : showOnboarding ? (
-        <MobileOnboarding images={images} onDone={finish} />
-      ) : null}
-    </>
-  );
+  // Never mount studio under the welcome banner — that caused Transparent/Sizes + bottom nav bleed-through
+  if (showOnboarding === null) {
+    return <div className="jp-mobile-onboarding fixed inset-0 z-[70] bg-[#efe8f7] lg:hidden" />;
+  }
+
+  if (showOnboarding) {
+    return <MobileOnboarding images={images} onDone={finish} />;
+  }
+
+  return <>{children}</>;
 }

@@ -29,17 +29,14 @@ export default async function Home() {
             <MobileGuestHome images={homeImages}>
               <StudioApp />
             </MobileGuestHome>
-            <section className="relative overflow-hidden px-4 pb-4 pt-10 text-center">
-              <div aria-hidden className="jp-home-hero-glow pointer-events-none absolute inset-0" />
-              <h1 className="jp-heading relative font-[family-name:var(--font-display)] text-3xl font-normal leading-tight">
-                Model shots and videos from one photo.
-              </h1>
-              <span className="jp-heading-rule relative" />
-              <p className="relative mx-auto mt-3 max-w-md text-sm leading-relaxed text-foreground/70">
+            {/* SEO-only copy — keep out of layout so it cannot scroll under the welcome/studio shells */}
+            <div className="sr-only">
+              <h1>Model shots and videos from one photo.</h1>
+              <p>
                 Pick a look. Jwelpixel puts your jewelry on a model, or on a clean backdrop.
               </p>
-            </section>
-            <HomeFaq />
+              <HomeFaq />
+            </div>
           </div>
           <JsonLd
             data={{
