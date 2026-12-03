@@ -76,11 +76,16 @@ function BeforeAfter({ before, after }: { before: string; after: string }) {
 
 function useLockBodyScroll(locked: boolean) {
   useEffect(() => {
-    if (!locked) return;
-    const previous = document.body.style.overflow;
+    if (!locked) {
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+      return;
+    }
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = previous;
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
     };
   }, [locked]);
 }
@@ -94,7 +99,7 @@ export function MobileOnboarding({
 }) {
   const slides = slidesFor(images);
   const [step, setStep] = useState<"welcome" | number>("welcome");
-  useLockBodyScroll(true);
+  // Body lock is owned by MobileGuestHome — avoid double-lock leaving overflow stuck
 
   if (step === "welcome") {
     return (
@@ -240,7 +245,7 @@ export function MobileGuestHome({
   const [dismissed, setDismissed] = useState(false);
   const showOnboarding = doneBefore === null ? null : !doneBefore && !dismissed;
   const lockScroll = showOnboarding === null || showOnboarding === true;
-  useLockBodyScroll(lockScroll);
+  useLockBodyScroll(Boolean(lockScroll));
 
   function finish(then?: "sign-in") {
     try {
@@ -248,6 +253,8 @@ export function MobileGuestHome({
     } catch {
       /* private mode */
     }
+    document.body.style.overflow = "";
+    document.documentElement.style.overflow = "";
     setDismissed(true);
     if (then === "sign-in") {
       window.setTimeout(() => window.dispatchEvent(new Event(OPEN_SIGN_IN_EVENT)), 0);

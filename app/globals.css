@@ -51,19 +51,54 @@
 .jp-home-atmosphere {
   position: relative;
   width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  overflow-x: clip;
-  background: linear-gradient(180deg, #f3eef8 0%, #ebe4f4 45%, #e8e0f0 100%);
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -8%, rgba(124, 92, 191, 0.2), transparent 58%),
+    radial-gradient(ellipse 50% 40% at 100% 12%, rgba(201, 160, 122, 0.14), transparent 55%),
+    linear-gradient(180deg, #f3eef8 0%, #ebe4f4 45%, #e8e0f0 100%);
 }
 
-/* No diamond lattice — soft wash only */
+/* Soft diamond lattice — lighter so it doesn’t overpower the page */
 .jp-home-atmosphere::before {
-  content: none;
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.28;
+  background-image:
+    linear-gradient(
+      135deg,
+      transparent 46%,
+      rgba(201, 160, 122, 0.11) 49%,
+      rgba(201, 160, 122, 0.11) 51%,
+      transparent 54%
+    ),
+    linear-gradient(
+      45deg,
+      transparent 46%,
+      rgba(124, 92, 191, 0.08) 49%,
+      rgba(124, 92, 191, 0.08) 51%,
+      transparent 54%
+    );
+  background-size: 56px 56px, 56px 56px;
+  background-repeat: repeat;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+
+.jp-home-atmosphere > * {
+  position: relative;
+  z-index: 1;
 }
 
 .jp-home-hero-glow {
-  display: none;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(124, 92, 191, 0.16), transparent 52%),
+    radial-gradient(circle at 18% 30%, rgba(224, 196, 154, 0.1), transparent 42%);
 }
 
 /* Transparent so atmosphere + pattern show through — no mismatched flat strip */
