@@ -2124,7 +2124,7 @@ export function StudioApp({
                     Your prompt
                   </p>
                   <p className="mt-1 text-[11px] leading-relaxed text-foreground/55">
-                    Write what you want the ~6s clip to do. Example: “slow
+                    Write what you want the ~12s clip to do. Example: “slow
                     turntable, soft gold light, keep the jewelry exact.”
                   </p>
                   <div className="mt-3">

@@ -3,7 +3,7 @@ import { normalizePlanId, type PlanId } from "@/lib/entitlements";
 import { hashPassword, verifyPassword } from "@/lib/password";
 import { prisma } from "@/lib/prisma";
 
-/** Enough for image tries + one ~6s video (8 credits). */
+/** Enough for image tries + one ~12s video (8 credits). */
 export const STARTING_CREDITS = 10;
 export const CREDIT_COST_PER_GENERATION = 1;
 

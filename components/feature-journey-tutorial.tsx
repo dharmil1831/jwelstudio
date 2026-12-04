@@ -231,7 +231,7 @@ function StepVisual({ visual }: { visual: TutorialStep["visual"] }) {
             </span>
           </div>
           <p className="mt-3 text-center text-[11px] font-semibold">
-            ~6s clip · prompt + ratio + logo
+            ~12s clip · prompt + ratio + logo
           </p>
         </div>
       );

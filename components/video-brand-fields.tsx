@@ -162,7 +162,7 @@ export function BrandedVideoStage({
 
   useEffect(() => {
     if (!card) return;
-    const timer = window.setTimeout(() => setCard(false), 1500);
+    const timer = window.setTimeout(() => setCard(false), 2000);
     return () => window.clearTimeout(timer);
   }, [card]);
 

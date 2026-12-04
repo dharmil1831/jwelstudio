@@ -11,7 +11,7 @@ export type BrandVideoResult = {
   clipSeconds: number;
 };
 
-const END_CARD_SECONDS = 1.5;
+const END_CARD_SECONDS = 2;
 
 export function videoLengthLabel(clipSeconds: number, withEndCard: boolean): string {
   const clip = Math.max(1, Math.round(clipSeconds));
