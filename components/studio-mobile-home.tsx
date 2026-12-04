@@ -353,6 +353,7 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
   const planLabel = PLAN_LABELS[planId];
   const allotment = planCreditAllotment(planId);
   const previewSlotRef = useRef<HTMLElement | null>(null);
+  const scrollAreaRef = useRef<HTMLDivElement | null>(null);
   const screenRef = useRef<Screen>("home");
   const show = (id: Feed) => feed === "all" || feed === id;
   const isVideoResult =
@@ -386,8 +387,14 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
 
   useEffect(() => {
     if (!props.loading || screen !== "edit") return;
-    previewSlotRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollAreaRef.current?.scrollTo({ top: 0, behavior: "smooth" });
   }, [props.loading, screen]);
+
+  // After generate finishes, scroll the mobile studio panel to the top.
+  useEffect(() => {
+    if (!props.resultUrl || props.loading || screen !== "edit") return;
+    scrollAreaRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+  }, [props.resultUrl, props.loading, screen]);
 
   const [loadingElapsedSec, setLoadingElapsedSec] = useState(0);
   useEffect(() => {
@@ -548,7 +555,10 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
         </button>
       </header>
 
-      <div className="relative z-[1] min-h-0 flex-1 overflow-y-auto px-4 pb-3 pt-3">
+      <div
+        ref={scrollAreaRef}
+        className="relative z-[1] min-h-0 flex-1 overflow-y-auto px-4 pb-3 pt-3"
+      >
         {screen === "home" ? (
           <>
             <div className="mb-3 flex flex-wrap gap-1.5">

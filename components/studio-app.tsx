@@ -690,6 +690,12 @@ export function StudioApp({
     return () => window.clearTimeout(timer);
   }, [lookNotice]);
 
+  // After image/video finishes, bring the user back to the top so the result is in view.
+  useEffect(() => {
+    if (!resultUrl || loading || batchRunning) return;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [resultUrl, loading, batchRunning]);
+
   const editPrompt = useCallback(
     (value: string) => {
       if (
