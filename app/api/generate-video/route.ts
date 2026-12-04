@@ -166,7 +166,8 @@ export async function POST(req: Request) {
         undefined,
         true,
         VIDEO_ASPECT_RATIO[aspect],
-        { imageSize: "1K", timeoutMs: 80_000 },
+        // 2K still holds jewelry detail better before Omni animates it.
+        { imageSize: "2K", timeoutMs: 100_000 },
       );
       videoImage = still.imageBase64;
       videoMime = still.mimeType;

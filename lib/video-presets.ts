@@ -209,7 +209,7 @@ export function promptWantsWornModel(customPrompt?: string | null): boolean {
   );
 }
 
-/** Keep scene/motion wording; strip jewelry-redesign asks from the user brief. */
+/** Keep scene/motion/wardrobe wording; strip jewelry-design text that causes mismatches. */
 export function sanitizeCreativeBriefForJewelry(customPrompt: string): string {
   return customPrompt
     .replace(
@@ -220,6 +220,21 @@ export function sanitizeCreativeBriefForJewelry(customPrompt: string): string {
       /\b(new|different|another|better|heavier|lighter|bigger|smaller)\b[^.!?\n]{0,40}\b(jewellery|jewelry|necklace|pendant|design)\b/gi,
       "the exact uploaded jewelry",
     )
+    // Long jewelry descriptions make the model invent a new piece instead of copying the upload.
+    .replace(
+      /\b(the\s+)?(exact\s+)?(gold|silver|rose\s*gold|white\s*gold|platinum|diamond|polki|kundan|meenakari)[^,.!?\n]{0,100}\b(necklace|choker|haar|har|pendant|earrings?|set|piece|jewellery|jewelry)\b/gi,
+      "the uploaded jewelry",
+    )
+    .replace(
+      /\b(filigree|stone\s+layout|facet\s+pattern|metal\s+(tone|color|colour|temperature)|diamond\s+arrangement|center\s+pendant|hanging\s+drops?)\b[^,.!?\n]{0,60}/gi,
+      "",
+    )
+    .replace(
+      /\b(keep|preserving?|unchanged|completely\s+unchanged)\b[^,.!?\n]{0,80}\b(jewellery|jewelry|necklace|pendant|gold|diamond|proportions?|details?)\b/gi,
+      "keep the uploaded jewelry exact",
+    )
+    .replace(/\s{2,}/g, " ")
+    .replace(/\s+([,.;])/g, "$1")
     .trim();
 }
 
@@ -249,9 +264,10 @@ export function buildVideoModelStillPrompt(opts: {
     subjectPromptLine(opts.subject),
     look ? `${look} Clothes and setting only. Do not redesign the jewelry.` : "",
     brief
-      ? `Wardrobe / pose / scene from this brief only (jewelry stays exact): ${brief}`
+      ? `Wardrobe / pose / lighting / scene only from this brief (do not invent jewelry from these words): ${brief}`
       : "",
-    "Wear that design once. A necklace sits on the neck. Earrings sit on the ears.",
+    "Wear the uploaded design once. Copy the photo — do not rebuild jewelry from text.",
+    "A necklace sits on the neck. Earrings sit on the ears.",
     "Keep the large center pendant at the same size, outline, and stone layout as the upload.",
     "Do not paste the catalog photo. Do not show a second copy. Do not drop or shrink the pendant.",
     opts.purpose === "reveal"

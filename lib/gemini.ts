@@ -51,7 +51,8 @@ export async function generateJewelryWithGemini(
     },
   ];
   const extras = (extraImages ?? []).filter((extra) => extra.data);
-  const parts: Array<Record<string, unknown>> = [{ text: prompt }];
+  // Jewelry reference FIRST so the model locks identity before reading creative text.
+  const parts: Array<Record<string, unknown>> = [...productParts];
   if (extras.length) {
     for (const extra of extras) {
       if (extra.label) parts.push({ text: extra.label });
@@ -62,20 +63,21 @@ export async function generateJewelryWithGemini(
         },
       });
     }
-    parts.push(...productParts);
     parts.push({
       text: wornOnModel
-        ? "The photo immediately above is the ONLY jewelry. Remove the jewelry worn in the earlier style photo and wear this exact design once. Same metal, same stones, same count, same shape. Do not keep the old necklace or earrings."
-        : "The photo immediately above is the ONLY jewelry. Do not copy jewelry from any earlier image.",
+        ? "The first photo is the ONLY jewelry. Remove jewelry from any style/reference photo and wear that exact uploaded design once. Same metal, stones, count, and shape. Ignore jewelry design words in the brief below — copy the photo."
+        : "The first photo is the ONLY jewelry. Do not invent or redesign pieces. Ignore jewelry design words in the brief below — copy the photo.",
+    });
+  } else if (wornOnModel) {
+    parts.push({
+      text: "Wear the jewelry from the photo above once on the model. Do not paste the catalog layout. No second necklace. Ignore any jewelry redesign words in the brief — the photo is the only design source.",
     });
   } else {
-    parts.push(...productParts);
-    if (wornOnModel) {
-      parts.push({
-        text: "Reminder after the photo: wear that design once on the model. Do not paste the catalog layout. No second necklace. No tall gold bars above the head.",
-      });
-    }
+    parts.push({
+      text: "Use only the jewelry in the photo above. Ignore jewelry redesign or restyle words in the brief — copy the uploaded design exactly.",
+    });
   }
+  parts.push({ text: prompt });
 
   const controller = new AbortController();
   const timeout = setTimeout(
