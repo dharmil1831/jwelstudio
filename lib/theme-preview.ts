@@ -65,32 +65,6 @@ export async function loadStoredImage(
   }
 }
 
-/**
- * Keep face / hair / neckline from a saved look, but drop the chest so the old
- * necklace size cannot be copied into the next generation.
- */
-export async function cropStyleReferenceUpper(
-  data: string,
-  mimeType: string,
-): Promise<{ data: string; mimeType: string }> {
-  try {
-    const sharp = (await import("sharp")).default;
-    const input = Buffer.from(data, "base64");
-    const meta = await sharp(input).metadata();
-    const width = meta.width ?? 0;
-    const height = meta.height ?? 0;
-    if (width < 32 || height < 32) return { data, mimeType };
-    const cropHeight = Math.max(64, Math.round(height * 0.4));
-    const out = await sharp(input)
-      .extract({ left: 0, top: 0, width, height: Math.min(cropHeight, height) })
-      .jpeg({ quality: 78 })
-      .toBuffer();
-    return { data: out.toString("base64"), mimeType: "image/jpeg" };
-  } catch {
-    return { data, mimeType };
-  }
-}
-
 export async function fetchThemePreviewAsExtra(
   userId: string,
   themeId: string,
@@ -101,13 +75,9 @@ export async function fetchThemePreviewAsExtra(
   if (!theme?.previewUrl) return null;
   const style = parseThemeStyleJson(theme.styleJson);
   if (style && style.usePreviewAsReference === false) return null;
-  const loaded = await loadStoredImage(theme.previewUrl);
-  if (!loaded) return null;
-  // Model looks: strip chest jewelry from the reference so scale is not copied.
-  if (!style || style.mode === "model") {
-    return cropStyleReferenceUpper(loaded.data, loaded.mimeType);
-  }
-  return loaded;
+  // Keep the FULL preview (including clothing). Cropping the chest caused
+  // nude/topless outputs when the model reinvented a bare torso for necklace try-on.
+  return loadStoredImage(theme.previewUrl);
 }
 
 export async function fetchOwnedGenerationImage(

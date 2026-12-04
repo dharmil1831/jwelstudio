@@ -269,11 +269,13 @@ export function buildJewelryPrompt(style: StudioStyle): string {
     jewelryFidelityRules,
     modelShotRules,
     placementLock,
+    PROMPT_MODEL_SAFETY_LOCK,
     "",
     couple
       ? "Task: one photorealistic photograph of a bride and a groom together. Both people are in the frame. Not a solo portrait."
-      : "Task: one photorealistic photograph of a model wearing this jewelry.",
+      : "Task: one photorealistic photograph of a fully clothed adult model wearing this jewelry.",
     polishedSkinRule,
+    "Anatomy correct. Adult model only. Fully clothed opaque fashion / traditional attire only — never nude or topless.",
     "",
     "Jewelry placement:",
     placementCopy[style.placement],
@@ -295,6 +297,7 @@ export function buildJewelryPrompt(style: StudioStyle): string {
     "",
     modelShotRules,
     placementLock,
+    PROMPT_MODEL_SAFETY_LOCK,
     couple
       ? "Final check: exactly two adults, bride and groom, both in the frame. Reject a photo of only one lady or only one man. Jewelry worn once on the correct body part for the selected placement, same motifs and metal as the upload. No second invented jewelry set."
       : `${modelFinalCheck} Placement must match the selected category (bangles stay on wrists, never become a necklace).`,
@@ -456,24 +459,27 @@ export function withSelfieTryOnPrompt(basePrompt: string): string {
 export function buildThemeSwapPrompt(style: StudioStyle): string {
   return [
     jewelryFidelityRules,
+    PROMPT_MODEL_SAFETY_LOCK,
     "",
     "TASK: Keep the saved look. Replace the jewelry.",
     "PHOTO ORDER (must obey):",
     "1) The FIRST photo is the NEW jewelry product — the only jewelry allowed. Copy that exact design.",
     "2) A later STYLE REFERENCE photo shows the saved look. Copy only the person, face, hair, pose, wardrobe, lighting, background, and framing from it.",
+    "CLOTHING LOCK: Keep the style reference wardrobe (or equally covering opaque clothes). Never replace clothing with bare skin, topless, or jewelry-only body. Breasts and torso must stay covered by fabric.",
     "Jewelry in the style reference is the OLD piece. Remove it completely. Do not keep its design, metal color, stone count, stone color, shape, or SIZE.",
-    "SCALE LOCK WITH SAVED LOOK (critical): The style reference may be a face/upper crop and must NOT set jewelry size. Size the NEW jewelry at natural real-life worn scale — necklace ≈ collarbone width, medallions smaller than the face, never chest-filling or shoulder-wide. Zoom the camera out if needed.",
+    "SCALE LOCK WITH SAVED LOOK (critical): Do NOT copy how large the old jewelry looked in the style reference. Size the NEW jewelry at natural real-life worn scale — necklace ≈ collarbone width, medallions smaller than the face, never chest-filling or shoulder-wide. Zoom the camera out if needed.",
     "Wear the new design naturally:",
     placementCopy[style.placement],
     "If the new photo shows only a necklace, remove earrings from the saved look. If it shows only earrings, remove the necklace. If it shows a set, wear that set once and nothing else.",
     "Do not invent a matching set from the old look. Do not blend the old jewelry with the new piece.",
-    "When the two photos disagree: the FIRST product photo wins for every metal, stone, shape, and scale. The style reference wins only for the person, clothes, and scene.",
+    "When the two photos disagree: the FIRST product photo wins for every metal, stone, shape, and scale. The style reference wins only for the person, clothes, and scene — and clothing must remain opaque and complete.",
     modelShotRules,
     polishedSkinRule,
     "Output format (canvas shape only):",
     formatCopy[style.format],
     "",
     jewelryFidelityRules,
+    PROMPT_MODEL_SAFETY_LOCK,
     modelFinalCheck,
     finalCheck,
   ].join(" ");

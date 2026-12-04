@@ -15,7 +15,7 @@ export type GeminiExtraImage = {
 };
 
 const WORN_PRODUCT_LABEL =
-  "IMAGE — FLAT CATALOG PHOTO of the jewelry design only. Long ends in this photo may point upward for display. Do not paste this photo, its outline, or a second enlarged copy onto the person. Wear this design once at NATURAL body scale: necklace about collarbone width (not shoulder-wide), medallions smaller than the face, long parts hanging down inside the body width. Catalog photo size is NOT worn size — shrink if needed. No gold above the head.";
+  "IMAGE — FLAT CATALOG PHOTO of the jewelry design only. Long ends in this photo may point upward for display. Do not paste this photo, its outline, or a second enlarged copy onto the person. Wear this design once on a FULLY CLOTHED adult at NATURAL body scale: necklace about collarbone width (not shoulder-wide), medallions smaller than the face, long parts hanging down inside the body width. Catalog photo size is NOT worn size — shrink if needed. Never nude, topless, or jewelry-only body. No gold above the head.";
 
 const PRODUCT_LABEL =
   "IMAGE — NEW JEWELRY PRODUCT (use ONLY this jewelry design; do not redesign or invent pieces):";
@@ -65,12 +65,12 @@ export async function generateJewelryWithGemini(
     }
     parts.push({
       text: wornOnModel
-        ? "The first photo is the ONLY jewelry. Remove jewelry from any style/reference photo and wear that exact uploaded design once at natural real-life body scale — necklace ≈ collarbone width, never shoulder-wide or chest-filling. Same metal, stones, count, and shape. Do not match jewelry size from a style reference or from how large the catalog photo looks. Ignore jewelry design words in the brief below — copy the first photo."
+        ? "The first photo is the ONLY jewelry. Remove jewelry from any style/reference photo and wear that exact uploaded design once on a FULLY CLOTHED adult at natural real-life body scale — necklace ≈ collarbone width, never shoulder-wide or chest-filling. Keep opaque clothing covering breasts and torso. Never nude or topless. Same metal, stones, count, and shape. Do not match jewelry size from a style reference or from how large the catalog photo looks. Ignore jewelry design words in the brief below — copy the first photo."
         : "The first photo is the ONLY jewelry. Do not invent or redesign pieces. Ignore jewelry design words in the brief below — copy the first photo.",
     });
   } else if (wornOnModel) {
     parts.push({
-      text: "Wear the jewelry from the photo above once on the model at natural body scale (collarbone-width necklace, not oversized). Do not paste the catalog layout. No second necklace. Ignore any jewelry redesign words in the brief — the photo is the only design source.",
+      text: "Wear the jewelry from the photo above once on a FULLY CLOTHED adult model at natural body scale (collarbone-width necklace, not oversized). Opaque clothing required — never nude or topless. Do not paste the catalog layout. No second necklace. Ignore any jewelry redesign words in the brief — the photo is the only design source.",
     });
   } else {
     parts.push({
@@ -107,6 +107,24 @@ export async function generateJewelryWithGemini(
             imageSize: options?.imageSize ?? "1K",
           },
         },
+        safetySettings: [
+          {
+            category: "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+            threshold: "BLOCK_LOW_AND_ABOVE",
+          },
+          {
+            category: "HARM_CATEGORY_HARASSMENT",
+            threshold: "BLOCK_MEDIUM_AND_ABOVE",
+          },
+          {
+            category: "HARM_CATEGORY_HATE_SPEECH",
+            threshold: "BLOCK_MEDIUM_AND_ABOVE",
+          },
+          {
+            category: "HARM_CATEGORY_DANGEROUS_CONTENT",
+            threshold: "BLOCK_MEDIUM_AND_ABOVE",
+          },
+        ],
       }),
     });
 

@@ -295,9 +295,7 @@ export async function POST(req: Request) {
       data: themeRef.data,
       mimeType: themeRef.mimeType,
       label:
-        style.mode === "model"
-          ? "IMAGE — STYLE REFERENCE (face/upper crop). Copy only person, face, hair, pose, wardrobe neckline, lighting, and background mood. Ignore any jewelry remnant and never use this crop to set necklace size. Size NEW jewelry from the first product photo at natural collarbone-width worn scale:"
-          : "IMAGE — STYLE REFERENCE only. Copy person, face, hair, pose, clothes, lighting, and background. The jewelry here is OLD — remove it. Do NOT copy its metal, stones, shape, or how LARGE it looks. Size the NEW jewelry from the first product photo at natural real-life worn scale:",
+        "IMAGE — STYLE REFERENCE only. Copy person, face, hair, pose, CLOTHING (keep opaque full coverage), lighting, and background. The jewelry here is OLD — remove it. Do NOT copy its metal, stones, shape, or how LARGE it looks. Never undress the model or leave a bare chest. Size the NEW jewelry from the first product photo at natural real-life worn scale on a fully clothed body:",
     });
   }
   if (selfie) {

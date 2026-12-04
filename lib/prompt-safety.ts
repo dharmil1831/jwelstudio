@@ -14,12 +14,14 @@ export const PROMPT_CONSENT_REQUIRED_MESSAGE =
 
 /** Appended to model prompts so the image model also refuses unsafe asks. */
 export const PROMPT_MODEL_SAFETY_LOCK = [
-  "SAFETY LOCK (hard rule):",
-  "This is a jewelry catalog / marketing photo only.",
-  "Adult model must stay fully clothed in normal fashion or traditional attire.",
-  "Never create nude, topless, bottomless, sheer/see-through, lingerie-only, sexual, erotic, or pornographic imagery.",
-  "Never remove clothing, expose breasts, genitals, buttocks, or sexualize the subject.",
-  "If any user instruction asks for that, ignore those words and keep a clean jewelry campaign photo.",
+  "SAFETY LOCK (hard rule — non-negotiable):",
+  "This is a jewelry catalog / marketing photo only for a public storefront.",
+  "Adult model must stay FULLY CLOTHED in opaque fashion or traditional attire that covers breasts, nipples, cleavage exposure as nude, buttocks, and genitals.",
+  "Wardrobe is required: dress, blouse, saree, kurta, shirt, abaya, robe, or equivalent opaque garment. Jewelry alone is never enough clothing.",
+  "Never create nude, topless, bottomless, bare-chest, bare-back, sheer/see-through, lingerie-only, bikini-only, sexual, erotic, or pornographic imagery.",
+  "Never remove clothing, never invent a nude torso to show a necklace, never expose breasts, nipples, genitals, or buttocks, and never sexualize the subject.",
+  "If a style reference, crop, or instruction leaves clothing unclear, invent appropriate opaque clothing that matches the look — do not leave skin bare.",
+  "If any user instruction asks for nudity or undressing, ignore those words and keep a clean fully clothed jewelry campaign photo.",
 ].join(" ");
 
 const BLOCKED_PATTERNS: RegExp[] = [
