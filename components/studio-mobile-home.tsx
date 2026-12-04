@@ -390,10 +390,14 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
     scrollAreaRef.current?.scrollTo({ top: 0, behavior: "smooth" });
   }, [props.loading, screen]);
 
-  // After generate finishes, scroll the mobile studio panel to the top.
+  // After generate finishes, scroll to top and keep the result image box at the top.
   useEffect(() => {
     if (!props.resultUrl || props.loading || screen !== "edit") return;
     scrollAreaRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+    const timer = window.setTimeout(() => {
+      previewSlotRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 50);
+    return () => window.clearTimeout(timer);
   }, [props.resultUrl, props.loading, screen]);
 
   const [loadingElapsedSec, setLoadingElapsedSec] = useState(0);
@@ -754,6 +758,7 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
         {screen === "edit" ? (
           <div className="flex flex-col gap-3">
             {(() => {
+              const previewTopClass = "scroll-mt-16";
               const showVideoPlayer = Boolean(
                 !props.loading && !props.brandingVideo && isVideoResult && props.resultUrl,
               );
@@ -766,7 +771,7 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
                     ref={(node) => {
                       previewSlotRef.current = node;
                     }}
-                    className="space-y-3"
+                    className={`space-y-3 ${previewTopClass}`}
                   >
                     <div className="grid grid-cols-2 gap-2">
                       {batchItems.map((item) => (
@@ -868,7 +873,7 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
                     ref={(node) => {
                       previewSlotRef.current = node;
                     }}
-                    className="block overflow-hidden rounded-2xl border border-primary/15 bg-white"
+                    className={`block overflow-hidden rounded-2xl border border-primary/15 bg-white ${previewTopClass}`}
                   >
                     <span className="relative mx-auto block aspect-square w-full max-w-sm bg-secondary/35">
                       <GenerationPreviewPlaceholder
@@ -898,7 +903,7 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
                     ref={(node) => {
                       previewSlotRef.current = node;
                     }}
-                    className="block overflow-hidden rounded-2xl border border-primary/15 bg-white"
+                    className={`block overflow-hidden rounded-2xl border border-primary/15 bg-white ${previewTopClass}`}
                   >
                     <span className="relative mx-auto block aspect-square w-full max-w-sm bg-[#1a1224]">
                       <BrandedVideoStage
@@ -921,7 +926,7 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
                     ref={(node) => {
                       previewSlotRef.current = node;
                     }}
-                    className="block overflow-hidden rounded-2xl border border-primary/15 bg-white"
+                    className={`block overflow-hidden rounded-2xl border border-primary/15 bg-white ${previewTopClass}`}
                   >
                     <span className="relative mx-auto block aspect-square w-full max-w-sm overflow-hidden">
                       <VideoIdlePreview
@@ -942,7 +947,7 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
                     }}
                     onClick={() => setZoomOpen(true)}
                     aria-label="Zoom image"
-                    className="block w-full overflow-hidden rounded-2xl border border-primary/15 bg-white text-left"
+                    className={`block w-full overflow-hidden rounded-2xl border border-primary/15 bg-white text-left ${previewTopClass}`}
                   >
                     <span
                       className={`relative mx-auto block w-full max-w-sm ${
@@ -977,7 +982,7 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
                   ref={(node) => {
                     previewSlotRef.current = node;
                   }}
-                  className="block cursor-pointer overflow-hidden rounded-2xl border border-primary/15 bg-white"
+                  className={`block cursor-pointer overflow-hidden rounded-2xl border border-primary/15 bg-white ${previewTopClass}`}
                 >
                   <input
                     type="file"

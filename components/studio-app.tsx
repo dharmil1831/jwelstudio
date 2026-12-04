@@ -690,10 +690,16 @@ export function StudioApp({
     return () => window.clearTimeout(timer);
   }, [lookNotice]);
 
-  // After image/video finishes, bring the user back to the top so the result is in view.
+  const resultPanelRef = useRef<HTMLElement | null>(null);
+
+  // After image/video finishes, scroll to top and pin the result box at the top of the panel.
   useEffect(() => {
     if (!resultUrl || loading || batchRunning) return;
     window.scrollTo({ top: 0, behavior: "smooth" });
+    const timer = window.setTimeout(() => {
+      resultPanelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 50);
+    return () => window.clearTimeout(timer);
   }, [resultUrl, loading, batchRunning]);
 
   const editPrompt = useCallback(
@@ -2647,7 +2653,14 @@ export function StudioApp({
         ) : null}
       </aside>
 
-      <section className="flex min-h-[min(70vh,560px)] flex-col items-center justify-center gap-4 rounded-2xl border border-primary/15 bg-secondary/70 p-6 shadow-sm">
+      <section
+        ref={resultPanelRef}
+        className={`flex min-h-[min(70vh,560px)] scroll-mt-24 flex-col items-center gap-4 rounded-2xl border border-primary/15 bg-secondary/70 p-6 shadow-sm ${
+          resultUrl || loading || brandingVideo || batchItems.some((i) => i.status !== "idle")
+            ? "justify-start"
+            : "justify-center"
+        }`}
+      >
         {batchItems.some((i) => i.status !== "idle" || Boolean(i.resultUrl)) &&
         tab !== "video" ? (
           <div className="w-full space-y-4">
