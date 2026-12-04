@@ -15,7 +15,7 @@ export type GeminiExtraImage = {
 };
 
 const WORN_PRODUCT_LABEL =
-  "IMAGE — FLAT CATALOG PHOTO of the jewelry design only. Long ends in this photo may point upward for display. Do not paste this photo, its outline, or a second enlarged copy onto the person. Wear this design once: necklace at the neck and chest, long parts hanging down inside the body width. No gold above the head.";
+  "IMAGE — FLAT CATALOG PHOTO of the jewelry design only. Long ends in this photo may point upward for display. Do not paste this photo, its outline, or a second enlarged copy onto the person. Wear this design once at NATURAL body scale: necklace about collarbone width (not shoulder-wide), medallions smaller than the face, long parts hanging down inside the body width. Catalog photo size is NOT worn size — shrink if needed. No gold above the head.";
 
 const PRODUCT_LABEL =
   "IMAGE — NEW JEWELRY PRODUCT (use ONLY this jewelry design; do not redesign or invent pieces):";
@@ -65,12 +65,12 @@ export async function generateJewelryWithGemini(
     }
     parts.push({
       text: wornOnModel
-        ? "The first photo is the ONLY jewelry. Remove jewelry from any style/reference photo and wear that exact uploaded design once at natural real-life body scale — never oversized. Same metal, stones, count, and shape. Do not match the old jewelry's size from a style reference. Ignore jewelry design words in the brief below — copy the first photo."
+        ? "The first photo is the ONLY jewelry. Remove jewelry from any style/reference photo and wear that exact uploaded design once at natural real-life body scale — necklace ≈ collarbone width, never shoulder-wide or chest-filling. Same metal, stones, count, and shape. Do not match jewelry size from a style reference or from how large the catalog photo looks. Ignore jewelry design words in the brief below — copy the first photo."
         : "The first photo is the ONLY jewelry. Do not invent or redesign pieces. Ignore jewelry design words in the brief below — copy the first photo.",
     });
   } else if (wornOnModel) {
     parts.push({
-      text: "Wear the jewelry from the photo above once on the model. Do not paste the catalog layout. No second necklace. Ignore any jewelry redesign words in the brief — the photo is the only design source.",
+      text: "Wear the jewelry from the photo above once on the model at natural body scale (collarbone-width necklace, not oversized). Do not paste the catalog layout. No second necklace. Ignore any jewelry redesign words in the brief — the photo is the only design source.",
     });
   } else {
     parts.push({

@@ -10,7 +10,6 @@ function mimeFromPath(p: string): string {
   return "image/jpeg";
 }
 
-/** Keep style-reference photos small enough for the image model. */
 const EXTRA_IMAGE_MAX_BYTES = 1_200_000;
 
 function supabaseRenderUrl(storedUrl: string): string | null {
@@ -35,7 +34,6 @@ async function packImageResponse(
   };
 }
 
-/** Load a stored generation/theme image (local upload path or HTTP). */
 export async function loadStoredImage(
   storedUrl: string,
 ): Promise<{ data: string; mimeType: string } | null> {
@@ -67,7 +65,32 @@ export async function loadStoredImage(
   }
 }
 
-/** Load theme preview image for Gemini style reference (local file or HTTP). */
+/**
+ * Keep face / hair / neckline from a saved look, but drop the chest so the old
+ * necklace size cannot be copied into the next generation.
+ */
+export async function cropStyleReferenceUpper(
+  data: string,
+  mimeType: string,
+): Promise<{ data: string; mimeType: string }> {
+  try {
+    const sharp = (await import("sharp")).default;
+    const input = Buffer.from(data, "base64");
+    const meta = await sharp(input).metadata();
+    const width = meta.width ?? 0;
+    const height = meta.height ?? 0;
+    if (width < 32 || height < 32) return { data, mimeType };
+    const cropHeight = Math.max(64, Math.round(height * 0.4));
+    const out = await sharp(input)
+      .extract({ left: 0, top: 0, width, height: Math.min(cropHeight, height) })
+      .jpeg({ quality: 78 })
+      .toBuffer();
+    return { data: out.toString("base64"), mimeType: "image/jpeg" };
+  } catch {
+    return { data, mimeType };
+  }
+}
+
 export async function fetchThemePreviewAsExtra(
   userId: string,
   themeId: string,
@@ -77,12 +100,16 @@ export async function fetchThemePreviewAsExtra(
   });
   if (!theme?.previewUrl) return null;
   const style = parseThemeStyleJson(theme.styleJson);
-  // Default true for older themes that omitted the flag
   if (style && style.usePreviewAsReference === false) return null;
-  return loadStoredImage(theme.previewUrl);
+  const loaded = await loadStoredImage(theme.previewUrl);
+  if (!loaded) return null;
+  // Model looks: strip chest jewelry from the reference so scale is not copied.
+  if (!style || style.mode === "model") {
+    return cropStyleReferenceUpper(loaded.data, loaded.mimeType);
+  }
+  return loaded;
 }
 
-/** Load one of this user's prior generations to reuse as a shared batch background. */
 export async function fetchOwnedGenerationImage(
   userId: string,
   generationId: string,

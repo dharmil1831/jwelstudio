@@ -186,15 +186,19 @@ const modelShotRules = [
   "Wear the design once. A necklace closes at the neck and lies on the chest. Side chains and long panels hang down and stay inside the width of the body.",
   "The highest gold is at the neck. No gold above the head. No tall bars beside the face.",
   "Do not paste, overlay, or enlarge the catalog photo in front of the model. Do not show a second copy of the necklace.",
-  "REAL-LIFE SCALE (critical): Jewelry must look naturally sized on a real adult body — never oversized, giant, or chest-filling.",
-  "A long haar / har / multi-medallion necklace keeps small medallions relative to the face; it hangs down the torso instead of being enlarged so every link covers the upper body.",
-  "Necklace width stays within the collarbone-to-shoulder area; pendants stay smaller than the face. Earrings stay smaller than the ear and cheek. A nath / nose ring stays smaller than the nose and does not dominate the face.",
-  "Do not scale the jewelry up to fill the frame or to show every catalog detail larger than life. Prefer natural worn scale; zoom the camera out if needed.",
+  "REAL-LIFE SCALE (critical — reject oversized jewelry):",
+  "Size from a real adult body, not from how large the jewelry appears in the catalog photo.",
+  "Necklace outer width ≈ collarbone / base-of-neck width — NOT full shoulder-to-shoulder width.",
+  "Each medallion / flower motif stays smaller than the model's face. The whole necklace must not cover most of the chest.",
+  "A long haar / har hangs down the torso at natural chain thickness; do not enlarge every link so the piece fills the upper body.",
+  "If the catalog photo fills the frame, shrink the worn piece — photo framing is not body scale.",
+  "Pendants stay smaller than the face. Earrings stay smaller than the ear and cheek. A nath / nose ring stays smaller than the nose.",
+  "Prefer natural worn scale; zoom the camera out if needed. Never enlarge jewelry to fill empty chest space.",
   "Keep the same motifs, metal color, stones, and strand design. Do not invent extra jewelry.",
 ].join(" ");
 
 const modelFinalCheck =
-  "Final check: one model, the jewelry worn once at natural body scale (not oversized), same motifs and metal as the upload. Reject a second enlarged copy, a floating catalog layout, giant jewelry covering most of the chest or face, and any gold standing above the head.";
+  "Final check: one model, jewelry worn once at natural body scale. REJECT if the necklace looks giant, chest-filling, wider than the shoulders, or pasted like an enlarged catalog cutout. Same motifs and metal as the upload. No second copy and no gold above the head.";
 
 const fullViewRules = [
   "FULL VIEW:",
@@ -458,7 +462,7 @@ export function buildThemeSwapPrompt(style: StudioStyle): string {
     "1) The FIRST photo is the NEW jewelry product — the only jewelry allowed. Copy that exact design.",
     "2) A later STYLE REFERENCE photo shows the saved look. Copy only the person, face, hair, pose, wardrobe, lighting, background, and framing from it.",
     "Jewelry in the style reference is the OLD piece. Remove it completely. Do not keep its design, metal color, stone count, stone color, shape, or SIZE.",
-    "SCALE LOCK WITH SAVED LOOK (critical): Do NOT copy how large the old jewelry looked in the style reference. Size the NEW jewelry at natural real-life worn scale on the body — never oversized, giant, or chest-filling. Zoom the camera out if needed.",
+    "SCALE LOCK WITH SAVED LOOK (critical): The style reference may be a face/upper crop and must NOT set jewelry size. Size the NEW jewelry at natural real-life worn scale — necklace ≈ collarbone width, medallions smaller than the face, never chest-filling or shoulder-wide. Zoom the camera out if needed.",
     "Wear the new design naturally:",
     placementCopy[style.placement],
     "If the new photo shows only a necklace, remove earrings from the saved look. If it shows only earrings, remove the necklace. If it shows a set, wear that set once and nothing else.",
