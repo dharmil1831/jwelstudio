@@ -295,7 +295,7 @@ export async function POST(req: Request) {
       data: themeRef.data,
       mimeType: themeRef.mimeType,
       label:
-        "IMAGE — STYLE REFERENCE only. Copy person, face, hair, pose, CLOTHING (keep opaque full coverage), lighting, and background. The jewelry here is OLD — remove it. Do NOT copy its metal, stones, shape, or how LARGE it looks. Never undress the model or leave a bare chest. Size the NEW jewelry from the first product photo at natural real-life worn scale on a fully clothed body:",
+        "IMAGE — STYLE REFERENCE only. Copy person, face, hair, pose, CLOTHING (keep opaque full coverage), lighting, and background. Old jewelry may be masked out — keep the clothes, do not invent a nude chest. Do NOT copy old jewelry size. Size NEW jewelry from the first product photo using the face as ruler (medallions smaller than face, necklace near collarbones) on a fully clothed body:",
     });
   }
   if (selfie) {
@@ -347,12 +347,17 @@ export async function POST(req: Request) {
       provider: out.provider,
     });
 
-    const themeUsed = Boolean(themeRef) && !out.droppedReferences;
+    // Model saved-looks use style chips only (no preview photo) to avoid oversized
+    // jewelry / clothing safety issues from the old worn preview.
+    const themeChipsOnly =
+      Boolean(themeId) && style.mode === "model" && !savedThemeRef;
+    const themeUsed =
+      (Boolean(themeRef) && !out.droppedReferences) || themeChipsOnly;
     const themeWarning = out.droppedReferences
       ? templateRef
         ? "Model template could not be applied this time. This photo used your selected options."
         : "Saved look could not be applied this time. This photo used your selected options."
-      : themeId && !themeRef
+      : themeId && !themeRef && style.mode !== "model"
         ? "Theme was selected but its preview image could not be loaded. Generate used style chips only."
         : undefined;
 

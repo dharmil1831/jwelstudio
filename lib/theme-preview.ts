@@ -75,8 +75,10 @@ export async function fetchThemePreviewAsExtra(
   if (!theme?.previewUrl) return null;
   const style = parseThemeStyleJson(theme.styleJson);
   if (style && style.usePreviewAsReference === false) return null;
-  // Keep the FULL preview (including clothing). Cropping the chest caused
-  // nude/topless outputs when the model reinvented a bare torso for necklace try-on.
+  // Model looks: do NOT attach the preview photo. The old worn jewelry in that
+  // image was being copied at oversized scale, and cropping it caused nude torsos.
+  // Style chips from the applied look still drive casting/scene/mood via the request.
+  if (!style || style.mode === "model") return null;
   return loadStoredImage(theme.previewUrl);
 }
 

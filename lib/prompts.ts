@@ -187,18 +187,18 @@ const modelShotRules = [
   "The highest gold is at the neck. No gold above the head. No tall bars beside the face.",
   "Do not paste, overlay, or enlarge the catalog photo in front of the model. Do not show a second copy of the necklace.",
   "REAL-LIFE SCALE (critical — reject oversized jewelry):",
-  "Size from a real adult body, not from how large the jewelry appears in the catalog photo.",
-  "Necklace outer width ≈ collarbone / base-of-neck width — NOT full shoulder-to-shoulder width.",
-  "Each medallion / flower motif stays smaller than the model's face. The whole necklace must not cover most of the chest.",
-  "A long haar / har hangs down the torso at natural chain thickness; do not enlarge every link so the piece fills the upper body.",
-  "If the catalog photo fills the frame, shrink the worn piece — photo framing is not body scale.",
-  "Pendants stay smaller than the face. Earrings stay smaller than the ear and cheek. A nath / nose ring stays smaller than the nose.",
+  "Size from a real adult body, not from how large the jewelry appears in the catalog photo or any style reference.",
+  "FACE ANCHOR: the model's face is the size ruler. Each necklace medallion / flower must be clearly smaller than the face. The full necklace width must stay near the collarbones — roughly the width of the neck base, never shoulder-to-shoulder.",
+  "The necklace may hang down the chest but must look like real gold chains on a person, not a giant prop covering most of the torso.",
+  "Earrings must fit on the ear — drop length shorter than the jaw, never larger than the ear or half the face.",
+  "A long haar / har keeps thin chains and small motifs; do not enlarge every link to fill the upper body.",
+  "If the catalog photo fills the frame, shrink the worn piece hard — photo framing is not body scale.",
   "Prefer natural worn scale; zoom the camera out if needed. Never enlarge jewelry to fill empty chest space.",
   "Keep the same motifs, metal color, stones, and strand design. Do not invent extra jewelry.",
 ].join(" ");
 
 const modelFinalCheck =
-  "Final check: one model, jewelry worn once at natural body scale. REJECT if the necklace looks giant, chest-filling, wider than the shoulders, or pasted like an enlarged catalog cutout. Same motifs and metal as the upload. No second copy and no gold above the head.";
+  "Final check: one fully clothed model, jewelry worn once at natural body scale using the face as the size ruler. REJECT giant / chest-filling / shoulder-wide necklaces, oversized earrings, catalog cutout paste-ups, nude or topless bodies, a second copy, or gold above the head.";
 
 const fullViewRules = [
   "FULL VIEW:",
@@ -466,8 +466,9 @@ export function buildThemeSwapPrompt(style: StudioStyle): string {
     "1) The FIRST photo is the NEW jewelry product — the only jewelry allowed. Copy that exact design.",
     "2) A later STYLE REFERENCE photo shows the saved look. Copy only the person, face, hair, pose, wardrobe, lighting, background, and framing from it.",
     "CLOTHING LOCK: Keep the style reference wardrobe (or equally covering opaque clothes). Never replace clothing with bare skin, topless, or jewelry-only body. Breasts and torso must stay covered by fabric.",
+    "The style reference may have old jewelry covered/masked — that is intentional. Do not recreate huge jewelry to fill that area.",
     "Jewelry in the style reference is the OLD piece. Remove it completely. Do not keep its design, metal color, stone count, stone color, shape, or SIZE.",
-    "SCALE LOCK WITH SAVED LOOK (critical): Do NOT copy how large the old jewelry looked in the style reference. Size the NEW jewelry at natural real-life worn scale — necklace ≈ collarbone width, medallions smaller than the face, never chest-filling or shoulder-wide. Zoom the camera out if needed.",
+    "SCALE LOCK WITH SAVED LOOK (critical): Use the model's FACE as the size ruler. New necklace medallions must be smaller than the face; necklace width ≈ collarbones only; earrings smaller than the ear. Never chest-filling or shoulder-wide. Zoom the camera out if needed.",
     "Wear the new design naturally:",
     placementCopy[style.placement],
     "If the new photo shows only a necklace, remove earrings from the saved look. If it shows only earrings, remove the necklace. If it shows a set, wear that set once and nothing else.",
