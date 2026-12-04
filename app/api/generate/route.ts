@@ -31,6 +31,7 @@ import {
 } from "@/lib/users";
 import { fetchModelTemplateAsExtra } from "@/lib/model-templates";
 import { toUserFacingError } from "@/lib/user-facing-error";
+import { padCatalogForNaturalWornScale } from "@/lib/worn-product-scale";
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
 
@@ -315,9 +316,16 @@ export async function POST(req: Request) {
   }
 
   try {
+    let productBase64 = imageBase64;
+    let productMime = mimeType;
+    if (style.mode === "model") {
+      const padded = await padCatalogForNaturalWornScale(imageBase64, mimeType);
+      productBase64 = padded.data;
+      productMime = padded.mimeType;
+    }
     const out = await generateJewelryImage({
-      imageBase64,
-      mimeType,
+      imageBase64: productBase64,
+      mimeType: productMime,
       prompt,
       format: style.format,
       aspectRatio: customSize

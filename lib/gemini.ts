@@ -15,7 +15,7 @@ export type GeminiExtraImage = {
 };
 
 const WORN_PRODUCT_LABEL =
-  "IMAGE — FLAT CATALOG PHOTO of the jewelry design only. Long ends in this photo may point upward for display. Do not paste this photo, its outline, or a second enlarged copy onto the person. Wear this design once on a FULLY CLOTHED adult at NATURAL body scale: necklace about collarbone width (not shoulder-wide), medallions smaller than the face, long parts hanging down inside the body width. Catalog photo size is NOT worn size — shrink if needed. Never nude, topless, or jewelry-only body. No gold above the head.";
+  "IMAGE — FLAT CATALOG PHOTO of the jewelry design only (shown small on a padded background on purpose). Long ends may point upward for display. Do not paste this photo, its outline, or an enlarged copy onto the person. Wear this exact design once on a FULLY CLOTHED adult at NATURAL body scale: necklace about collarbone width (not shoulder-wide), each medallion clearly smaller than the face, earrings smaller than the ear, long parts hanging down inside the body width. The padding means the piece is NOT life-size in this photo — keep it small on the body. Never nude, topless, or jewelry-only body. No gold above the head.";
 
 const PRODUCT_LABEL =
   "IMAGE — NEW JEWELRY PRODUCT (use ONLY this jewelry design; do not redesign or invent pieces):";
