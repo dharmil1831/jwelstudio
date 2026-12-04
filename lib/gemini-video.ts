@@ -84,7 +84,7 @@ export async function generateJewelryVideoWithGemini(params: {
   }
 
   const stability =
-    "Keep the jewelry identity locked: stable silhouette, stable metal color, stable stone layout, no flicker, no morphing, no melting metal. Use continuous smooth motion for the whole clip — no freeze frames.";
+    "JEWELRY LOCK: the uploaded jewelry is the only allowed design. Same silhouette, metal color, stone layout, pendant size, and earring shape in every frame. No redesign, no substitute piece, no flicker, no morphing, no melting metal. Continuous smooth motion for the whole clip — no freeze frames.";
   const prompt = [
     params.prompt,
     stability,
@@ -104,7 +104,7 @@ export async function generateJewelryVideoWithGemini(params: {
       input: [
         {
           type: "text",
-          text: `${params.openingText ?? VIDEO_JEWELRY_LOCK} ${stability}`,
+          text: `${VIDEO_JEWELRY_LOCK} ${stability} The next image is the exact jewelry to keep. ${params.openingText ?? ""}`.trim(),
         },
         {
           type: "image",

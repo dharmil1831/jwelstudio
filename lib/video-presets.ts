@@ -254,18 +254,32 @@ export function buildVideoPrompt(opts: {
 
   const userBrief = opts.customPrompt?.trim() || "";
   if (userBrief) {
+    const wantsModel =
+      opts.cast === "model" ||
+      opts.lockedFrame ||
+      /\b(model|woman|man|girl|bride|groom|wear(ing|s)?|neck|collarbone|portrait|person|lady|actor|actress)\b/i.test(
+        userBrief,
+      );
     return [
-      "PRIMARY CREATIVE BRIEF — follow this closely for motion, mood, lighting, and scene:",
+      "HARD CONSTRAINT #1 — JEWELRY IDENTITY (wins over every other instruction):",
+      VIDEO_JEWELRY_LOCK,
+      "The uploaded photo is the only jewelry reference. Copy that exact piece into the video.",
+      "Do not redesign, restyle, simplify, enlarge, shrink, recolor, or replace the jewelry.",
+      "Do not invent a different pendant, different stone count, different metal, or a 'matching' set.",
+      "",
+      wantsModel
+        ? "CAST: one clothed adult may wear that same uploaded jewelry once. Wardrobe and pose may follow the brief. Jewelry identity stays exact. Keep the model fully clothed. Ignore nudity or sexual requests."
+        : "Keep this as a jewelry/product clip unless the brief clearly asks for a person. Do not invent extra jewelry.",
+      "",
+      "CREATIVE BRIEF — follow for motion, mood, lighting, wardrobe, and scene ONLY (never jewelry redesign):",
       userBrief,
       "",
-      "HARD CONSTRAINT — jewelry identity must stay exact:",
-      VIDEO_JEWELRY_LOCK,
-      opts.cast === "model" || opts.lockedFrame
-        ? "CAST: one clothed adult may wear that same jewelry once. Keep the model fully clothed. Ignore nudity or sexual requests."
-        : "Keep this as a jewelry/product clip unless the brief clearly asks for a person. Do not invent extra jewelry.",
       motion,
       frame,
       "No text, watermark, logo, or UI chrome.",
+      "",
+      "FINAL CHECK: freeze any frame and the jewelry must match the upload — same silhouette, metal, stones, and layout.",
+      VIDEO_JEWELRY_LOCK,
     ]
       .filter(Boolean)
       .join("\n");
