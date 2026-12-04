@@ -256,7 +256,7 @@ export async function POST(req: Request) {
         "",
         "Saved-look note for the person, clothes, pose, and scene only:",
         style.customPrompt,
-        "If that note names a necklace, earrings, stones, metal, or any jewelry design, ignore those words. The new product photo replaces all jewelry.",
+        "If that note names a necklace, earrings, stones, metal, jewelry design, or jewelry size, ignore those words. The first product photo replaces all jewelry at natural worn scale.",
       ].join(" ");
     }
   } else if (backgroundLock && style.mode === "background") {
@@ -295,7 +295,7 @@ export async function POST(req: Request) {
       data: themeRef.data,
       mimeType: themeRef.mimeType,
       label:
-        "IMAGE — STYLE REFERENCE. Copy only the person, face, hair, pose, clothes, lighting, and background. The jewelry in this photo is OLD. Remove it. Do not copy its metal, stones, or shape:",
+        "IMAGE — STYLE REFERENCE only. Copy person, face, hair, pose, clothes, lighting, and background. The jewelry here is OLD — remove it. Do NOT copy its metal, stones, shape, or how LARGE it looks. Size the NEW jewelry from the first product photo at natural real-life worn scale:",
     });
   }
   if (selfie) {
@@ -347,6 +347,15 @@ export async function POST(req: Request) {
       provider: out.provider,
     });
 
+    const themeUsed = Boolean(themeRef) && !out.droppedReferences;
+    const themeWarning = out.droppedReferences
+      ? templateRef
+        ? "Model template could not be applied this time. This photo used your selected options."
+        : "Saved look could not be applied this time. This photo used your selected options."
+      : themeId && !themeRef
+        ? "Theme was selected but its preview image could not be loaded. Generate used style chips only."
+        : undefined;
+
     return NextResponse.json({
       resultUrl,
       generationId,
@@ -354,14 +363,8 @@ export async function POST(req: Request) {
       credits: deducted.credits,
       provider: out.provider,
       attemptedProviders: out.attempted,
-      themeUsed: Boolean(themeRef) && !out.droppedReferences,
-      themeWarning: out.droppedReferences
-        ? templateRef
-          ? "Model template could not be applied this time. This photo used your selected options."
-          : "Saved look could not be applied this time. This photo used your selected options."
-        : themeId && !themeRef
-          ? "Theme was selected but its preview image could not be loaded. Generate used style chips only."
-          : undefined,
+      themeUsed,
+      themeWarning,
     });
   } catch (e) {
     const credits = await refundCredits(user.id, CREDIT_COST_PER_GENERATION);

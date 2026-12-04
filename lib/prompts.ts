@@ -454,19 +454,23 @@ export function buildThemeSwapPrompt(style: StudioStyle): string {
     jewelryFidelityRules,
     "",
     "TASK: Keep the saved look. Replace the jewelry.",
-    "The first photo is a STYLE REFERENCE. Copy only the person, face, hair, pose, wardrobe, lighting, background, and framing.",
-    "Jewelry in that reference photo is the OLD piece. Remove it completely. Do not keep its design, metal color, stone count, stone color, or shape.",
-    "The LAST photo is the new jewelry and the only jewelry allowed in the result. Wear that exact design, naturally:",
+    "PHOTO ORDER (must obey):",
+    "1) The FIRST photo is the NEW jewelry product — the only jewelry allowed. Copy that exact design.",
+    "2) A later STYLE REFERENCE photo shows the saved look. Copy only the person, face, hair, pose, wardrobe, lighting, background, and framing from it.",
+    "Jewelry in the style reference is the OLD piece. Remove it completely. Do not keep its design, metal color, stone count, stone color, shape, or SIZE.",
+    "SCALE LOCK WITH SAVED LOOK (critical): Do NOT copy how large the old jewelry looked in the style reference. Size the NEW jewelry at natural real-life worn scale on the body — never oversized, giant, or chest-filling. Zoom the camera out if needed.",
+    "Wear the new design naturally:",
     placementCopy[style.placement],
     "If the new photo shows only a necklace, remove earrings from the saved look. If it shows only earrings, remove the necklace. If it shows a set, wear that set once and nothing else.",
     "Do not invent a matching set from the old look. Do not blend the old jewelry with the new piece.",
-    "When the two photos disagree, the last photo wins for every metal and stone. The first photo wins only for the person, clothes, and scene.",
+    "When the two photos disagree: the FIRST product photo wins for every metal, stone, shape, and scale. The style reference wins only for the person, clothes, and scene.",
     modelShotRules,
     polishedSkinRule,
     "Output format (canvas shape only):",
     formatCopy[style.format],
     "",
     jewelryFidelityRules,
+    modelFinalCheck,
     finalCheck,
   ].join(" ");
 }
@@ -477,7 +481,7 @@ export function withThemeReferencePrompt(basePrompt: string): string {
     "",
     "STYLE REFERENCE IMAGE (labeled):",
     "Match that look's composition, lighting, and mood closely.",
-    "Ignore the jewelry in the style reference. The last product photo is the only jewelry allowed.",
+    "Ignore the jewelry in the style reference — including its size. The first product photo is the only jewelry allowed, at natural real-life scale.",
   ].join(" ");
 }
 

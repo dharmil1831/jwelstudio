@@ -65,8 +65,8 @@ export async function generateJewelryWithGemini(
     }
     parts.push({
       text: wornOnModel
-        ? "The first photo is the ONLY jewelry. Remove jewelry from any style/reference photo and wear that exact uploaded design once. Same metal, stones, count, and shape. Ignore jewelry design words in the brief below — copy the photo."
-        : "The first photo is the ONLY jewelry. Do not invent or redesign pieces. Ignore jewelry design words in the brief below — copy the photo.",
+        ? "The first photo is the ONLY jewelry. Remove jewelry from any style/reference photo and wear that exact uploaded design once at natural real-life body scale — never oversized. Same metal, stones, count, and shape. Do not match the old jewelry's size from a style reference. Ignore jewelry design words in the brief below — copy the first photo."
+        : "The first photo is the ONLY jewelry. Do not invent or redesign pieces. Ignore jewelry design words in the brief below — copy the first photo.",
     });
   } else if (wornOnModel) {
     parts.push({
