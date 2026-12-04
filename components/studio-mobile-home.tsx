@@ -1366,7 +1366,7 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
                       Your prompt
                     </p>
                     <p className="mt-1 text-[11px] text-foreground/55">
-                      Write the motion and mood yourself for the ~12s clip.
+                      Write the motion and mood yourself for the ~15s clip.
                     </p>
                     <div className="mt-2">
                       <PromptConsentFields

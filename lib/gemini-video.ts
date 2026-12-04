@@ -116,7 +116,7 @@ export async function generateJewelryVideoWithGemini(params: {
       response_format: {
         type: "video",
         aspect_ratio: params.aspectRatio ?? "9:16",
-        // 720p Omni 1.2 Flash. 12s fits voiceover / festival / brand marketing cuts.
+        // 720p Omni 1.2 Flash. 15s is the max length for VO / festival / brand cuts.
         resolution: "720p",
         duration: VIDEO_CLIP_DURATION,
       },

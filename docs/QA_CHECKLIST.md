@@ -173,7 +173,7 @@ UI: desktop aside + mobile Edit → Model. API: `POST /api/generate`.
 
 ### P1.5 Studio — Video
 
-API: `POST /api/generate-video`. Cost: **8** credits. Plan: **diamond**. ~12s @ 720p Omni + live logo overlay (no rebake).
+API: `POST /api/generate-video`. Cost: **8** credits. Plan: **diamond**. ~15s @ 720p Omni + live logo overlay (no rebake).
 
 | ID | Steps | Expected | Pass? | Notes |
 |----|-------|----------|-------|-------|

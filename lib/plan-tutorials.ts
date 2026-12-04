@@ -143,7 +143,7 @@ export const PLAN_TUTORIALS: PlanTutorial[] = [
       {
         title: "AI video generation",
         detail:
-          "Write a prompt, pick vertical or horizontal, add an optional logo, generate ~12s clips.",
+          "Write a prompt, pick vertical or horizontal, add an optional logo, generate ~15s clips.",
         visual: "video",
       },
       {
@@ -164,7 +164,7 @@ export const VIDEO_FEATURE_STEPS: TutorialStep[] = [
   {
     title: "Write your prompt",
     detail:
-      "Describe the ~12s clip — motion, light, and keep the jewelry exact. Example: “slow turntable, soft gold light.”",
+      "Describe the ~15s clip — motion, light, and keep the jewelry exact. Example: “slow turntable, soft gold light.”",
     visual: "prompt",
   },
   {

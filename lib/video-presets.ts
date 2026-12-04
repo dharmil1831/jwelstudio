@@ -250,7 +250,7 @@ export function buildVideoPrompt(opts: {
       : "Frame for vertical 9:16. Keep the jewelry fully visible in the center. No text, watermark, logo, or overlay.";
 
   const motion =
-    "MOTION: continuous smooth motion for the full ~12 second clip — clear camera move and/or light sweep the whole time. No freeze frames, no near-still holds, no laggy stutter, no morphing jewelry.";
+    "MOTION: continuous smooth motion for the full ~15 second clip — clear camera move and/or light sweep the whole time. No freeze frames, no near-still holds, no laggy stutter, no morphing jewelry.";
 
   const userBrief = opts.customPrompt?.trim() || "";
   if (userBrief) {
@@ -354,7 +354,7 @@ export function generationFormatForAspect(
   return aspect === "horizontal" ? "landscape" : "instagram_story";
 }
 
-/** User credits per video. ~12s @ 720p Omni — long enough for VO / festival / brand cuts. */
+/** User credits per video. ~15s @ 720p Omni — max length for VO / festival / brand cuts. */
 export const CREDIT_COST_PER_VIDEO = 8;
-export const VIDEO_CLIP_DURATION = "12s";
-export const VIDEO_CLIP_SECONDS = 12;
+export const VIDEO_CLIP_DURATION = "15s";
+export const VIDEO_CLIP_SECONDS = 15;
