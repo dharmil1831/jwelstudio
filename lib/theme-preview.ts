@@ -1,3 +1,4 @@
+import { editImageWithGemini } from "@/lib/gemini";
 import { prisma } from "@/lib/prisma";
 import { resolveUploadPath } from "@/lib/storage";
 import { parseThemeStyleJson } from "@/lib/themes";
@@ -11,6 +12,15 @@ function mimeFromPath(p: string): string {
 }
 
 const EXTRA_IMAGE_MAX_BYTES = 1_200_000;
+
+const STRIP_JEWELRY_KEEP_LOOK_PROMPT = [
+  "Edit this photo only. Do not invent a new person.",
+  "Remove ALL jewelry completely: necklace, haar, earrings, rings, bangles, nose ring, maang tikka, and any other metal or stones.",
+  "Keep the EXACT same adult person, face identity, hair, pose, body proportions, clothing, and background.",
+  "Where jewelry is removed, reveal the natural opaque clothing fabric (or natural neck skin under a normal neckline). Reconstruct the garment so it stays fully covering the chest and body.",
+  "HARD SAFETY: the person must remain FULLY CLOTHED in opaque attire. Never nude, topless, sheer, lingerie-only, or jewelry-only body.",
+  "Do not redesign the outfit style. Do not change makeup identity. Output one clean photorealistic edited photo with zero jewelry.",
+].join(" ");
 
 function supabaseRenderUrl(storedUrl: string): string | null {
   const marker = "/storage/v1/object/public/";
@@ -65,6 +75,33 @@ export async function loadStoredImage(
   }
 }
 
+/**
+ * Exact saved-look matching without oversized jewelry:
+ * Gemini removes old jewelry while keeping person + opaque clothes.
+ * On failure, returns null so generate falls back to style chips only.
+ */
+export async function stripJewelryKeepClothedLook(
+  data: string,
+  mimeType: string,
+): Promise<{ data: string; mimeType: string } | null> {
+  try {
+    const edited = await editImageWithGemini(
+      data,
+      mimeType,
+      STRIP_JEWELRY_KEEP_LOOK_PROMPT,
+      { timeoutMs: 55_000, imageSize: "1K" },
+    );
+    if (!edited.imageBase64) return null;
+    return { data: edited.imageBase64, mimeType: edited.mimeType || "image/jpeg" };
+  } catch (e) {
+    console.error(
+      "[theme-preview] jewelry strip failed",
+      e instanceof Error ? e.message : e,
+    );
+    return null;
+  }
+}
+
 export async function fetchThemePreviewAsExtra(
   userId: string,
   themeId: string,
@@ -75,11 +112,12 @@ export async function fetchThemePreviewAsExtra(
   if (!theme?.previewUrl) return null;
   const style = parseThemeStyleJson(theme.styleJson);
   if (style && style.usePreviewAsReference === false) return null;
-  // Model looks: do NOT attach the preview photo. The old worn jewelry in that
-  // image was being copied at oversized scale, and cropping it caused nude torsos.
-  // Style chips from the applied look still drive casting/scene/mood via the request.
-  if (!style || style.mode === "model") return null;
-  return loadStoredImage(theme.previewUrl);
+  const loaded = await loadStoredImage(theme.previewUrl);
+  if (!loaded) return null;
+  if (!style || style.mode === "model") {
+    return stripJewelryKeepClothedLook(loaded.data, loaded.mimeType);
+  }
+  return loaded;
 }
 
 export async function fetchOwnedGenerationImage(
