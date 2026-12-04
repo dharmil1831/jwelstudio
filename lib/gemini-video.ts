@@ -1,5 +1,5 @@
 import { getGeminiApiKey, getGeminiVideoModel } from "@/lib/env";
-import { VIDEO_JEWELRY_LOCK } from "@/lib/video-presets";
+import { VIDEO_CLIP_DURATION, VIDEO_JEWELRY_LOCK } from "@/lib/video-presets";
 
 const INTERACTIONS_URL =
   "https://generativelanguage.googleapis.com/v1beta/interactions";
@@ -84,7 +84,7 @@ export async function generateJewelryVideoWithGemini(params: {
   }
 
   const stability =
-    "Keep the jewelry identity locked: stable silhouette, stable metal color, stable stone layout, no flicker, no morphing, no melting metal. Gentle camera motion only.";
+    "Keep the jewelry identity locked: stable silhouette, stable metal color, stable stone layout, no flicker, no morphing, no melting metal. Use continuous smooth motion for the whole clip — no freeze frames.";
   const prompt = [
     params.prompt,
     stability,
@@ -116,10 +116,9 @@ export async function generateJewelryVideoWithGemini(params: {
       response_format: {
         type: "video",
         aspect_ratio: params.aspectRatio ?? "9:16",
-        // 720p Omni 1.2 Flash: strong jewelry fidelity at ~$0.07/s (cheaper than 1080p/Veo).
-        // 12s clip + optional 3s brand end card ≈ 15s finished marketing video.
+        // 720p Omni 1.2 Flash. 6s keeps motion readable and avoids long near-still clips.
         resolution: "720p",
-        duration: "12s",
+        duration: VIDEO_CLIP_DURATION,
       },
       generation_config: {
         video_config: { task: "image_to_video" },

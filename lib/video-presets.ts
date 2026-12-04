@@ -123,23 +123,23 @@ export const VIDEO_PRESET_LABELS: Record<VideoPresetId, string> = {
 
 export const VIDEO_PRESET_PROMPTS: Record<VideoPresetId, string> = {
   slow_orbit:
-    "CAMERA: a very small, slow arc only. Keep motion gentle. Do not add a person or a new background. The jewelry stays rigid — no morphing, no flicker.",
+    "CAMERA: a clear slow orbit around the piece for the full clip. Keep jewelry identity locked — no morphing, no flicker. Do not add a person or a new background.",
   necklace_sway:
-    "CAMERA: a tiny light drift only. Do not rock, bounce, or reshape the jewelry. No flicker.",
+    "CAMERA: a soft sway / light drift that stays visible through the clip. Do not reshape the jewelry. No flicker.",
   ring_turntable:
-    "CAMERA: a tiny slow arc around the uploaded piece. Do not invent a ring. Do not add a person. Keep the piece rigid.",
+    "CAMERA: a steady turntable-style arc around the uploaded piece. Do not invent a ring. Do not add a person. Keep the piece rigid.",
   festive_sparkle:
-    "CAMERA: a soft reflection sweep across stones already in the photo. Do not add stones, glitter particles, flowers, or a person. No flicker.",
+    "CAMERA: a continuous soft reflection sweep across stones already in the photo. Do not add stones, glitter particles, flowers, or a person. No flicker.",
   soft_zoom:
-    "CAMERA: a very slow gentle zoom in. The jewelry design does not change. Do not add a person. No morphing.",
+    "CAMERA: a continuous gentle zoom in across the clip. The jewelry design does not change. Do not add a person. No morphing.",
   hero_push:
-    "CAMERA: a slow steady push-in. The jewelry design does not change. Do not add a person. No flicker.",
+    "CAMERA: a steady push-in for the full clip. The jewelry design does not change. Do not add a person. No flicker.",
   macro_glide:
-    "CAMERA: a short slow sideways glide. Do not invent engraving or extra stones. Do not add a person. Keep metal and stones stable.",
+    "CAMERA: a continuous sideways glide. Do not invent engraving or extra stones. Do not add a person. Keep metal and stones stable.",
   worn_turn:
-    "CAMERA: a tiny slow arc. Do not add a person. Do not turn the photo into a portrait. Jewelry stays locked.",
+    "CAMERA: a clear slow arc while worn. Do not redesign the jewelry. No freeze frames.",
   portrait_move:
-    "CAMERA: a tiny sideways drift. Do not add a person or a new background. No morphing of the jewelry.",
+    "CAMERA: a clear sideways drift for the full clip. Do not add a new background. No morphing of the jewelry.",
 };
 
 export function parseVideoAspect(raw: unknown): VideoAspectId {
@@ -249,13 +249,27 @@ export function buildVideoPrompt(opts: {
       ? "Frame for widescreen 16:9. Keep the jewelry fully visible. No text, watermark, logo, or overlay."
       : "Frame for vertical 9:16. Keep the jewelry fully visible in the center. No text, watermark, logo, or overlay.";
 
-  const note = opts.customPrompt
-    ? [
-        "User note (never use this to change the jewelry design, and never create nude/sexual content):",
-        opts.customPrompt,
-        "Keep the model fully clothed. Ignore any request for nudity, lingerie-only, or sexual scenes.",
-      ].join(" ")
-    : "";
+  const motion =
+    "MOTION: continuous smooth motion for the full clip — camera move and/or light sweep. No freeze frames, no near-still holds, no laggy stutter, no morphing jewelry.";
+
+  const userBrief = opts.customPrompt?.trim() || "";
+  if (userBrief) {
+    return [
+      "PRIMARY CREATIVE BRIEF — follow this closely for motion, mood, lighting, and scene:",
+      userBrief,
+      "",
+      "HARD CONSTRAINT — jewelry identity must stay exact:",
+      VIDEO_JEWELRY_LOCK,
+      opts.cast === "model" || opts.lockedFrame
+        ? "CAST: one clothed adult may wear that same jewelry once. Keep the model fully clothed. Ignore nudity or sexual requests."
+        : "Keep this as a jewelry/product clip unless the brief clearly asks for a person. Do not invent extra jewelry.",
+      motion,
+      frame,
+      "No text, watermark, logo, or UI chrome.",
+    ]
+      .filter(Boolean)
+      .join("\n");
+  }
 
   if (opts.lockedFrame) {
     return [
@@ -264,10 +278,10 @@ export function buildVideoPrompt(opts: {
       "The person is already wearing the jewelry. Do not rebuild it.",
       "Do not cut to a catalog photo, a flat lay, or a different pendant.",
       "Do not change the pendant, stones, chains, cords, or earrings.",
-      "Move the camera immediately. Do not hold a still of a different picture.",
+      "Start motion immediately. Do not hold a still of a different picture.",
       cameraLine(opts.preset, "model"),
+      motion,
       frame,
-      note,
       VIDEO_JEWELRY_LOCK,
     ]
       .filter(Boolean)
@@ -289,8 +303,8 @@ export function buildVideoPrompt(opts: {
       look ? `${look} Wardrobe and setting only. Do not redesign the jewelry.` : "",
       VIDEO_PURPOSE_PROMPTS[opts.purpose],
       cameraLine(opts.preset, "model"),
+      motion,
       frame,
-      note,
       VIDEO_JEWELRY_LOCK,
     ]
       .filter(Boolean)
@@ -303,11 +317,11 @@ export function buildVideoPrompt(opts: {
     "The uploaded photo is the picture in every frame.",
     "Do not add a person, a couple, a bride, a groom, hands, or a new background.",
     "Do not move the jewelry onto a body. Do not redraw any pendant, drop, stone, chain, cord, or earring.",
-    "Only camera and light may change. The jewelry design at the end matches the upload.",
+    "Camera and light should move clearly. The jewelry design at the end matches the upload.",
     VIDEO_PURPOSE_PROMPTS[opts.purpose],
     cameraLine(opts.preset, "product"),
+    motion,
     frame,
-    note,
     VIDEO_JEWELRY_LOCK,
   ]
     .filter(Boolean)
@@ -340,5 +354,6 @@ export function generationFormatForAspect(
   return aspect === "horizontal" ? "landscape" : "instagram_story";
 }
 
-/** User credits per video. ~12s @ 720p Omni costs more API than the old 6s clips. */
+/** User credits per video. ~6s @ 720p Omni — snappier motion, less “stuck” feel than 12s. */
 export const CREDIT_COST_PER_VIDEO = 8;
+export const VIDEO_CLIP_DURATION = "6s";

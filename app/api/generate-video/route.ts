@@ -209,7 +209,32 @@ export async function POST(req: Request) {
     });
   } catch (e) {
     const credits = await refundCredits(user.id, CREDIT_COST_PER_VIDEO);
-    console.error("[generate-video]", e instanceof Error ? e.message : e);
+    const raw = e instanceof Error ? e.message : String(e);
+    console.error("[generate-video]", raw);
+    try {
+      await prisma.appSetting.upsert({
+        where: { key: "debug_last_video_server_error" },
+        create: {
+          key: "debug_last_video_server_error",
+          value: JSON.stringify({
+            at: new Date().toISOString(),
+            userId: user.id,
+            email: user.email,
+            raw: raw.slice(0, 800),
+          }),
+        },
+        update: {
+          value: JSON.stringify({
+            at: new Date().toISOString(),
+            userId: user.id,
+            email: user.email,
+            raw: raw.slice(0, 800),
+          }),
+        },
+      });
+    } catch {
+      /* ignore debug write failures */
+    }
     const error = toUserFacingError(
       e,
       "Could not generate right now. Please try again in a moment.",

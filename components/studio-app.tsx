@@ -13,7 +13,7 @@ import { SelfieConsentFields } from "@/components/selfie-consent-fields";
 import { BrandedVideoStage } from "@/components/video-brand-fields";
 import { VideoFeatureTutorial } from "@/components/video-feature-tutorial";
 import { VideoLogoField } from "@/components/video-logo-field";
-import { renderBrandedVideo, videoLengthLabel } from "@/lib/brand-video";
+import { videoLengthLabel } from "@/lib/brand-video";
 import { ImageLightbox } from "@/components/image-lightbox";
 import { ShareImageButton } from "@/components/share-image-button";
 import { ThemesPanel, type ThemeListItem } from "@/components/themes-panel";
@@ -261,7 +261,7 @@ export function StudioApp({
   const [customSize, setCustomSize] = useState<CustomSize | null>(null);
   const [backdropColor, setBackdropColor] = useState<string>(DEFAULT_BACKDROP_HEX);
   const [backdropHexInput, setBackdropHexInput] = useState(DEFAULT_BACKDROP_HEX);
-  const [videoPreset, setVideoPreset] = useState<VideoPresetId>("slow_orbit");
+  const [videoPreset, setVideoPreset] = useState<VideoPresetId>("soft_zoom");
   const [videoAspect, setVideoAspect] = useState<VideoAspectId>("vertical");
   const [videoPurpose, setVideoPurpose] = useState<VideoPurposeId>("promotional");
   const [videoCast, setVideoCast] = useState<VideoCastId>(initialVideoCast);
@@ -1317,7 +1317,8 @@ export function StudioApp({
           imageBase64: base64,
           mimeType,
           // Fixed defaults — UI is prompt + ratio + logo only.
-          preset: "slow_orbit",
+          // soft_zoom = visible motion; customPrompt leads buildVideoPrompt when set.
+          preset: "soft_zoom",
           aspect: videoAspect,
           purpose: "promotional",
           cast: "product",
@@ -1347,54 +1348,17 @@ export function StudioApp({
       const generation =
         typeof data.generationId === "string" ? data.generationId : null;
       if (generation) setGenerationId(generation);
-      const wantsBrand = Boolean(videoLogoSrc);
-      if (data.resultUrl && wantsBrand) {
-        setLoading(false);
-        setBrandingVideo(true);
-        try {
-          const branded = await renderBrandedVideo({
-            src: generation
-              ? `/api/generations/${encodeURIComponent(generation)}/file`
-              : data.resultUrl,
-            name: "",
-            logoSrc: videoLogoSrc,
-            endCard: true,
-            unbox: false,
-          });
-          if (brandedUrlRef.current) URL.revokeObjectURL(brandedUrlRef.current);
-          const localUrl = URL.createObjectURL(branded.blob);
-          brandedUrlRef.current = localUrl;
-          setVideoSeconds(branded.clipSeconds);
-          setResultMime(branded.blob.type || "video/webm");
-          setResultUrl(localUrl);
-          setVideoBrandedFile(true);
-          if (generation) {
-            const form = new FormData();
-            const fileType = branded.blob.type || "video/webm";
-            form.append(
-              "file",
-              branded.blob,
-              fileType.includes("webm") ? "finish.webm" : "finish.mp4",
-            );
-            await fetch(`/api/generations/${encodeURIComponent(generation)}/finish`, {
-              method: "POST",
-              body: form,
-            }).catch(() => undefined);
-          }
-        } catch {
-          setResultUrl(data.resultUrl);
-          setResultMime(mime);
-          setVideoBrandedFile(false);
-          setLookNotice(
-            "Your video is ready. Logo branding could not be baked in — download saves the jewelry clip.",
-          );
-        } finally {
-          setBrandingVideo(false);
+      // Never MediaRecorder-rebake for playback — that stretched clips into
+      // 40–60s slow-mo. Play the Gemini file; logo overlays live in BrandedVideoStage.
+      if (data.resultUrl) {
+        if (brandedUrlRef.current) {
+          URL.revokeObjectURL(brandedUrlRef.current);
+          brandedUrlRef.current = null;
         }
-      } else if (data.resultUrl) {
         setResultUrl(data.resultUrl);
         setResultMime(mime);
         setVideoBrandedFile(false);
+        setVideoSeconds(null);
       }
     } catch (err) {
       setError(friendlyClientError(err));
@@ -2160,7 +2124,7 @@ export function StudioApp({
                     Your prompt
                   </p>
                   <p className="mt-1 text-[11px] leading-relaxed text-foreground/55">
-                    Write what you want the ~12s clip to do. Example: “slow
+                    Write what you want the ~6s clip to do. Example: “slow
                     turntable, soft gold light, keep the jewelry exact.”
                   </p>
                   <div className="mt-3">
@@ -2223,7 +2187,7 @@ export function StudioApp({
             )}
             {videoSeconds != null && (resultMime?.startsWith("video/") || tab === "video") ? (
               <p className="text-xs font-semibold text-foreground/70">
-                {videoLengthLabel(videoSeconds, videoBrandedFile)}
+                {videoLengthLabel(videoSeconds, false)}
               </p>
             ) : null}
             <p className="text-[11px] text-foreground/50">
@@ -2827,8 +2791,8 @@ export function StudioApp({
                   logoSrc={videoLogoSrc}
                   endCard={Boolean(videoLogoSrc)}
                   unbox={false}
-                  live={!videoBrandedFile}
-                  onDuration={videoBrandedFile ? undefined : setVideoSeconds}
+                  live
+                  onDuration={setVideoSeconds}
                 />
               </div>
             ) : (

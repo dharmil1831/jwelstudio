@@ -897,8 +897,8 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
                         logoSrc={props.videoLogoSrc}
                         endCard={Boolean(props.videoLogoSrc)}
                         unbox={false}
-                        live={!props.videoBrandedFile}
-                        onDuration={props.videoBrandedFile ? undefined : props.onVideoSeconds}
+                        live
+                        onDuration={props.onVideoSeconds}
                       />
                     </span>
                   </div>
@@ -1016,10 +1016,7 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
               <>
                 {props.videoSeconds != null ? (
                   <p className="text-center text-xs font-semibold text-foreground/70">
-                    {videoLengthLabel(
-                      props.videoSeconds,
-                      props.videoBrandedFile && props.videoEndCard,
-                    )}
+                    {videoLengthLabel(props.videoSeconds, false)}
                   </p>
                 ) : null}
                 <DownloadImageButton
@@ -1369,7 +1366,7 @@ export function StudioMobileHome(props: StudioMobileHomeProps) {
                       Your prompt
                     </p>
                     <p className="mt-1 text-[11px] text-foreground/55">
-                      Write the motion and mood yourself for the ~12s clip.
+                      Write the motion and mood yourself for the ~6s clip.
                     </p>
                     <div className="mt-2">
                       <PromptConsentFields

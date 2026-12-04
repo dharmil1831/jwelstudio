@@ -81,11 +81,11 @@ export function VideoBrandFields({
             endCard ? "bg-primary text-white" : "bg-background text-foreground/70 ring-1 ring-primary/15"
           }`}
         >
-          3 second end card
+          End card on
         </button>
       </div>
       <p className="text-[11px] leading-relaxed text-foreground/55">
-        The name and logo fade in at the corner and stay. The end card plays after the jewelry clip. No extra credits.
+        Logo shows on the clip while you watch. Download saves the jewelry video as generated (normal speed, full length).
       </p>
     </div>
   );
@@ -162,7 +162,7 @@ export function BrandedVideoStage({
 
   useEffect(() => {
     if (!card) return;
-    const timer = window.setTimeout(() => setCard(false), 3000);
+    const timer = window.setTimeout(() => setCard(false), 1500);
     return () => window.clearTimeout(timer);
   }, [card]);
 

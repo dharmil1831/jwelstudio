@@ -11,9 +11,15 @@ export type BrandVideoResult = {
   clipSeconds: number;
 };
 
+const END_CARD_SECONDS = 1.5;
+
 export function videoLengthLabel(clipSeconds: number, withEndCard: boolean): string {
   const clip = Math.max(1, Math.round(clipSeconds));
-  if (withEndCard) return `${clip}s clip + 3s brand card · ~${clip + 3}s total`;
+  if (withEndCard) {
+    const card = END_CARD_SECONDS;
+    const total = Math.round(clip + card);
+    return `${clip}s clip + ${card}s brand card · ~${total}s total`;
+  }
   return `Jewelry clip · ${clip}s`;
 }
 
@@ -270,36 +276,6 @@ function wait(ms: number): Promise<void> {
   return new Promise((resolve) => window.setTimeout(resolve, ms));
 }
 
-function seekTo(video: HTMLVideoElement, time: number): Promise<void> {
-  const duration = Number.isFinite(video.duration) ? video.duration : time;
-  const target = Math.max(0, Math.min(time, Math.max(0, duration - 0.04)));
-  if (Math.abs(video.currentTime - target) < 0.02 && video.readyState >= 2) {
-    return Promise.resolve();
-  }
-  return new Promise((resolve, reject) => {
-    let settled = false;
-    const finish = (ok: boolean) => {
-      if (settled) return;
-      settled = true;
-      video.removeEventListener("seeked", onSeeked);
-      video.removeEventListener("error", onError);
-      window.clearTimeout(timer);
-      if (ok) resolve();
-      else reject(new Error("Could not read the video."));
-    };
-    const onSeeked = () => finish(true);
-    const onError = () => finish(false);
-    const timer = window.setTimeout(() => finish(false), 4000);
-    video.addEventListener("seeked", onSeeked);
-    video.addEventListener("error", onError);
-    try {
-      video.currentTime = target;
-    } catch {
-      finish(false);
-    }
-  });
-}
-
 function pickRecorderMime(): string {
   if (typeof MediaRecorder === "undefined") return "";
   const types = ["video/mp4", "video/webm;codecs=vp8", "video/webm"];
@@ -380,9 +356,11 @@ export async function renderBrandedVideo(input: BrandVideoInput): Promise<BrandV
     if (!ctx || !stream) throw new Error("This phone cannot add the shop mark to the file.");
 
     const mime = pickRecorderMime();
+    // Match captureStream(30) fps + higher bitrate so branded files don't look sticky/low-res.
+    const bitrate = 5_000_000;
     const recorder = mime
-      ? new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 2_500_000 })
-      : new MediaRecorder(stream, { videoBitsPerSecond: 2_500_000 });
+      ? new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: bitrate })
+      : new MediaRecorder(stream, { videoBitsPerSecond: bitrate });
     const chunks: Blob[] = [];
     recorder.ondataavailable = (event) => {
       if (event.data.size) chunks.push(event.data);
@@ -419,38 +397,69 @@ export async function renderBrandedVideo(input: BrandVideoInput): Promise<BrandV
       if (unbox) paintUnboxLid(ctx, canvas.width, canvas.height, t);
     };
 
+    // MediaRecorder timestamps are wall-clock. Seeking frame-by-frame made a 12s
+    // clip stretch to ~1 minute because each seek took longer than 1/fps.
+    // Play in realtime so recorded length matches the jewelry clip.
     video.pause();
-    recorder.start(200);
+    video.currentTime = 0;
+    recorder.start(100);
     const duration = clipLength();
     if (!duration) {
       failed = new Error("Could not read the video.");
       stopRecorder();
     } else {
-      const fps = 24;
-      const frameMs = 1000 / fps;
-      const frames = Math.max(1, Math.round(duration * fps));
       try {
-        for (let i = 0; i < frames; i += 1) {
-          const started = performance.now();
-          const t = Math.min(duration - 0.04, i / fps);
-          await seekTo(video, t);
-          paintClipFrame(t);
-          const spent = performance.now() - started;
-          if (spent < frameMs) await wait(frameMs - spent);
-        }
+        await new Promise<void>((resolve, reject) => {
+          let raf = 0;
+          let finished = false;
+          const done = (err?: Error) => {
+            if (finished) return;
+            finished = true;
+            if (raf) cancelAnimationFrame(raf);
+            video.onended = null;
+            video.onerror = null;
+            if (err) reject(err);
+            else resolve();
+          };
+          const tick = () => {
+            if (finished) return;
+            const t = Number.isFinite(video.currentTime) ? video.currentTime : 0;
+            paintClipFrame(t);
+            if (video.ended || t >= duration - 0.05) {
+              done();
+              return;
+            }
+            raf = requestAnimationFrame(tick);
+          };
+          video.onended = () => done();
+          video.onerror = () => done(new Error("Could not read the video."));
+          video
+            .play()
+            .then(() => {
+              raf = requestAnimationFrame(tick);
+            })
+            .catch(() => done(new Error("Could not play the video for branding.")));
+        });
+        video.pause();
         if (input.endCard) {
-          const cardFrames = 3 * fps;
-          for (let i = 0; i < cardFrames; i += 1) {
-            const started = performance.now();
-            paintEndCard(ctx, canvas.width, canvas.height, i / fps, logo, name);
-            const spent = performance.now() - started;
-            if (spent < frameMs) await wait(frameMs - spent);
-          }
+          const cardStart = performance.now();
+          await new Promise<void>((resolve) => {
+            const tick = () => {
+              const t = (performance.now() - cardStart) / 1000;
+              paintEndCard(ctx, canvas.width, canvas.height, t, logo, name);
+              if (t >= END_CARD_SECONDS) {
+                resolve();
+                return;
+              }
+              requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          });
         }
       } catch (err) {
         failed = err instanceof Error ? err : new Error("Could not write the shop mark.");
       }
-      await wait(150);
+      await wait(120);
       stopRecorder();
     }
     const blob = await recorded;

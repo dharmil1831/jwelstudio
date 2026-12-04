@@ -1,14 +1,12 @@
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/session";
-import { storeGenerationVideo } from "@/lib/storage";
 import { NextResponse } from "next/server";
 
 type Ctx = { params: Promise<{ id: string }> };
 
 export const maxDuration = 60;
 
-/** Save the finished studio video (lid and shop mark) so the gallery plays that file. */
-export async function POST(req: Request, ctx: Ctx) {
+export async function POST(_req: Request, ctx: Ctx) {
   const user = await getSessionUser();
   if (!user) {
     return NextResponse.json({ error: "Please log in." }, { status: 401 });
@@ -17,26 +15,17 @@ export async function POST(req: Request, ctx: Ctx) {
   const { id } = await ctx.params;
   const row = await prisma.generation.findFirst({
     where: { id, userId: user.id, mode: "video", status: "succeeded" },
-    select: { id: true },
+    select: { resultUrl: true },
   });
   if (!row) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
 
-  const form = await req.formData();
-  const file = form.get("file");
-  if (!(file instanceof Blob) || file.size < 2000 || file.size > 18_000_000) {
-    return NextResponse.json({ error: "Could not save the video." }, { status: 400 });
-  }
-
-  const type = file.type || "video/mp4";
-  const ext = type.includes("webm") ? "webm" : "mp4";
-  const buffer = Buffer.from(await file.arrayBuffer());
-  const resultUrl = await storeGenerationVideo(user.id, buffer, ext, "unbox-");
-  await prisma.generation.update({
-    where: { id },
-    data: { resultUrl },
+  // Logo overlay is live in the player. Do NOT accept MediaRecorder rebakes —
+  // those stretched ~6–12s Gemini clips into 40–60s slow-mo and replaced the file.
+  return NextResponse.json({
+    resultUrl: row.resultUrl,
+    mimeType: "video/mp4",
+    skipped: true,
   });
-
-  return NextResponse.json({ resultUrl, mimeType: ext === "webm" ? "video/webm" : "video/mp4" });
 }

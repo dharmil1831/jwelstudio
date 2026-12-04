@@ -48,7 +48,7 @@ export function VideoLogoField({
         </button>
       ) : null}
       <p className="text-[11px] leading-relaxed text-foreground/55">
-        Optional. Shown on the finished clip. No extra credits.
+        Optional. Shows on the player while you watch. Download is the jewelry clip. No extra credits.
       </p>
     </div>
   );

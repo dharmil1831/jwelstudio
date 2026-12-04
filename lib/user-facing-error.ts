@@ -178,6 +178,10 @@ export function toUserFacingError(
     return message;
   }
 
+  if (/spend cap|billing|exceeded its monthly/i.test(message)) {
+    return "Video is temporarily unavailable (provider billing limit). Please try again later.";
+  }
+
   if (isTechnicalLeak(message) || /:\s*[{\[]/.test(message) || message.length > 220) {
     if (/generat|image|video|veo|provider/i.test(message)) {
       return GENERIC_GENERATION_ERROR;
