@@ -9,6 +9,7 @@ import { resolveVideoAccess } from "@/lib/video-access";
 import {
   buildVideoModelStillPrompt,
   buildVideoPrompt,
+  promptWantsWornModel,
   VIDEO_JEWELRY_LOCK,
   CREDIT_COST_PER_VIDEO,
   generationFormatForAspect,
@@ -121,12 +122,16 @@ export async function POST(req: Request) {
     );
   }
 
-  const wantsWornFrame = cast === "model";
+  // If the prompt asks for a model, lock jewelry in a still first, then animate.
+  // Direct image→video with a "put on model" brief often invents a new design.
+  const effectiveCast: typeof cast =
+    cast === "model" || promptWantsWornModel(customPrompt) ? "model" : "product";
+  const wantsWornFrame = effectiveCast === "model";
   const prompt = buildVideoPrompt({
     purpose,
     preset,
     aspect,
-    cast,
+    cast: effectiveCast,
     subject,
     lookPreset,
     customPrompt,
@@ -146,11 +151,17 @@ export async function POST(req: Request) {
     let videoImage = imageBase64;
     let videoMime = mimeType;
     if (wantsWornFrame) {
-      // 1K is enough to lock worn framing; 2K costs more and can still morph in video.
+      // Still first locks worn jewelry identity; then video only moves camera/light.
       const still = await generateJewelryWithGemini(
         imageBase64,
         mimeType,
-        buildVideoModelStillPrompt({ purpose, aspect, subject, lookPreset }),
+        buildVideoModelStillPrompt({
+          purpose,
+          aspect,
+          subject,
+          lookPreset,
+          customPrompt,
+        }),
         aspect === "horizontal" ? "landscape" : "instagram_story",
         undefined,
         true,
@@ -165,12 +176,12 @@ export async function POST(req: Request) {
       mimeType: videoMime,
       prompt,
       aspectRatio: VIDEO_ASPECT_RATIO[aspect],
-      personGeneration: veoPersonGeneration(cast),
-      negativePrompt: videoNegativePrompt(purpose, cast),
-      cast,
+      personGeneration: veoPersonGeneration(effectiveCast),
+      negativePrompt: videoNegativePrompt(purpose, effectiveCast),
+      cast: effectiveCast,
       openingText: wantsWornFrame
-        ? `${VIDEO_JEWELRY_LOCK} This picture is already finished. Do not replace it with a catalog photo. Do not change the pendant.`
-        : undefined,
+        ? `${VIDEO_JEWELRY_LOCK} This finished photo already has the exact jewelry on the model. Animate camera and light only. Do not rebuild, redesign, or replace the jewelry.`
+        : `${VIDEO_JEWELRY_LOCK} Animate the uploaded jewelry photograph. Camera and light may move. The jewelry design must stay identical.`,
       deadlineMs: wantsWornFrame ? 190_000 : undefined,
     });
     const buffer = Buffer.from(out.videoBase64, "base64");
@@ -182,8 +193,8 @@ export async function POST(req: Request) {
         userId: user.id,
         mode: "video",
         format: generationFormatForAspect(aspect),
-        placement: cast,
-        subject: cast === "model" ? subject : "auto",
+        placement: effectiveCast,
+        subject: effectiveCast === "model" ? subject : "auto",
         shot: preset,
         scene: purpose,
         vibe: aspect,
@@ -204,8 +215,8 @@ export async function POST(req: Request) {
       preset,
       purpose,
       aspect,
-      cast,
-      subject: cast === "model" ? subject : undefined,
+      cast: effectiveCast,
+      subject: effectiveCast === "model" ? subject : undefined,
     });
   } catch (e) {
     const credits = await refundCredits(user.id, CREDIT_COST_PER_VIDEO);

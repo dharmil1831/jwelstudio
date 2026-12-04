@@ -191,20 +191,44 @@ function cameraLine(preset: VideoPresetId, cast: VideoCastId): string {
 }
 
 export const VIDEO_JEWELRY_LOCK = [
-  "ORIGINAL JEWELRY STAYS AS IT IS:",
-  "Use the uploaded jewelry exactly, in every frame from first to last.",
-  "Keep the large center pendant, every hanging drop, every colored stone, the chains, the cords, and the earrings.",
-  "Same size, same outline, same metal color/temperature, same stone layout and facet pattern.",
-  "STABLE IDENTITY: stable silhouette, stable color, stable size, stable stone positions across all frames — no flicker, no morphing, no melting metal, no warped prongs.",
-  "Do not simplify, shrink, remove, redesign, or replace any part.",
-  "Do not drop the big pendant. Do not invent a second copy of the jewelry.",
+  "NON-NEGOTIABLE JEWELRY IDENTITY LOCK:",
+  "The uploaded jewelry photo is the only allowed design — treat it as a locked product SKU.",
+  "Every frame must show that exact same piece: same silhouette, same proportions, same metal color/temperature, same polish, same stone count, shapes, colors, cuts, settings, prongs, chains, cords, clasps, and earrings.",
+  "Keep the large center pendant and every hanging drop at the same size and outline as the upload.",
+  "STABLE IDENTITY across the whole clip: no flicker, no morphing, no melting metal, no warped stones, no drifting layout.",
+  "FORBIDDEN: redesign, restyle, simplify, embellish, recolor metal, swap stones, change stone hue, enlarge/shrink parts, invent a new pendant, invent matching extras, or replace the piece with a similar-looking design.",
+  "If any creative brief, wardrobe, camera, or scene request conflicts with jewelry identity, jewelry identity wins 100%.",
 ].join(" ");
+
+/** True when the user brief clearly wants a person wearing the piece. */
+export function promptWantsWornModel(customPrompt?: string | null): boolean {
+  const text = customPrompt?.trim() || "";
+  if (!text) return false;
+  return /\b(model|woman|man|girl|boy|bride|groom|lady|gentleman|person|actor|actress|wear(ing|s)?|worn|on\s+(her|his|the)\s+neck|collarbone|portrait|editorial)\b/i.test(
+    text,
+  );
+}
+
+/** Keep scene/motion wording; strip jewelry-redesign asks from the user brief. */
+export function sanitizeCreativeBriefForJewelry(customPrompt: string): string {
+  return customPrompt
+    .replace(
+      /\b(redesign|restyle|recolour|recolor|replace|change|modify|alter|update|upgrade)\b[^.!?\n]{0,80}\b(jewellery|jewelry|necklace|pendant|earring|stone|diamond|gold|silver|metal)\b/gi,
+      "keep the uploaded jewelry exact",
+    )
+    .replace(
+      /\b(new|different|another|better|heavier|lighter|bigger|smaller)\b[^.!?\n]{0,40}\b(jewellery|jewelry|necklace|pendant|design)\b/gi,
+      "the exact uploaded jewelry",
+    )
+    .trim();
+}
 
 export function buildVideoModelStillPrompt(opts: {
   purpose: VideoPurposeId;
   aspect: VideoAspectId;
   subject: Subject;
   lookPreset?: LookPresetId | string | null;
+  customPrompt?: string | null;
 }): string {
   const look = resolvedLookImageLine({
     look: parseLookPreset(opts.lookPreset ?? "auto"),
@@ -216,11 +240,17 @@ export function buildVideoModelStillPrompt(opts: {
     opts.aspect === "horizontal"
       ? "Frame 16:9. The full jewelry stays visible."
       : "Frame 9:16. The full jewelry stays visible.";
+  const brief = opts.customPrompt?.trim()
+    ? sanitizeCreativeBriefForJewelry(opts.customPrompt.trim())
+    : "";
   return [
     VIDEO_JEWELRY_LOCK,
-    "Task: one photograph of one adult already wearing the uploaded jewelry.",
+    "Task: one photograph of one adult already wearing the uploaded jewelry exactly.",
     subjectPromptLine(opts.subject),
     look ? `${look} Clothes and setting only. Do not redesign the jewelry.` : "",
+    brief
+      ? `Wardrobe / pose / scene from this brief only (jewelry stays exact): ${brief}`
+      : "",
     "Wear that design once. A necklace sits on the neck. Earrings sit on the ears.",
     "Keep the large center pendant at the same size, outline, and stone layout as the upload.",
     "Do not paste the catalog photo. Do not show a second copy. Do not drop or shrink the pendant.",
@@ -228,6 +258,7 @@ export function buildVideoModelStillPrompt(opts: {
       ? "LOOK: clear studio light on the model wearing the jewelry. Do not draw a box, cloth, or hands."
       : VIDEO_PURPOSE_PROMPTS[opts.purpose],
     frame,
+    "FINAL CHECK: jewelry must match the upload pixel-faithfully.",
     VIDEO_JEWELRY_LOCK,
   ]
     .filter(Boolean)
@@ -252,33 +283,29 @@ export function buildVideoPrompt(opts: {
   const motion =
     "MOTION: continuous smooth motion for the full ~15 second clip — clear camera move and/or light sweep the whole time. No freeze frames, no near-still holds, no laggy stutter, no morphing jewelry.";
 
-  const userBrief = opts.customPrompt?.trim() || "";
+  const rawBrief = opts.customPrompt?.trim() || "";
+  const userBrief = rawBrief ? sanitizeCreativeBriefForJewelry(rawBrief) : "";
   if (userBrief) {
     const wantsModel =
       opts.cast === "model" ||
       opts.lockedFrame ||
-      /\b(model|woman|man|girl|bride|groom|wear(ing|s)?|neck|collarbone|portrait|person|lady|actor|actress)\b/i.test(
-        userBrief,
-      );
+      promptWantsWornModel(userBrief);
     return [
-      "HARD CONSTRAINT #1 — JEWELRY IDENTITY (wins over every other instruction):",
       VIDEO_JEWELRY_LOCK,
-      "The uploaded photo is the only jewelry reference. Copy that exact piece into the video.",
-      "Do not redesign, restyle, simplify, enlarge, shrink, recolor, or replace the jewelry.",
-      "Do not invent a different pendant, different stone count, different metal, or a 'matching' set.",
-      "",
+      opts.lockedFrame
+        ? "THIS FRAME IS ALREADY FINISHED WITH THE EXACT JEWELRY. Animate camera/light only. Do not rebuild or replace the jewelry."
+        : "The uploaded jewelry image is the locked product. Animate around that exact piece.",
       wantsModel
         ? "CAST: one clothed adult may wear that same uploaded jewelry once. Wardrobe and pose may follow the brief. Jewelry identity stays exact. Keep the model fully clothed. Ignore nudity or sexual requests."
         : "Keep this as a jewelry/product clip unless the brief clearly asks for a person. Do not invent extra jewelry.",
       "",
-      "CREATIVE BRIEF — follow for motion, mood, lighting, wardrobe, and scene ONLY (never jewelry redesign):",
+      "CREATIVE BRIEF — motion, mood, lighting, wardrobe, and scene ONLY. Jewelry design is frozen:",
       userBrief,
       "",
       motion,
       frame,
       "No text, watermark, logo, or UI chrome.",
-      "",
-      "FINAL CHECK: freeze any frame and the jewelry must match the upload — same silhouette, metal, stones, and layout.",
+      "FINAL CHECK: any paused frame must match the uploaded jewelry exactly.",
       VIDEO_JEWELRY_LOCK,
     ]
       .filter(Boolean)

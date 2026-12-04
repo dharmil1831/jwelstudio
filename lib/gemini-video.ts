@@ -84,7 +84,7 @@ export async function generateJewelryVideoWithGemini(params: {
   }
 
   const stability =
-    "JEWELRY LOCK: the uploaded jewelry is the only allowed design. Same silhouette, metal color, stone layout, pendant size, and earring shape in every frame. No redesign, no substitute piece, no flicker, no morphing, no melting metal. Continuous smooth motion for the whole clip — no freeze frames.";
+    "JEWELRY LOCK (absolute): the next image is the frozen product identity. Same silhouette, metal, stones, pendant, and earrings in every frame. Never redesign or substitute the jewelry. No flicker, morphing, or melting metal. Continuous smooth motion only — no freeze frames.";
   const prompt = [
     params.prompt,
     stability,
@@ -104,14 +104,17 @@ export async function generateJewelryVideoWithGemini(params: {
       input: [
         {
           type: "text",
-          text: `${VIDEO_JEWELRY_LOCK} ${stability} The next image is the exact jewelry to keep. ${params.openingText ?? ""}`.trim(),
+          text: `${VIDEO_JEWELRY_LOCK} ${stability} ${params.openingText ?? "Animate from this exact reference image. Jewelry geometry stays locked."}`.trim(),
         },
         {
           type: "image",
           data: params.imageBase64,
           mime_type: params.mimeType || "image/jpeg",
         },
-        { type: "text", text: prompt },
+        {
+          type: "text",
+          text: `${prompt}\n\nReminder: jewelry must match the reference image exactly. Scene/motion may change; the product design may not.`,
+        },
       ],
       response_format: {
         type: "video",
